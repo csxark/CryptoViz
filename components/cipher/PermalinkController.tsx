@@ -15,7 +15,6 @@ interface PermalinkControllerProps {
 }
 
 export function usePermalinkController({ cipherId, input, key, action, currentStep, options, onRestore }: PermalinkControllerProps) {
-  const router = useRouter();
   const pendingStepRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -26,19 +25,25 @@ export function usePermalinkController({ cipherId, input, key, action, currentSt
 
   useEffect(() => {
     const id = window.setTimeout(() => {
-      router.replace(buildVisualizerPermalink(window.location.href, {
+      const targetUrl = buildVisualizerPermalink(window.location.href, {
         input,
         key,
         direction: cipherId === "dh" ? "encrypt" : action,
         step: currentStep,
         options,
-      }), { scroll: false });
+      });
+      if (typeof window !== "undefined" && window.location.href !== targetUrl) {
+        window.history.replaceState(window.history.state, "", targetUrl);
+      }
     }, 300);
     return () => window.clearTimeout(id);
-  }, [input, key, action, currentStep, cipherId, options, router]);
+  }, [input, key, action, currentStep, cipherId, options]);
 
   const setStep = (step: number) => {
-    router.replace(updateStepInCurrentUrl(window.location.href, step), { scroll: false });
+    const targetUrl = updateStepInCurrentUrl(window.location.href, step);
+    if (typeof window !== "undefined" && window.location.href !== targetUrl) {
+      window.history.replaceState(window.history.state, "", targetUrl);
+    }
   };
 
   return { pendingStepRef, setStep };

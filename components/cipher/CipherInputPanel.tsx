@@ -31,7 +31,7 @@ export default function CipherInputPanel({
         </label>
         <textarea
           id={inputId}
-          value={input}
+          value={input ?? ""}
           onChange={(event) => onInputChange(event.target.value)}
           className="min-h-[120px] w-full resize-y rounded-lg border border-zinc-200 bg-zinc-50/50 p-2.5 font-mono text-sm leading-relaxed text-zinc-900 outline-none transition-all focus:border-teal-500 focus:bg-white dark:border-zinc-800 dark:bg-zinc-950/40 dark:text-zinc-100 dark:focus:border-teal-400 dark:focus:bg-zinc-950"
           placeholder="Enter input here..."
@@ -47,7 +47,7 @@ export default function CipherInputPanel({
           <input
             id={keyId}
             type="text"
-            value={cipherKey}
+            value={cipherKey ?? ""}
             onChange={(event) => onKeyChange(event.target.value)}
             className="w-full rounded-lg border border-zinc-200 bg-zinc-50/50 p-2.5 font-mono text-sm text-zinc-900 outline-none transition-all focus:border-teal-500 focus:bg-white dark:border-zinc-800 dark:bg-zinc-950/40 dark:text-zinc-100 dark:focus:border-teal-400 dark:focus:bg-zinc-950"
             placeholder={cipher.keyPlaceholder || "Enter key..."}

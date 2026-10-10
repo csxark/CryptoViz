@@ -2,11 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { useRouter } from "next/navigation";
 import type { CipherDefinition } from "@/lib/cipher/registry";
 import type { CipherResult, CipherOptions } from "@/lib/cipher/types";
 import type { AnimationSpeed } from "./StepAnimator";
-import WorkspacePresetManager from "./WorkspacePresetManager";
 import ConversionHistory from "./ConversionHistory";
 import WhereIsThisUsed from "./WhereIsThisUsed";
 import TraceTransferControls from "./TraceTransferControls";
@@ -15,7 +13,6 @@ import DataProvenanceBadge from "../ui/DataProvenanceBadge";
 import CipherInputPanel from "./CipherInputPanel";
 import CipherOptionsPanel from "./CipherOptionsPanel";
 import CipherVisualizerHost from "./CipherVisualizerHost";
-import { usePermalinkController } from "./PermalinkController";
 import { useCipherExecutionController } from "./CipherExecutionController";
 import {
   loadConversionHistory,
@@ -23,7 +20,7 @@ import {
   type ConversionHistoryEntry,
 } from "@/lib/utils/conversionHistory";
 import { traceToCipherResult, type CipherTraceFile } from "@/lib/utils/cipherTrace";
-import { clampStepIndex, updateStepInCurrentUrl } from "@/lib/utils/visualizerPermalink";
+import { clampStepIndex } from "@/lib/utils/visualizerPermalink";
 import { resolveProvenance } from "@/lib/provenance/resolve";
 import type { DataProvenanceMetadata } from "@/lib/provenance";
 import {
@@ -54,10 +51,6 @@ const KEYLESS_CIPHERS = [
 ] as const;
 
 export default function CipherLayout({ cipher }: CipherLayoutProps) {
-  const router = useRouter();
-  const abortControllerRef = useRef<AbortController | null>(null);
-  const pendingSharedStepRef = useRef<number | null>(null);
-
   const [input, setInput] = useState(cipher.defaultInput);
   const [key, setKey] = useState(cipher.defaultKey);
   const [action, setAction] = useState<"encrypt" | "decrypt">("encrypt");
@@ -75,7 +68,6 @@ export default function CipherLayout({ cipher }: CipherLayoutProps) {
   const [activeTab, setActiveTab] = useState<"result" | "history" | "debugger">("result");
   const [history, setHistory] = useState<ConversionHistoryEntry[]>([]);
   const [annotationStore, setAnnotationStore] = useState<StepAnnotationStore>({ version: 1, scopes: {} });
-  const [stepNoteInput, setStepNoteInput] = useState("");
 
   const options: CipherOptions = useMemo(
     () => ({
@@ -90,68 +82,20 @@ export default function CipherLayout({ cipher }: CipherLayoutProps) {
     [hexInput, rounds, demoMode, bobSecret, aesMode, padding, autoCompute]
   );
 
-  const permalinkOptions = useMemo(
-    () =>
-      ({
-        hexInput,
-        rounds,
-        demoMode,
-        bobSecret,
-        aesMode,
-        padding,
-        autoCompute,
-      }) as CipherOptions & {
-        hexInput: boolean;
-        rounds: number;
-        demoMode: boolean;
-        bobSecret: string;
-        aesMode: string;
-        padding: boolean;
-        autoCompute: boolean;
-      },
-    [hexInput, rounds, demoMode, bobSecret, aesMode, padding, autoCompute]
-  );
-
-  const restorePermalink = useCallback(
-    (shared: ReturnType<typeof import("@/lib/utils/visualizerPermalink").parseVisualizerPermalink>) => {
-      if (shared.input !== undefined) setInput(shared.input);
-      if (shared.key !== undefined) setKey(shared.key);
-      if (shared.direction !== undefined && cipher.id !== "dh") setAction(shared.direction);
-      if (shared.options.hexInput !== undefined) setHexInput(shared.options.hexInput);
-      if (shared.options.rounds !== undefined) setRounds(shared.options.rounds);
-      if (shared.options.demoMode !== undefined) setDemoMode(shared.options.demoMode);
-      if (shared.options.bobSecret !== undefined) setBobSecret(shared.options.bobSecret);
-      if (shared.options.padding !== undefined) setPadding(shared.options.padding);
-      if (shared.options.aesMode !== undefined) setAesMode(shared.options.aesMode);
-      if (shared.options.autoCompute !== undefined) setAutoCompute(shared.options.autoCompute);
-      if (shared.step !== undefined) {
-        setCurrentStep(shared.step);
-        pendingSharedStepRef.current = shared.step;
-      }
-    },
-    [cipher.id]
-  );
-
-  const { setStep } = usePermalinkController({
-    cipherId: cipher.id,
-    input,
-    key,
-    action,
-    currentStep,
-    options: permalinkOptions,
-    onRestore: restorePermalink,
-  });
-
   useEffect(() => setAnnotationStore(loadStepAnnotationStore()), []);
   useEffect(() => setHistory(loadConversionHistory(cipher.id)), [cipher.id]);
+  const prevCipherIdRef = useRef(cipher.id);
   useEffect(() => {
-    setInput(cipher.defaultInput);
-    setKey(cipher.defaultKey);
-    setResult(null);
-    setError(null);
-    setCurrentStep(0);
-    setActiveTab("result");
-  }, [cipher]);
+    if (prevCipherIdRef.current !== cipher.id) {
+      prevCipherIdRef.current = cipher.id;
+      setInput(cipher.defaultInput);
+      setKey(cipher.defaultKey);
+      setResult(null);
+      setError(null);
+      setCurrentStep(0);
+      setActiveTab("result");
+    }
+  }, [cipher.id, cipher.defaultInput, cipher.defaultKey]);
 
   const { run, loading, workerError } = useCipherExecutionController({
     cipher,
@@ -183,31 +127,8 @@ export default function CipherLayout({ cipher }: CipherLayoutProps) {
     setError(null);
   };
 
-  const handlePresetLoad = (
-    preset: import("@/lib/utils/workspacePresets").WorkspacePreset
-  ) => {
-    if (preset.cipherId !== cipher.id) {
-      setError("This preset belongs to a different cipher.");
-      return;
-    }
-    setAutoCompute(false);
-    setAction(cipher.id === "dh" ? "encrypt" : preset.direction);
-    setInput(preset.input);
-    if (preset.key !== undefined) setKey(preset.key);
-    if (typeof preset.options.hexInput === "boolean") setHexInput(preset.options.hexInput);
-    if (typeof preset.options.rounds === "number") setRounds(preset.options.rounds);
-    if (typeof preset.options.demoMode === "boolean") setDemoMode(preset.options.demoMode);
-    if (typeof preset.options.bobSecret === "string") setBobSecret(preset.options.bobSecret);
-    if (typeof preset.options.padding === "boolean") setPadding(preset.options.padding);
-    setAnimationSpeed(preset.animationSpeed);
-    setResult(null);
-    setCurrentStep(0);
-    setActiveTab("result");
-    setError(null);
-  };
-
   const direction = cipher.id === "dh" ? "encrypt" : action;
-const virtualizedResult = result;  const activeStep = result?.steps?.[currentStep];
+  const activeStep = result?.steps?.[currentStep];
   const annotationScope = { cipherId: cipher.id, direction: direction as "encrypt" | "decrypt" };
   const scopeAnnotations = getScopeAnnotations(annotationStore, annotationScope);
   const activeStepId = activeStep ? createStableStepId(activeStep.label, currentStep) : null;
@@ -216,8 +137,16 @@ const virtualizedResult = result;  const activeStep = result?.steps?.[currentSte
   const handleStepChange = (next: number) => {
     const safe = clampStepIndex(next, result?.steps?.length ?? 0);
     setCurrentStep(safe);
-    setStep(safe);
   };
+
+  const handleCopyStepLink = useCallback(async () => {
+    if (typeof window === "undefined") return;
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+    } catch {
+      // clipboard write ignored
+    }
+  }, []);
 
   const provenance = resolveProvenance(
     result?.metadata?.provenance ??
@@ -293,7 +222,6 @@ const virtualizedResult = result;  const activeStep = result?.steps?.[currentSte
             onPaddingChange={setPadding}
             onRun={() => void run()}
           />
-          {/* WorkspacePresetManager hidden from UI; component code retained */}
           {(error || workerError) && (
             <div
               role="alert"
@@ -413,7 +341,7 @@ stepMetadata={
                     onStepChange={handleStepChange}
                     speed={animationSpeed}
                     onSpeedChange={setAnimationSpeed}
-                    onCopyStepLink={async () => setStep(currentStep)}
+                    onCopyStepLink={handleCopyStepLink}
                   />
                 </section>
               ) : null}

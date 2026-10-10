@@ -62,10 +62,11 @@ export function useCipherExecutionController({ cipher, input, key, action, autoC
   const abortRef = useRef<AbortController | null>(null);
 
   const run = useCallback(async () => {
-abortRef.current?.abort();
+    abortRef.current?.abort();
 
-const controller = new AbortController();
-abortRef.current = controller;    onError(null);
+    const controller = new AbortController();
+    abortRef.current = controller;
+    onError(null);
 
     try {
       const workerOptions = buildCipherWorkerOptions(cipher.id, options, demoMode);

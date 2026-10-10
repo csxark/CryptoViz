@@ -342,14 +342,15 @@ function isWorkerRequest(value: unknown): value is WorkerRequest {
     !!payload &&
     typeof payload.cipherId === "string" &&
     typeof payload.input === "string" &&
-    typeof payload.key === "string"
+    (typeof payload.key === "string" || payload.key === undefined)
   );
 }
 
-function decodeWorkerRequest(data: WorkerRequestMessage): WorkerRequest {
-  if (data instanceof Uint8Array) {
+function decodeWorkerRequest(data: unknown): WorkerRequest {
+  if (data instanceof Uint8Array || data instanceof ArrayBuffer || (typeof ArrayBuffer !== "undefined" && ArrayBuffer.isView(data))) {
     const decoder = new TextDecoder();
-    const decoded = decoder.decode(data);
+    const view = data instanceof ArrayBuffer ? new Uint8Array(data) : (data as Uint8Array);
+    const decoded = decoder.decode(view);
     return JSON.parse(decoded) as WorkerRequest;
   }
 
@@ -445,9 +446,10 @@ if (!cipherDefinition) {
       // semantic input contract.
       validateInput(input);
 
-      if (typeof key !== "string") {
+      if (typeof key !== "string" && typeof key !== "undefined") {
         throw new CipherError("INVALID_KEY", "Key must be a string.");
       }
+      const safeKey = typeof key === "string" ? key : "";
 
       if (
         options !== undefined &&
@@ -464,7 +466,7 @@ if (!cipherDefinition) {
       assertValidCipherParameters(
         cipherDefinition,
         input,
-        key,
+        safeKey,
         options ?? {},
       );
 
@@ -472,7 +474,7 @@ if (!cipherDefinition) {
 
       const dispatcher = await getDispatcher(cipherId);
       const handler = payload.type === "encrypt" ? dispatcher.encrypt : dispatcher.decrypt;
-const result = (await handler(input, key, options)) as CipherResult;
+const result = (await handler(input, safeKey, options)) as CipherResult;
 
 if (request.jobId && isJobCancelled(request.jobId)) {
   throw new DOMException(

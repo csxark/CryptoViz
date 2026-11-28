@@ -46,32 +46,35 @@ describe('RootLayout hydration resilience against browser extension attributes',
   it('hydrates cleanly when an extension injects Grammarly attributes on <body>', async () => {
     const htmlElement = RootLayout({
       children: <p>CryptoViz content</p>,
-    }) as React.ReactElement<{ children?: React.ReactNode }>;
-    const bodyElement = React.Children.toArray(htmlElement.props.children).find(
-      (child): child is React.ReactElement => React.isValidElement(child) && child.type === 'body',
-    )!;
+    });
 
-    const ssrBodyHtml = renderToString(bodyElement);
-    const doc = document.implementation.createHTMLDocument('CryptoViz');
-    doc.documentElement.innerHTML = `<head></head>${ssrBodyHtml}`;
+    const ssrHtml = renderToString(htmlElement);
+    const doc = new DOMParser().parseFromString(`<!DOCTYPE html>${ssrHtml}`, 'text/html');
 
-    // Simulate Grammarly extension mutating <body> attributes before hydration
+    // Simulate Grammarly extension mutating <body> and theme-init mutating <html> before hydration
+    doc.documentElement.classList.add('dark');
     doc.body.setAttribute('data-new-gr-c-s-check-loaded', '14.1351.0');
     doc.body.setAttribute('data-gr-ext-installed', '');
 
+    const recoverableErrors: unknown[] = [];
     const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
     let root: ReturnType<typeof hydrateRoot> | undefined;
 
     await act(async () => {
-      root = hydrateRoot(doc, htmlElement);
+      root = hydrateRoot(doc, htmlElement, {
+        onRecoverableError: (error) => {
+          recoverableErrors.push(error);
+        },
+      });
     });
 
-    const hydrationErrors = errorSpy.mock.calls
-      .flat()
-      .map(String)
-      .filter((msg) => /hydrat|didn't match/i.test(msg));
+    const hydrationErrors = [
+      ...recoverableErrors.map(String),
+      ...errorSpy.mock.calls.flat().map(String),
+    ].filter((msg) => /hydrat|didn't match/i.test(msg));
 
     expect(hydrationErrors).toEqual([]);
+    expect(doc.body.getAttribute('data-new-gr-c-s-check-loaded')).toBe('14.1351.0');
 
     await act(async () => {
       root?.unmount();

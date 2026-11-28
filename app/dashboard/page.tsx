@@ -128,12 +128,12 @@ export default function DashboardPage() {
       <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
         <div className="absolute left-1/2 top-0 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-teal-500/[0.04] blur-3xl dark:bg-teal-500/[0.06]" />
       </div>
-      <main id="main-content" className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12">
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12">
         <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] dark:bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)]" />
         <Suspense fallback={<DashboardSkeleton />}>
           <DashboardContent />
         </Suspense>
-      </main>
+      </div>
       <Footer />
     </div>
   )

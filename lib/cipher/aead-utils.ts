@@ -3,6 +3,12 @@
  * Provides padding, 64-bit little-endian length block formatting, and constant-time tag validation.
  */
 
+/**
+ * Return zero-byte Poly1305 16-byte boundary padding.
+ * @param length Input byte length to pad to a 16-byte Poly1305 boundary.
+ * @returns Zero-filled padding bytes.
+ * @see https://www.rfc-editor.org/rfc/rfc8439
+ */
 export function pad16(length: number): Uint8Array {
   const remainder = length % 16;
   return remainder === 0 ? new Uint8Array(0) : new Uint8Array(16 - remainder);

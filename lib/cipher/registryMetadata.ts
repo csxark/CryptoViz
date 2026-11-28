@@ -3,6 +3,7 @@
  *
  * Formal standards are preferred when an algorithm has one. Historical and
  * educational algorithms use a stable primary-reference citation instead.
+ * @see https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
  */
 export interface CipherProvenance {
   yearDesigned: number;

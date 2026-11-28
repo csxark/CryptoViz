@@ -214,6 +214,15 @@ describe("cryptographic workload limits", () => {
     });
     expect(reportClamp.status).toBe("CLAMPED");
     expect(reportClamp.warnings.length).toBeGreaterThan(0);
+
+    const reportRejected = auditWorkloadLimits({
+      operation: "cipher",
+      cipherId: "argon2id",
+      input: "a".repeat(DEFAULT_WORKLOAD_LIMITS.maxInputBytes + 1),
+      options: { memoryBlocks: 128, iterations: 20 },
+    });
+    expect(reportRejected.status).toBe("REJECTED");
+    expect(reportRejected.rejectionReason).toBeTruthy();
   });
 
   it("provides human readable workload limit summaries", () => {

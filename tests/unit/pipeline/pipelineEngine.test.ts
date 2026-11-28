@@ -114,8 +114,10 @@ describe('Cipher Pipeline Engine', () => {
       outputType: 'utf8-text',
     };
 
-    expect(executeStage('Hello', stageRot13)).toBe('Uuryb');
+    expect(executeStage('Hello', stageRot13)).toBe('Uryyb');
+    expect(executeStage('XYZxyz', stageRot13)).toBe('KLMklm');
     expect(executeStage('Hello', stageAtbash)).toBe('Svool');
+    expect(executeStage('XYZxyz', stageAtbash)).toBe('CBAcba');
   });
 
   it('chains multi-stage execution with executePipeline()', async () => {
@@ -129,6 +131,12 @@ describe('Cipher Pipeline Engine', () => {
     expect(result.success).toBe(true);
     expect(result.stageResults.length).toBe(3);
     expect(result.finalOutput.length).toBe(64);
+
+    const abortController = new AbortController();
+    abortController.abort();
+    const cancelled = await executePipeline('TestPayload', stages, abortController.signal);
+    expect(cancelled.success).toBe(false);
+    expect(cancelled.cancelled).toBe(true);
   });
 
   it('executes executePipelineSync() across stages', () => {

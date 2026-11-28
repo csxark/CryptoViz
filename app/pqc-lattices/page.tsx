@@ -3,19 +3,20 @@ import type { Metadata } from "next";
 import Navbar from "../../components/layout/Navbar";
 import LatticeVisualizer from "../../components/math/LatticeVisualizer";
 import RingLwePolynomialLab from "../../components/math/RingLwePolynomialLab";
+import { buildPageMetadata } from '@/lib/seo/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: '/pqc-lattices/',
   title: "Lattice Cryptography & LWE | CryptoViz",
-  description:
-    "Interactive geometric lattice cryptography and Learning With Errors (LWE) problem visualizer for Post-Quantum Cryptography.",
-};
+  description: "Interactive geometric lattice cryptography and Learning With Errors (LWE) problem visualizer for Post-Quantum Cryptography.",
+});
 
 export default function PqcLatticesPage() {
   return (
     <div className="min-h-screen bg-white dark:bg-[#09090B] text-zinc-900 dark:text-[#F5F5F7] font-sans">
       <Navbar />
       
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="mb-8">
           <h1 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-white sm:text-4xl">
             Lattice Cryptography & LWE
@@ -72,7 +73,7 @@ export default function PqcLatticesPage() {
             <RingLwePolynomialLab />
           </section>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

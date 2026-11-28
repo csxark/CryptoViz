@@ -5,7 +5,7 @@ export default function GlobalLoading() {
     <div className="min-h-screen bg-zinc-50 text-zinc-950 dark:bg-zinc-950 dark:text-zinc-100 flex flex-col font-sans transition-colors duration-300">
       <Navbar />
 
-      <main
+      <div
         aria-label="Loading content"
         className="flex-1 mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8 flex flex-col items-center justify-center"
       >
@@ -18,7 +18,7 @@ export default function GlobalLoading() {
           </p>
           <span className="sr-only">Loading page content...</span>
         </div>
-      </main>
+      </div>
     </div>
   )
 }

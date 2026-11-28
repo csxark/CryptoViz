@@ -116,7 +116,35 @@ describe("Base32", () => {
     const original = "Hello, World!";
     const encoded = encode(original, "base32");
     const decoded = decode(encoded.output, "base32");
+    expect(decoded.success).toBe(true);
     expect(decoded.output).toBe(original);
+  });
+
+  it("matches RFC 4648 Section 10 Base32 test vectors", () => {
+    const vectors: Array<[string, string]> = [
+      ["", ""],
+      ["f", "MY======"],
+      ["fo", "MZXQ===="],
+      ["foo", "MZXW6==="],
+      ["foob", "MZXW6YQ="],
+      ["fooba", "MZXW6YTB"],
+      ["foobar", "MZXW6YTBOI======"],
+    ];
+    for (const [plain, encoded] of vectors) {
+      const enc = encode(plain, "base32");
+      expect(enc.success).toBe(true);
+      expect(enc.output).toBe(encoded);
+
+      const dec = decode(encoded, "base32");
+      expect(dec.success).toBe(true);
+      expect(dec.output).toBe(plain);
+    }
+  });
+
+  it("rejects invalid Base32 characters and malformed padding", () => {
+    expect(decode("MZXW!6==", "base32").success).toBe(false);
+    expect(decode("====", "base32").success).toBe(false);
+    expect(decode("MY=", "base32").success).toBe(false);
   });
 });
 
@@ -298,9 +326,9 @@ describe("Cross-format consistency", () => {
   it("hex and binary represent same bytes", () => {
     const hexResult = encode("AB", "hex");
     const binResult = encode("AB", "binary");
-    // Both should have same number of values
+    // Both should have same number of values (binary joins 8-bit groups with spaces)
     expect(hexResult.output.length / 2).toBe(2); // 2 hex chars per byte
-    expect(binResult.output.length / 8).toBe(2); // 8 bits per byte
+    expect(binResult.output.replace(/\s+/g, "").length / 8).toBe(2); // 8 bits per byte
   });
 
   it("ASCII and decimal produce same values", () => {

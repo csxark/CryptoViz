@@ -344,6 +344,7 @@ function baconFast(input: string, key: string, encrypting: boolean): CipherResul
  * @param input   - The plaintext to encode.
  * @param key     - "extended" or "26" for 26-letter alphabet; default is standard 24-letter.
  * @param options - CipherOptions; set `instrument: true` for step-by-step trace.
+ * @see https://cacr.uwaterloo.ca/hac/
  */
 export function encrypt(
   input: string,
@@ -364,6 +365,7 @@ export function encrypt(
  * @param input   - The A/B symbol ciphertext.
  * @param key     - "extended" or "26" for 26-letter alphabet; default is standard 24-letter.
  * @param options - CipherOptions; set `instrument: true` for step-by-step trace.
+ * @see https://cacr.uwaterloo.ca/hac/
  */
 export function decrypt(
   input: string,
@@ -393,6 +395,7 @@ export function decrypt(
  *
  * HELP: H=AABBB, E=AABAA, L=ABABA, P=ABBBA
  *     = AABBB AABAA ABABA ABBBA = AABBBAAAABAABAABBBA
+ * @see https://cacr.uwaterloo.ca/hac/
  */
 export const TEST_VECTORS: TestVector[] = [
   {

@@ -3,7 +3,7 @@ import { OfflineStorageManager } from '@/components/offline/OfflineStorageManage
 
 export default function OfflineDashboardPage() {
   return (
-    <main className="min-h-screen bg-slate-950 text-slate-100 py-10 px-4">
+    <div className="min-h-screen bg-slate-950 text-slate-100 py-10 px-4">
       <div className="max-w-4xl mx-auto space-y-8">
         <header className="text-center space-y-2">
           <h1 className="text-3xl font-extrabold tracking-tight text-white">CryptoViz Offline Hub</h1>
@@ -22,6 +22,6 @@ export default function OfflineDashboardPage() {
           <OfflineStorageManager />
         </section>
       </div>
-    </main>
+    </div>
   );
 }

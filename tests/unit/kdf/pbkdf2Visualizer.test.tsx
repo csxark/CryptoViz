@@ -231,7 +231,7 @@ describe(
           OWASP_MIN_ITERATIONS[
             'SHA-512'
           ],
-        ).toBe(220_000)
+        ).toBe(210_000)
       },
     )
 

@@ -4,6 +4,7 @@
  * This is a simulated placeholder and is intentionally not presented as a
  * conformant DSTU 7564 implementation. The public hash implementation
  * exposes the same disclosure through its metadata.
+ * @see https://eprint.iacr.org/2015/885
  */
 export class KupynaEngine {
   async hash(

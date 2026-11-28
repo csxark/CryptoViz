@@ -90,7 +90,10 @@ const bytesToBigInt = (bytes: Uint8Array): bigint => {
   return x
 }
 
-/** One Feistel round captured for the step-by-step visualizer. */
+/**
+ * One Feistel round captured for the step-by-step visualizer.
+ * @see https://csrc.nist.gov/pubs/sp/800/38/g/final
+ */
 export interface Ff1Step {
   round: number
   /** Which half was replaced this round. */
@@ -164,7 +167,10 @@ function deriveS(roundKeys: Uint8Array[], R: Uint8Array, d: number): Uint8Array<
   return S.subarray(0, d)
 }
 
-/** FF1 encryption. Returns the same-length numeral array plus a per-round trace. */
+/**
+ * FF1 encryption. Returns the same-length numeral array plus a per-round trace.
+ * @see https://csrc.nist.gov/pubs/sp/800/38/g/final
+ */
 export function ff1Encrypt(
   key: Uint8Array,
   radix: number,
@@ -200,7 +206,10 @@ export function ff1Encrypt(
   return { output: A.concat(B), steps }
 }
 
-/** FF1 decryption — the exact inverse of {@link ff1Encrypt}. */
+/**
+ * FF1 decryption — the exact inverse of {@link ff1Encrypt}.
+ * @see https://csrc.nist.gov/pubs/sp/800/38/g/final
+ */
 export function ff1Decrypt(
   key: Uint8Array,
   radix: number,
@@ -238,7 +247,10 @@ export function ff1Decrypt(
 
 // --- String helpers over an alphabet -----------------------------------------
 
-/** Common alphabets for the playground. Index in the string = numeral value. */
+/**
+ * Common alphabets for the playground. Index in the string = numeral value.
+ * @see https://csrc.nist.gov/pubs/sp/800/38/g/final
+ */
 export const ALPHABETS = {
   decimal: '0123456789',
   hex: '0123456789abcdef',
@@ -278,7 +290,11 @@ export function numeralsToString(numerals: number[], alphabet: string): string {
   return numerals.map((d) => alphabet[d]).join('')
 }
 
-/** Parse a hex tweak string (possibly empty) into bytes. */
+/**
+ * Parse a hex tweak string (possibly empty) into bytes.
+ * @param hex Hexadecimal string.
+ * @see https://csrc.nist.gov/pubs/sp/800/38/g/final
+ */
 export function parseTweak(hex: string): Uint8Array {
   const clean = hex.trim().replace(/^0x/i, '').replace(/\s+/g, '')
   if (clean === '') return new Uint8Array(0)

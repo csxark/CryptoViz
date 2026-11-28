@@ -30,6 +30,7 @@ import type {
  * Keeping these values local makes malformed-key handling deterministic before
  * control reaches the third-party implementation. It also gives the
  * visualizer enough information to explain the post-quantum size trade-offs.
+ * @see https://csrc.nist.gov/pubs/fips/204/final
  */
 export const ML_DSA_65_PUBLIC_KEY_BYTES = 1952
 /**
@@ -68,6 +69,8 @@ const METADATA: CipherMetadata = {
 
 /**
  * Convert bytes to lower-case hexadecimal.
+ * @param bytes Input byte array.
+ * @see https://csrc.nist.gov/pubs/fips/204/final
  */
 export function bytesToHex(bytes: Uint8Array): string {
   return Array.from(bytes)
@@ -81,6 +84,9 @@ export function bytesToHex(bytes: Uint8Array): string {
  * Whitespace is accepted because keys and signatures are commonly copied from
  * terminals or documentation with line wrapping. No other normalization is
  * performed.
+ * @param hex Hexadecimal string.
+ * @param field Field label for validation error messages.
+ * @see https://csrc.nist.gov/pubs/fips/204/final
  */
 export function hexToBytes(hex: string, field = 'Input'): Uint8Array {
   const clean = hex.replace(/\s+/g, '')
@@ -156,6 +162,7 @@ function ensureSignature(value: string): Uint8Array {
  *
  * The generic cipher UI passes one string as the key argument. A literal
  * separator is used instead of JSON so the value remains easy to copy.
+ * @see https://csrc.nist.gov/pubs/fips/204/final
  */
 export function parseVerificationKey(
   value: string,
@@ -276,6 +283,7 @@ function createResult(
  * When privateKeyHex is empty, a fresh keypair is generated for compatibility
  * with the existing CryptoViz UI. Callers that need the matching public key
  * should use generateKeypair() explicitly.
+ * @see https://csrc.nist.gov/pubs/fips/204/final
  */
 export function signCore(
   message: string,
@@ -321,6 +329,7 @@ export function signCore(
 
 /**
  * Verify a message/signature pair.
+ * @see https://csrc.nist.gov/pubs/fips/204/final
  */
 export function verifyCore(
   message: string,
@@ -422,6 +431,7 @@ export const TEST_VECTORS: TestVector[] = []
  * The following exported constants are intentionally small, pure helpers for
  * consumers that want to present ML-DSA constraints without duplicating magic
  * numbers in UI code.
+ * @see https://csrc.nist.gov/pubs/fips/204/final
  */
 export const ML_DSA_65 = {
   name: 'ML-DSA-65',
@@ -544,6 +554,8 @@ export function getSecretKeyByteLength(secretKeyHex: string): number {
  * Validate a complete verification package without performing verification.
  * This is useful for UI validation and makes the expected serialization
  * contract explicit.
+ * @param value Serialized verification package string.
+ * @see https://csrc.nist.gov/pubs/fips/204/final
  */
 export function validateVerificationPackage(value: string): {
   publicKeyBytes: number
@@ -559,6 +571,7 @@ export function validateVerificationPackage(value: string): {
 
 /**
  * Build the generic key field consumed by decrypt().
+ * @see https://csrc.nist.gov/pubs/fips/204/final
  */
 export function formatVerificationKey(
   publicKeyHex: string,
@@ -572,6 +585,7 @@ export function formatVerificationKey(
 
 /**
  * Return a short human-readable description for the educational UI.
+ * @see https://csrc.nist.gov/pubs/fips/204/final
  */
 export function describeAlgorithm(): string {
   return [
@@ -585,6 +599,8 @@ export function describeAlgorithm(): string {
 
 /**
  * Produce a stable summary suitable for instrumentation panels.
+ * @param signatureHex Signature encoded as hexadecimal.
+ * @see https://csrc.nist.gov/pubs/fips/204/final
  */
 export function summarizeSignature(signatureHex: string): {
   bytes: number
@@ -602,6 +618,8 @@ export function summarizeSignature(signatureHex: string): {
 
 /**
  * Produce a stable summary suitable for key diagnostics.
+ * @param publicKeyHex Public verification key encoded as hexadecimal.
+ * @see https://csrc.nist.gov/pubs/fips/204/final
  */
 export function summarizePublicKey(publicKeyHex: string): {
   bytes: number
@@ -621,6 +639,8 @@ export function summarizePublicKey(publicKeyHex: string): {
  * Produce a stable summary suitable for secret-key diagnostics.
  *
  * This intentionally never returns the secret material itself.
+ * @param secretKeyHex Secret signing key encoded as hexadecimal.
+ * @see https://csrc.nist.gov/pubs/fips/204/final
  */
 export function summarizeSecretKey(secretKeyHex: string): {
   bytes: number

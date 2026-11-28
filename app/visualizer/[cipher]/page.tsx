@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { buildCipherMetadata } from "@/lib/seo/site";
 import WorkspaceLayout from "../../../components/layout/WorkspaceLayout";
 import CipherLayout from "../../../components/cipher/CipherLayout";
 import GcmTamperDemo from "../../../components/cipher/GcmTamperDemo";
@@ -13,6 +15,26 @@ export async function generateStaticParams() {
   return CIPHER_REGISTRY.map((cipher) => ({
     cipher: cipher.id,
   }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ cipher: string }>;
+}): Promise<Metadata> {
+  const resolvedParams = await params;
+  const cipher = CIPHER_REGISTRY.find(
+    (item) => item.id === resolvedParams.cipher,
+  );
+
+  if (!cipher) {
+    return {
+      title: "Cipher Not Found | CryptoViz",
+      robots: { index: false, follow: false },
+    };
+  }
+
+  return buildCipherMetadata(cipher);
 }
 
 // Next.js dynamic routing expects params to be a Promise in Next 15+

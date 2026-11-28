@@ -131,6 +131,7 @@ export function keccakP(
  * This API is intentionally documented at the engine boundary so callers
  * can understand the input contract without opening the implementation.
  * @param state Input required by the Keccak P operation.
+ * @param rounds Optional permutation round count.
  * @returns The operation result produced by the cipher engine.
  * @see https://csrc.nist.gov/pubs/fips/46-3/final — FIPS 46-3.
  */
@@ -215,6 +216,8 @@ export function keccakP(
  * This API is intentionally documented at the engine boundary so callers
  * can understand the input contract without opening the implementation.
  * @param state Input required by the Keccak F1600 operation.
+ * @param steps Optional trace array for intermediate state steps.
+ * @param stepLabelPrefix Optional label prefix for recorded permutation steps.
  * @returns The operation result produced by the cipher engine.
  * @see https://csrc.nist.gov/pubs/fips/46-3/final — FIPS 46-3.
  */

@@ -206,7 +206,7 @@ describe('DHMitMVisualizer — render smoke test', () => {
 // ---------------------------------------------------------------------------
 
 describe('StepAnimator — isMilestone badge', () => {
-  it('renders the Milestone badge when a step has isMilestone=true', () => {
+  it('renders the Phase badge when a step has isMilestone=true', () => {
     const steps = [
       makeStep(0, { isMilestone: true }),
       makeStep(1),
@@ -218,10 +218,10 @@ describe('StepAnimator — isMilestone badge', () => {
         onStepChange: vi.fn(),
       }),
     )
-    expect(getByText('Milestone')).toBeTruthy()
+    expect(getByText('Phase')).toBeTruthy()
   })
 
-  it('does not render the Milestone badge when isMilestone is false', () => {
+  it('does not render the Phase badge when isMilestone is false', () => {
     const steps = [makeStep(0, { isMilestone: false })]
     const { queryByText } = render(
       React.createElement(StepAnimator, {
@@ -230,7 +230,7 @@ describe('StepAnimator — isMilestone badge', () => {
         onStepChange: vi.fn(),
       }),
     )
-    expect(queryByText('Milestone')).toBeNull()
+    expect(queryByText('Phase')).toBeNull()
   })
 })
 

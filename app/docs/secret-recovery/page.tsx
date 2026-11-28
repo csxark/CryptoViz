@@ -1,6 +1,15 @@
+import type { Metadata } from 'next';
+import { buildPageMetadata } from '@/lib/seo/site';
+
+export const metadata: Metadata = buildPageMetadata({
+  path: "/docs/secret-recovery/",
+  title: "Secret Recovery & Shamir Secret Sharing Guide | CryptoViz",
+  description: "Documentation covering Shamir Secret Sharing polynomial interpolation, threshold shares (k-of-n), and finite-field reconstruction mechanics.",
+});
+
 export default function SecretRecoveryDocs() {
   return (
-    <main className="max-w-5xl mx-auto px-6 py-10">
+    <div className="max-w-5xl mx-auto px-6 py-10">
       <h1 className="text-4xl font-bold mb-6">
         Interactive Secret Recovery Simulator
       </h1>
@@ -42,6 +51,6 @@ export default function SecretRecoveryDocs() {
         <li>Adi Shamir – "How to Share a Secret" (1979)</li>
         <li>Threshold Cryptography</li>
       </ul>
-    </main>
+    </div>
   );
 }

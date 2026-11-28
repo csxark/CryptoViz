@@ -51,7 +51,7 @@ describe("SessionComparisonVisualizer", () => {
     expect(screen.getByTestId("responsive-container")).toBeInTheDocument();
 
     // Click Algorithm Diff Grid Tab
-    const tableTabBtn = screen.getByRole("button", {
+    const tableTabBtn = screen.getByRole("tab", {
       name: /Algorithm Diff Grid/i,
     });
     fireEvent.click(tableTabBtn);
@@ -59,7 +59,7 @@ describe("SessionComparisonVisualizer", () => {
     expect(screen.getByText("AES-GCM (128-bit)")).toBeInTheDocument();
 
     // Click Environmental Specs Tab
-    const envTabBtn = screen.getByRole("button", {
+    const envTabBtn = screen.getByRole("tab", {
       name: /Environmental Specs/i,
     });
     fireEvent.click(envTabBtn);
@@ -68,7 +68,7 @@ describe("SessionComparisonVisualizer", () => {
     ).toBeInTheDocument();
 
     // Click Educational Insights Tab
-    const eduTabBtn = screen.getByRole("button", {
+    const eduTabBtn = screen.getByRole("tab", {
       name: /Educational Insights/i,
     });
     fireEvent.click(eduTabBtn);

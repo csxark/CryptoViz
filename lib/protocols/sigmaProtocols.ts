@@ -412,7 +412,10 @@ export function runCheatingExperiment(
 
   for (let attempt = 0; attempt < attempts; attempt += 1) {
     const guess = BigInt(attempt % space);
-    const actualChallenge = BigInt((attempt * 7 + 3) % space);
+    const actualChallenge = simpleHashToChallenge(params, [
+      attempt.toString(),
+      "verifier-challenge",
+    ]);
     const transcript = cheatingProver(
       params,
       y,
@@ -437,7 +440,7 @@ export function runCheatingExperiment(
     successes,
     challengeSpace: space,
     theoreticalProbability: Number((1 / space).toFixed(4)),
-    observedProbability: Number((successes / attempts).toFixed(4)),
+    observedProbability: attempts > 0 ? Number((successes / attempts).toFixed(4)) : 0,
     transcripts,
     trace: [
       step(

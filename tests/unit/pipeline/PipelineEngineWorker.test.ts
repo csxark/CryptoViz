@@ -1,6 +1,7 @@
 
 import { describe, expect, it } from 'vitest'
-import { checkCompatibility, createPipelineStage } from '@/lib/pipeline/pipelineTypes'
+import { checkCompatibility } from '@/lib/pipeline/pipelineTypes'
+import { createPipelineStage } from '@/lib/pipeline/pipelineEngine'
 describe('pipeline registry/type layer', () => {
   it('creates a stage with declared data types', () => {
     const stage = createPipelineStage('sha256')

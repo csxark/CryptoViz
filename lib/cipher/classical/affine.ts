@@ -371,6 +371,7 @@ function affineFast(
  * @param key     - Key string: "a,b" (e.g. "5,8") or just "a" (b defaults to 0).
  * @param options - CipherOptions; set `instrument: true` for step-by-step trace.
  * @returns       - CipherResult with the encrypted output and trace steps.
+ * @see https://cacr.uwaterloo.ca/hac/
  */
 export function encrypt(
   input: string,
@@ -391,6 +392,7 @@ export function encrypt(
  * @param key     - Key string: "a,b" (e.g. "5,8") or just "a" (b defaults to 0).
  * @param options - CipherOptions; set `instrument: true` for step-by-step trace.
  * @returns       - CipherResult with the decrypted output and trace steps.
+ * @see https://cacr.uwaterloo.ca/hac/
  */
 export function decrypt(
   input: string,
@@ -419,6 +421,7 @@ export function decrypt(
  * - Identity transform (a=1, b=0).
  * - Small input (single character).
  * - Multi-word input with spaces and punctuation.
+ * @see https://cacr.uwaterloo.ca/hac/
  */
 export const TEST_VECTORS: TestVector[] = [
   {

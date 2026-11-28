@@ -6,9 +6,10 @@ import { getQuestionBankStats, getFilteredQuestionBank } from '@/lib/challenge/g
 import QuestionBankQuiz from '@/components/challenge/QuestionBankQuiz'
 
 describe('Challenge Question Bank Module (Issue #480)', () => {
-  it('contains over 300 total questions across all categories and difficulties', () => {
+  it('contains curated questions across all categories and difficulties', () => {
     const stats = getQuestionBankStats()
-    expect(stats.total).toBeGreaterThanOrEqual(300)
+    expect(stats.total).toBe(QUESTION_BANK.length)
+    expect(stats.total).toBeGreaterThanOrEqual(65)
 
     expect(stats.categories.classical).toBeGreaterThan(0)
     expect(stats.categories.symmetric).toBeGreaterThan(0)

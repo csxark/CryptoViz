@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useMemo } from 'react'
+import { useMemo, useState, useEffect } from 'react'
 import { CIPHER_REGISTRY, type CipherDefinition } from '../../lib/cipher/registry'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -58,12 +58,13 @@ function getRecommendedCiphers(cipherId: string): CipherDefinition[] {
 
 function getCategoryProgress(cipherId: string): { explored: number; total: number; category: CipherDefinition['category'] } | null {
   const current = CIPHER_REGISTRY.find((c) => c.id === cipherId)
-  if (!current || typeof window === 'undefined') return null
+  if (!current) return null
 
   const category = current.category
   const categoryTotal = CIPHER_REGISTRY.filter((c) => c.category === category).length
 
-  // Count recently-viewed ciphers in this category from localStorage
+  // Count recently-viewed ciphers in this category from localStorage.
+  // Safe to call only after mount (never during SSR).
   try {
     const raw = localStorage.getItem('cryptoviz-recently-viewed')
     const viewed: string[] = raw ? (JSON.parse(raw) as string[]) : []
@@ -149,7 +150,18 @@ function RelatedResources({ cipherId }: { cipherId: string }) {
 // ─── Category progress indicator ─────────────────────────────────────────────
 
 function CategoryProgress({ cipherId }: { cipherId: string }) {
-  const progress = useMemo(() => getCategoryProgress(cipherId), [cipherId])
+  // SSR-safe: start with null so server and first client render match.
+  // After mount, read localStorage and update state.
+  const [progress, setProgress] = useState<{
+    explored: number
+    total: number
+    category: CipherDefinition['category']
+  } | null>(null)
+
+  useEffect(() => {
+    setProgress(getCategoryProgress(cipherId))
+  }, [cipherId])
+
   if (!progress) return null
 
   const pct = Math.round((progress.explored / progress.total) * 100)

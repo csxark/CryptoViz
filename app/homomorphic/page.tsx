@@ -1,19 +1,14 @@
-'use client'
+import type { Metadata } from 'next';
+import { buildPageMetadata } from '@/lib/seo/site';
+import HomomorphicClient from './HomomorphicClient';
 
-import React from 'react'
-import Breadcrumbs from '@/components/layout/Breadcrumbs'
-import Navbar from '@/components/layout/Navbar'
-import HomomorphicWorkbench from '@/components/homomorphic/HomomorphicWorkbench'
+export const metadata: Metadata = buildPageMetadata({
+  path: '/homomorphic/',
+  title: 'Homomorphic Encryption Workbench | CryptoViz',
+  description:
+    'Experiment with partially and somewhat homomorphic encryption schemes to compute additions and multiplications directly over encrypted ciphertexts.',
+});
 
 export default function HomomorphicPage() {
-  return (
-    <div className="min-h-screen bg-zinc-50 text-zinc-950 dark:bg-zinc-950 dark:text-zinc-100">
-      <Navbar />
-
-      <main className="mx-auto max-w-7xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
-        <Breadcrumbs items={[{ label: 'Sandbox' }, { label: 'Homomorphic' }]} />
-        <HomomorphicWorkbench />
-      </main>
-    </div>
-  )
+  return <HomomorphicClient />;
 }

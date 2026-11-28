@@ -3,18 +3,20 @@ import { Metadata } from 'next';
 import Navbar from '../../components/layout/Navbar';
 import Footer from '../../components/layout/footer';
 import KeySizeEstimator from '../../components/key-size/KeySizeEstimator';
+import { buildPageMetadata } from '@/lib/seo/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: '/key-size/',
   title: 'Key Size Security Estimator | CryptoViz',
   description: 'Interactive visualization of cryptographic key sizes and brute-force difficulty across Symmetric, RSA, and ECC algorithms.',
-};
+});
 
 export default function KeySizePage() {
   return (
     <div className="min-h-screen bg-zinc-50 text-zinc-950 dark:bg-[#09090B] dark:text-zinc-100 font-sans antialiased flex flex-col">
       <Navbar />
 
-      <main className="flex-grow mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="flex-grow mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <header className="mb-12 max-w-3xl">
           <div className="inline-flex items-center rounded-full border border-teal-500/30 bg-teal-500/10 px-3 py-1 text-sm font-medium text-teal-600 dark:text-teal-400 mb-4">
             Security Tool
@@ -30,7 +32,7 @@ export default function KeySizePage() {
         </header>
 
         <KeySizeEstimator />
-      </main>
+      </div>
       
       <Footer />
     </div>

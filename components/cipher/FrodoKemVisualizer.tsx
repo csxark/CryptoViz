@@ -15,7 +15,12 @@ import {
 } from '../../lib/cipher/asymmetric/frodokem';
 import { Shield, Cpu, Key, ArrowRight, RefreshCw, BarChart2, Info, CheckCircle2, Zap, Layers } from 'lucide-react';
 
-export default function FrodoKemVisualizer() {
+export default function FrodoKemVisualizer({
+  headingLevel = 'h2',
+}: {
+  headingLevel?: 'h1' | 'h2';
+}) {
+  const HeadingTag = headingLevel;
   const [activeTab, setActiveTab] = useState<'keygen' | 'encaps' | 'decaps' | 'compare'>('keygen');
   const [seedA, setSeedA] = useState<number>(42);
   const [dimension, setDimension] = useState<number>(4); // 4x4 matrix for visual clarity
@@ -110,9 +115,9 @@ export default function FrodoKemVisualizer() {
             <Shield className="h-3.5 w-3.5" />
             Unstructured LWE Lattice Cryptography
           </div>
-          <h2 className="mt-2 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-3xl">
+          <HeadingTag className="mt-2 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-3xl">
             FrodoKEM Interactive Matrix Visualizer
-          </h2>
+          </HeadingTag>
           <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
             Explore Learning With Errors (LWE) matrix mathematics and contrast FrodoKEM with ML-KEM (Kyber).
           </p>

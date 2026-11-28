@@ -91,6 +91,8 @@ function decompose(n: bigint): { d: bigint; s: number } {
  * parameter assistant. For larger values the UI deliberately reports that
  * a local educational check was performed rather than claiming a
  * production-grade primality certificate.
+ * @param n Matrix dimension or integer modulus/candidate.
+ * @see https://csrc.nist.gov/pubs/fips/186/5/final
  */
 export function isProbablePrime(n: bigint): boolean {
   if (n < 2n) return false

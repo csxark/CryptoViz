@@ -2,6 +2,7 @@
  * Helper utilities for Serpent block cipher (NESSIE / Anderson-Biham-Knudsen 1998)
  * Provides 32-bit rotations, bit-slice S-box permutations, linear transformations,
  * and byte/word conversion utilities.
+ * @see https://www.cl.cam.ac.uk/~rja14/serpent.html
  */
 
 export const PHI = 0x9e3779b9;
@@ -122,6 +123,7 @@ export function bytesToHex(bytes: Uint8Array): string {
 
 /**
  * Standard 4-bit S-boxes for Serpent (S0 .. S7)
+ * @see https://www.cl.cam.ac.uk/~rja14/serpent.html
  */
 export const SBOXES: readonly (readonly number[])[] = [
   [3, 8, 15, 1, 10, 6, 5, 11, 14, 13, 4, 2, 7, 0, 9, 12],
@@ -152,6 +154,9 @@ export const INVERSE_SBOXES: readonly (readonly number[])[] = SBOXES.map((box) =
 
 /**
  * Performs nibble-by-nibble substitution on four 32-bit words
+ * @param words Four 32-bit state words.
+ * @param sboxIndex Serpent S-box index (0-7).
+ * @see https://www.cl.cam.ac.uk/~rja14/serpent.html
  */
 export function applySboxWords(words: number[], sboxIndex: number): number[] {
   const box = SBOXES[sboxIndex & 7];

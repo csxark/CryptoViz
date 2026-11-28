@@ -2,12 +2,13 @@ import React from 'react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import VisualSecretSharing from '@/components/visual-crypto/VisualSecretSharing'
+import { buildPageMetadata } from '@/lib/seo/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: '/visual-cryptography/',
   title: 'Naor-Shamir Visual Cryptography | CryptoViz',
-  description:
-    'Interactive Naor-Shamir (2,2) Visual Secret Sharing visualizer. Draw a binary secret image, split it into two subpixel transparency slides, and overlay them to decrypt optically.',
-}
+  description: 'Interactive Naor-Shamir (2,2) Visual Secret Sharing visualizer. Draw a binary secret image, split it into two subpixel transparency slides, and overlay them to decrypt optically.',
+});
 
 export default function VisualCryptographyPage() {
   return (

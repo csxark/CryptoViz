@@ -3,7 +3,14 @@
 import { useState } from "react";
 import { certificateValidationSteps } from "@/lib/certificateValidation";
 
-export default function CertificateValidationVisualizer() {
+export default function CertificateValidationVisualizer({
+  headingLevel = "h1",
+  showHeader = true,
+}: {
+  headingLevel?: "h1" | "h2";
+  showHeader?: boolean;
+}) {
+  const HeadingTag = headingLevel;
   const [currentStep, setCurrentStep] = useState(0);
 
   const step = certificateValidationSteps[currentStep];
@@ -34,22 +41,23 @@ export default function CertificateValidationVisualizer() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-gradient-to-br dark:from-[#081419] dark:via-[#09090B] dark:to-[#120d1d]">
-      <main className="mx-auto max-w-7xl px-6 py-12">
-        {/* Header */}
-        <div className="mb-10 border-b border-zinc-200 pb-10 dark:border-[#2A2A31]">
-          <span className="inline-flex rounded-full border border-teal-200 bg-teal-50 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-[#00C2AE] dark:border-[#0C3634] dark:bg-[#0C3634]/40">
-            Certificate & Trust
-          </span>
+      <div className="mx-auto max-w-7xl px-6 py-12">
+        {showHeader && (
+          <div className="mb-10 border-b border-zinc-200 pb-10 dark:border-[#2A2A31]">
+            <span className="inline-flex rounded-full border border-teal-200 bg-teal-50 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-[#00C2AE] dark:border-[#0C3634] dark:bg-[#0C3634]/40">
+              Certificate & Trust
+            </span>
 
-          <h1 className="mt-5 text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
-            Certificate Validation
-          </h1>
+            <HeadingTag className="mt-5 text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
+              Certificate Validation
+            </HeadingTag>
 
-          <p className="mt-4 max-w-3xl text-lg leading-8 text-zinc-600 dark:text-[#B3B3B8]">
-            Explore how X.509 certificates are chained, verified, and
-            connected to a trusted certificate authority.
-          </p>
-        </div>
+            <p className="mt-4 max-w-3xl text-lg leading-8 text-zinc-600 dark:text-[#B3B3B8]">
+              Explore how X.509 certificates are chained, verified, and
+              connected to a trusted certificate authority.
+            </p>
+          </div>
+        )}
 
         {/* Progress */}
         <section className="mb-8 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-[#2A2A31] dark:bg-[#16161A]">
@@ -419,7 +427,7 @@ export default function CertificateValidationVisualizer() {
             ))}
           </div>
         </section>
-      </main>
+      </div>
     </div>
   );
 }

@@ -50,7 +50,7 @@ export default function PageTemplate({
   const styles = categoryStyles[category];
 
   return (
-    <main
+    <div
       className={`mx-auto w-full max-w-7xl space-y-8 px-4 py-10 sm:px-6 lg:px-8 ${className}`.trim()}
     >
       {breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
@@ -78,6 +78,6 @@ export default function PageTemplate({
 )}
 
       {children}
-    </main>
+    </div>
   );
 }

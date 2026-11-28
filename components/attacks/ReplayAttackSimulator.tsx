@@ -61,9 +61,9 @@ export default function ReplayAttackSimulator() {
           <ShieldAlert className="h-3.5 w-3.5" />
           REPLAY ATTACK SIMULATION
         </div>
-        <h2 className="text-2xl sm:text-3xl font-black text-zinc-900 dark:text-white">
+        <h1 className="text-2xl sm:text-3xl font-black text-zinc-900 dark:text-white">
           Network Protocol Replay Attack
-        </h2>
+        </h1>
         <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-3xl">
           Demonstrates how an eavesdropping malicious actor can intercept valid encrypted or signed transmission payloads and re-send them to duplicate transactions, unless cryptographic nonces or timestamps are enforced.
         </p>

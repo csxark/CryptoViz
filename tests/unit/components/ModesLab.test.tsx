@@ -11,11 +11,13 @@ describe('ModesLab Block Grouping & Error Propagation', () => {
     expect(screen.getByLabelText(/Flip one plaintext byte/i)).toBeDefined()
   })
 
-  it('displays mode chaining diagram trigger button', () => {
+  it('displays cipher mode comparison and byte highlight indicator', async () => {
     render(<ModesLab />)
 
-    const button = screen.getByText(/View Mode Chaining Diagrams & Feedback Flow/i)
-    expect(button).toBeDefined()
+    expect(screen.getByRole('region', { name: /Cipher mode comparison/i })).toBeDefined()
+    expect(screen.getByText(/Flip one plaintext byte/i)).toBeDefined()
+    expect(await screen.findByText('CBC')).toBeDefined()
+    expect(await screen.findByText('CTR')).toBeDefined()
   })
 
   it('renders without crashing and computes results when window.Worker is unavailable (SSR/JSDOM safety)', async () => {

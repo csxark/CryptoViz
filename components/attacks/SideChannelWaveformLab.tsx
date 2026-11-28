@@ -53,7 +53,12 @@ function cycleFromSample(cycles: RsaCycle[], sample: number) {
   );
 }
 
-export default function SideChannelWaveformLab() {
+export default function SideChannelWaveformLab({
+  headingLevel = "h1",
+}: {
+  headingLevel?: "h1" | "h2";
+}) {
+  const HeadingTag = headingLevel;
   const { waveform, cycles } = useMemo(() => buildRsaWaveform(), []);
   const { cells, accessedLines } = useMemo(() => buildCacheHeatmap(), []);
 
@@ -104,12 +109,12 @@ export default function SideChannelWaveformLab() {
         <p className="text-xs font-black uppercase tracking-[0.3em] text-cyan-300">
           Hardware security laboratory
         </p>
-        <h2
+        <HeadingTag
           id="side-channel-lab-title"
           className="mt-3 text-3xl font-black tracking-tight text-white sm:text-4xl"
         >
           Microarchitectural &amp; Power Side-Channel Analyzer
-        </h2>
+        </HeadingTag>
         <p className="mt-3 max-w-4xl text-sm leading-7 text-slate-300">
           A deterministic, local simulation of RSA Simple Power Analysis,
           AES Differential Power Analysis, and Flush+Reload cache leakage.

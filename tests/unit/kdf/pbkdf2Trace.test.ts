@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { describePbkdf2Stages, estimateOfflineCrackYears, OWASP_MIN_ITERATIONS } from '@/lib/kdf/pbkdf2Trace'
 
 describe('describePbkdf2Stages', () => {
-  it('produces 5 descriptive stages including password, salt, iterations, OWASP check, and truncation', () => {
+  it('produces 6 descriptive stages including password, salt, iterations, XOR accumulator, OWASP check, and truncation', () => {
     const steps = describePbkdf2Stages({
       passwordLength: 12,
       saltHex: 'a1b2c3d4e5f60718',
@@ -10,17 +10,18 @@ describe('describePbkdf2Stages', () => {
       hash: 'SHA-256',
       keyLength: 32,
     })
-    expect(steps).toHaveLength(5)
+    expect(steps).toHaveLength(6)
     expect(steps.map((s) => s.label)).toEqual([
-      'Import password as key material',
-      'Combine with salt',
-      'Run 600,000 HMAC-SHA-256 rounds',
+      'Import password as HMAC key',
+      'Build the first HMAC input',
+      `Chain ${(600_000).toLocaleString()} HMAC-SHA-256 iterations`,
+      'XOR every U value into F',
       'Iteration count vs. OWASP guidance',
       'Truncate to requested key length',
     ])
   })
 
-  it('flags iteration counts below the OWASP floor', () => {
+  it('flags iteration counts below the OWASP recommendation', () => {
     const steps = describePbkdf2Stages({
       passwordLength: 8,
       saltHex: 'aa',
@@ -29,7 +30,8 @@ describe('describePbkdf2Stages', () => {
       keyLength: 32,
     })
     const owaspStep = steps.find((s) => s.label.includes('OWASP'))
-    expect(owaspStep?.detail).toContain('below the OWASP 2023 floor')
+    expect(owaspStep?.detail).toContain('below the OWASP recommendation of')
+    expect(owaspStep?.detail).toContain(OWASP_MIN_ITERATIONS['SHA-256'].toLocaleString())
   })
 
   it('confirms iteration counts meeting the OWASP floor', () => {

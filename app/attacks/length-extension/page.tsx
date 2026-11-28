@@ -1,14 +1,16 @@
 import LengthExtensionSimulator from "@/components/attacks/LengthExtensionSimulator";
+import type { Metadata } from 'next';
+import { buildPageMetadata } from '@/lib/seo/site';
 
-export const metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: '/attacks/length-extension/',
   title: "SHA-256 Length Extension Attack Simulator — CryptoViz",
-  description:
-    "Watch a length-extension attack forge a valid H(secret || message || extra) MAC without ever learning the secret, exploiting the Merkle–Damgård structure of SHA-256.",
-};
+  description: "Watch a length-extension attack forge a valid H(secret || message || extra) MAC without ever learning the secret, exploiting the Merkle–Damgård structure of SHA-256.",
+});
 
 export default function LengthExtensionAttackPage() {
   return (
-    <main className="mx-auto max-w-4xl px-4 py-10">
+    <div className="mx-auto max-w-4xl px-4 py-10">
       <h1 className="mb-2 text-2xl font-semibold text-zinc-900 dark:text-white">
         SHA-256 Length Extension Attack Simulator
       </h1>
@@ -20,6 +22,6 @@ export default function LengthExtensionAttackPage() {
         the attack below against a simulated vulnerable server.
       </p>
       <LengthExtensionSimulator />
-    </main>
+    </div>
   );
 }

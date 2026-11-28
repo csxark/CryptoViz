@@ -83,7 +83,7 @@ export default function CaseStudiesHub() {
     <div className="min-h-screen bg-zinc-50 text-zinc-950 dark:bg-zinc-950 dark:text-zinc-100">
       <Navbar />
 
-      <main className="mx-auto max-w-7xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
         {/* Header */}
         <header className="space-y-4">
           <div className="flex items-center gap-2">
@@ -305,7 +305,7 @@ export default function CaseStudiesHub() {
             </button>
           </div>
         )}
-      </main>
+      </div>
     </div>
   )
 }

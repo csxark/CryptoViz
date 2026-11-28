@@ -14,12 +14,14 @@
 
 import type { CryptographicOperation } from './types'
 
+/** Semantic cryptographic capability descriptor for a cipher entry. @see https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final */
 export interface AlgorithmCapability {
   primaryOperation: CryptographicOperation
   supportedOperations: CryptographicOperation[]
   description: string
 }
 
+/** Lookup table mapping algorithm IDs to primary and supported cryptographic operations. @see https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final */
 export const ALGORITHM_CAPABILITIES: Record<string, AlgorithmCapability> = {
   // --- Digital Signatures (Sign / Verify) ---
   ed25519: {
@@ -228,6 +230,9 @@ export const ALGORITHM_CAPABILITIES: Record<string, AlgorithmCapability> = {
 
 /**
  * Resolves the semantic capabilities for an algorithm in the registry.
+ * @param id Algorithm identifier in CIPHER_REGISTRY.
+ * @param category Cipher category string.
+ * @see https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
  */
 export function getAlgorithmCapability(id: string, category: string): AlgorithmCapability {
   if (ALGORITHM_CAPABILITIES[id]) {

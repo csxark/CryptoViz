@@ -1,8 +1,16 @@
 import Link from "next/link";
+import type { Metadata } from 'next';
+import { buildPageMetadata } from '@/lib/seo/site';
+
+export const metadata: Metadata = buildPageMetadata({
+  path: "/docs/tls13-handshake/",
+  title: "TLS 1.3 Handshake Documentation — Key Exchange & Key Schedule | CryptoViz",
+  description: "Technical guide to the TLS 1.3 (RFC 8446) handshake: ClientHello, ECDHE forward secrecy, HKDF key schedule, certificates, and encrypted application traffic.",
+});
 
 export default function TLS13HandshakeDocs() {
   return (
-    <main className="max-w-5xl mx-auto px-6 py-10">
+    <div className="max-w-5xl mx-auto px-6 py-10">
       <h1 className="text-4xl font-bold mb-6">
         TLS 1.3 Handshake
       </h1>
@@ -147,6 +155,6 @@ export default function TLS13HandshakeDocs() {
           </a>
         </li>
       </ul>
-    </main>
+    </div>
   );
 }

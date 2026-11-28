@@ -217,7 +217,7 @@ function decodeBase64(input: string): EncodingResult {
 
   // Step 1: Remove padding
   const padding = (clean.match(/=+$/) || [""])[0].length
-  const withoutPad = clean.slice(0, clean.length - padding || undefined)
+  const withoutPad = padding > 0 ? clean.slice(0, -padding) : clean
   if (padding > 0) {
     steps.push({
       step: 1,
@@ -327,20 +327,99 @@ function encodeBase32(input: string): EncodingResult {
 function decodeBase32(input: string): EncodingResult {
   const steps: EncodingStep[] = []
   const clean = input.trim().toUpperCase()
-  const padding = (clean.match(/=+$/) || [""])[0].length
-  const withoutPad = clean.slice(0, clean.length - padding || undefined)
 
-  const values = withoutPad.split("").map((ch) => {
-    const idx = B32_CHARS.indexOf(ch)
-    return idx >= 0 ? idx : 0
-  })
+  if (clean.length === 0) {
+    steps.push({
+      step: 1,
+      description: "Empty Base32 input produces empty output",
+      input: "",
+      output: "",
+    })
+    return {
+      input,
+      format: "base32",
+      output: "",
+      steps,
+      inputBytes: 0,
+      outputBytes: 0,
+      sizeRatio: 0,
+      success: true,
+    }
+  }
+
+  const match = clean.match(/^([A-Z2-7]*)(=*)$/)
+  if (!match) {
+    return {
+      input,
+      format: "base32",
+      output: "",
+      steps,
+      inputBytes: clean.length,
+      outputBytes: 0,
+      sizeRatio: 0,
+      success: false,
+      error: "Invalid Base32 input: expected characters A-Z, 2-7, and optional trailing '=' padding",
+    }
+  }
+
+  const [, withoutPad, padStr] = match
+  const padding = padStr.length
+  const rem = withoutPad.length % 8
+  const validUnpadded = rem === 0 || rem === 2 || rem === 4 || rem === 5 || rem === 7
+  const validPadding =
+    padding === 0 || (clean.length % 8 === 0 && padding === (8 - rem) % 8 && rem !== 0)
+
+  if (!validUnpadded || !validPadding) {
+    return {
+      input,
+      format: "base32",
+      output: "",
+      steps,
+      inputBytes: clean.length,
+      outputBytes: 0,
+      sizeRatio: 0,
+      success: false,
+      error: "Invalid Base32 length or '=' padding",
+    }
+  }
+
+  if (padding > 0) {
+    steps.push({
+      step: 1,
+      description: `Remove ${padding} '=' padding character(s)`,
+      input: clean,
+      output: withoutPad,
+    })
+  }
+
+  const values = withoutPad.split("").map((ch) => B32_CHARS.indexOf(ch))
   const binary = values.map((v) => v.toString(2).padStart(5, "0"))
+  steps.push({
+    step: steps.length + 1,
+    description: "Convert each Base32 character back to 5-bit binary",
+    input: withoutPad,
+    output: binary.join(" "),
+  })
+
   const allBits = binary.join("")
   const bytes: number[] = []
   for (let i = 0; i + 8 <= allBits.length; i += 8) {
     bytes.push(parseInt(allBits.slice(i, i + 8), 2))
   }
+  steps.push({
+    step: steps.length + 1,
+    description: "Regroup 5-bit values into 8-bit bytes",
+    input: binary.join(" "),
+    output: bytes.map((b) => `0x${b.toString(16).padStart(2, "0")}`).join(" "),
+  })
+
   const decoded = new TextDecoder().decode(new Uint8Array(bytes))
+  steps.push({
+    step: steps.length + 1,
+    description: "Convert byte values to text using UTF-8",
+    input: bytes.map((b) => `0x${b.toString(16).padStart(2, "0")}`).join(" "),
+    output: decoded,
+  })
 
   return {
     input,
@@ -348,7 +427,7 @@ function decodeBase32(input: string): EncodingResult {
     output: decoded,
     steps,
     inputBytes: clean.length,
-    outputBytes: decoded.length,
+    outputBytes: bytes.length,
     sizeRatio: decoded.length / (clean.length || 1),
     success: true,
   }
@@ -777,7 +856,7 @@ const ENCODERS: Record<EncodingFormat, (input: string) => EncodingResult> = {
 
 const DECODERS: Record<EncodingFormat, (input: string) => EncodingResult> = {
   base64: decodeBase64,
-  base32: (input) => { throw new Error("Not implemented") },
+  base32: decodeBase32,
   hex: decodeHex,
   binary: decodeBinary,
   url: decodeURL,

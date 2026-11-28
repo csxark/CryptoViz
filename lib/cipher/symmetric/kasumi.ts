@@ -287,6 +287,10 @@ function kasumiCore(input: string, key: string, doDecrypt: boolean, instrument: 
 
 /**
  * Encrypt cipher-engine utility export.
+ * @param input Input text or hex payload.
+ * @param key Cryptographic key string or encoded key parameters.
+ * @param options Optional cipher execution and instrumentation options.
+ * @see https://www.3gpp.org/ftp/Specs/archive/35_series/35.202/
  */
 export function encrypt(input: string, key: string, options: CipherOptions = {}): CipherResult {
     validateInput(input)
@@ -295,6 +299,10 @@ export function encrypt(input: string, key: string, options: CipherOptions = {})
 
 /**
  * Decrypt cipher-engine utility export.
+ * @param input Input text or hex payload.
+ * @param key Cryptographic key string or encoded key parameters.
+ * @param options Optional cipher execution and instrumentation options.
+ * @see https://www.3gpp.org/ftp/Specs/archive/35_series/35.202/
  */
 export function decrypt(input: string, key: string, options: CipherOptions = {}): CipherResult {
     validateInput(input)
@@ -304,6 +312,7 @@ export function decrypt(input: string, key: string, options: CipherOptions = {})
 /**
  * TEST VECTORS cipher-engine utility export.
  * Official 3GPP TS 35.202 test vector.
+ * @see https://www.3gpp.org/ftp/Specs/archive/35_series/35.202/
  */
 export const TEST_VECTORS: TestVector[] = [
     {

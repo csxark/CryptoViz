@@ -31,6 +31,7 @@ export type CipherDirection = "encrypt" | "decrypt";
  * Semantic cryptographic operation classification.
  * Primitives must not be forced into an encrypt/decrypt abstraction when they
  * perform hashing, signing, key agreement, KEM, KDF, or secret sharing.
+ * @see https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
  */
 export type CryptographicOperation =
   | "encrypt"

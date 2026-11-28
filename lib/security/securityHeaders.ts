@@ -30,8 +30,12 @@ export const PRODUCTION_CSP_DIRECTIVES: CspDirectives = {
   'default-src': ["'self'"],
   'base-uri': ["'self'"],
   'form-action': ["'self'"],
-  'script-src': ["'self'"],
-  'script-src-elem': ["'self'"],
+  // Next.js static export (`output: 'export'`) emits 6 inline <script> blocks
+  // for RSC flight payloads and Suspense streaming ($RC) without a nonce server.
+  // `script-src-elem` overrides `script-src` for <script> elements in CSP Level 3;
+  // both require 'self' + 'unsafe-inline' while prohibiting 'unsafe-eval' and wildcards.
+  'script-src': ["'self'", "'unsafe-inline'"],
+  'script-src-elem': ["'self'", "'unsafe-inline'"],
   'style-src': ["'self'", "'unsafe-inline'"],
   'img-src': [
     "'self'",
@@ -46,6 +50,7 @@ export const PRODUCTION_CSP_DIRECTIVES: CspDirectives = {
     "'self'",
     'https://api.github.com',
     'https://vercel-insights.com',
+    'https://va.vercel-scripts.com',
     'https://supabase.co',
   ],
   'worker-src': ["'self'", 'blob:'],

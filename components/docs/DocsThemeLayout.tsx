@@ -24,7 +24,7 @@ export default function DocsThemeLayout({
   const sections = groupDocsNavigation();
 
   return (
-    <main className={classNames.page}>
+    <div className={classNames.page}>
       <section className={classNames.shell}>
         <header className={classNames.hero}>
           <div className="relative isolate px-6 py-10 sm:px-10">
@@ -130,6 +130,6 @@ export default function DocsThemeLayout({
           <div className="grid gap-6">{children}</div>
         </section>
       </section>
-    </main>
+    </div>
   );
 }

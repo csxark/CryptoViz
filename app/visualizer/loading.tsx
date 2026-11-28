@@ -5,7 +5,7 @@ export default function VisualizerLoading() {
     <div className="min-h-screen bg-zinc-50 text-zinc-950 dark:bg-zinc-950 dark:text-zinc-100">
       <Navbar />
 
-      <main
+      <div
         aria-label="Loading visualizers"
         className="mx-auto max-w-7xl space-y-10 px-4 py-10 sm:px-6 lg:px-8"
       >
@@ -68,7 +68,7 @@ export default function VisualizerLoading() {
             ))}
           </div>
         </section>
-      </main>
+      </div>
     </div>
   )
 }

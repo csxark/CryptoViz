@@ -29,10 +29,10 @@ export default function WorkspaceLayout({ children, activeCipherId }: WorkspaceL
       <div className="mx-auto flex max-w-[1450px] flex-col md:flex-row items-start">
         <Sidebar ciphers={sidebarCiphers} activeCipherId={activeCipherId} />
 
-        <main className="min-w-0 flex-1 bg-white dark:bg-zinc-900/10 border-x border-zinc-200 dark:border-zinc-800 min-h-[calc(100vh-88px)]">
+        <div className="min-w-0 flex-1 bg-white dark:bg-zinc-900/10 border-x border-zinc-200 dark:border-zinc-800 min-h-[calc(100vh-88px)]">
           <WorkspaceHeader activeCipherId={activeCipherId} />
           {children}
-        </main>
+        </div>
       </div>
     </div>
   )

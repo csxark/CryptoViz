@@ -135,9 +135,9 @@ export default function OpenPGPExplorer() {
               <Shield className="w-4 h-4 text-teal-400" />
               RFC 4880 & RFC 9580 Standard Pipeline
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
               OpenPGP Workflow Explorer
-            </h2>
+            </h1>
             <p className="mt-2 text-zinc-300 max-w-3xl leading-relaxed text-sm sm:text-base">
               Explore how OpenPGP securely sends data by combining asymmetric signing, compression, and symmetric session key encryption into a standardized packet hierarchy.
             </p>

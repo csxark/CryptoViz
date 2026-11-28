@@ -207,6 +207,7 @@ function trithemiusFast(input: string, decrypting: boolean): CipherResult {
  * @param _key    - Unused (Trithemius has no key — shift is positional).
  * @param options - CipherOptions; set `instrument: true` for step-by-step trace.
  * @returns       - CipherResult with the encrypted output and trace steps.
+ * @see https://cacr.uwaterloo.ca/hac/
  */
 export function encrypt(
   input: string,
@@ -228,6 +229,7 @@ export function encrypt(
  * @param _key    - Unused (Trithemius has no key).
  * @param options - CipherOptions; set `instrument: true` for step-by-step trace.
  * @returns       - CipherResult with the decrypted output and trace steps.
+ * @see https://cacr.uwaterloo.ca/hac/
  */
 export function decrypt(
   input: string,
@@ -255,6 +257,7 @@ export function decrypt(
  *   HELLO: H(7+0)→H, E(4+1)→F, L(11+2)→N, L(11+3)→O, O(14+4)→S = HFNOS
  *   ABC:   A(0+0)→A, B(1+1)→C, C(2+2)→E = ACE
  *   ATTACK: A(0+0)→A, T(19+1)→U, T(19+2)→V, A(0+3)→D, C(2+4)→G, K(10+5)→P = AUVDGP
+ * @see https://cacr.uwaterloo.ca/hac/
  */
 export const TEST_VECTORS: TestVector[] = [
   {

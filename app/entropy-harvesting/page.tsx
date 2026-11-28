@@ -1,4 +1,13 @@
+import type { Metadata } from 'next';
 import EntropyConditioner from '@/components/entropy/EntropyConditioner';
+import { buildPageMetadata } from '@/lib/seo/site';
+
+export const metadata: Metadata = buildPageMetadata({
+  path: '/entropy-harvesting/',
+  title: 'Physical Entropy Harvesting & Min-Entropy Conditioner | CryptoViz',
+  description:
+    'Interactive laboratory demonstrating physical entropy collection, min-entropy estimation, and cryptographic conditioning into uniform random bits.',
+});
 
 export default function EntropyHarvestingPage() {
   return (

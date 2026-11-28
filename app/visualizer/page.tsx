@@ -3,13 +3,15 @@ import PinnedCiphers from '../../components/cipher/PinnedCiphers'
 import RecentlyViewedCiphers from '../../components/cipher/RecentlyViewedCiphers'
 import VisualizerDiscoveryFlow from '../../components/cipher/VisualizerDiscoveryFlow'
 import { CIPHER_REGISTRY } from '../../lib/cipher/registry'
+import type { Metadata } from 'next';
+import { buildPageMetadata } from '@/lib/seo/site';
 
 export default function VisualizerIndex() {
   return (
     <div className="min-h-screen bg-zinc-50 text-zinc-950 dark:bg-zinc-950 dark:text-zinc-100">
       <Navbar />
 
-      <main className="mx-auto max-w-7xl space-y-10 px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl space-y-10 px-4 py-10 sm:px-6 lg:px-8">
         <header className="max-w-3xl">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal-600 dark:text-teal-400">
             Cipher visualizer
@@ -26,13 +28,13 @@ export default function VisualizerIndex() {
         <RecentlyViewedCiphers ciphers={CIPHER_REGISTRY} />
 
         <VisualizerDiscoveryFlow />
-      </main>
+      </div>
     </div>
   )
 }
 
-export const metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: '/visualizer/',
   title: 'Cipher Visualizers Hub | CryptoViz',
-  description:
-    'Dedicated interactive visualizers, step-by-step state animations, and mathematical proofs for classical, symmetric, asymmetric, and hash ciphers.',
-}
+  description: 'Dedicated interactive visualizers, step-by-step state animations, and mathematical proofs for classical, symmetric, asymmetric, and hash ciphers.',
+});

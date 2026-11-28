@@ -57,9 +57,9 @@ export default function EcbPatternLeakageSimulator() {
           <ShieldAlert className="h-3.5 w-3.5" />
           ECB MODE PATTERN LEAKAGE SIMULATION
         </div>
-        <h2 className="text-2xl sm:text-3xl font-black text-zinc-900 dark:text-white">
+        <h1 className="text-2xl sm:text-3xl font-black text-zinc-900 dark:text-white">
           Electronic Codebook (ECB) Pattern Vulnerability
-        </h2>
+        </h1>
         <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-3xl">
           Demonstrates how Electronic Codebook (ECB) mode encrypts identical plaintext blocks into identical ciphertext blocks without initialization vectors, preserving underlying image patterns and creating critical security leaks.
         </p>

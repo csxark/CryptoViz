@@ -5,18 +5,19 @@ import Footer from '@/components/layout/footer';
 import CryptoAuditSandbox from '@/components/security/CryptoAuditSandbox'
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { buildPageMetadata } from '@/lib/seo/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: '/audit-sandbox/',
   title: 'Cryptographic Code Audit Sandbox | CryptoViz',
-  description:
-    'Interactive cryptographic code misuse auditing challenges covering predictable randomness, static IVs, timing leaks, raw RSA, and unauthenticated encryption.',
-}
+  description: 'Interactive cryptographic code misuse auditing challenges covering predictable randomness, static IVs, timing leaks, raw RSA, and unauthenticated encryption.',
+});
 
 export default function AuditSandboxPage() {
   return (
     <div className="flex min-h-screen flex-col bg-white text-zinc-900 dark:bg-[#060816] dark:text-white">
       <Navbar />
-      <main className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <nav
           aria-label="Breadcrumb"
           className="mb-8 flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400"
@@ -55,8 +56,8 @@ export default function AuditSandboxPage() {
         </div>
       </div>
 
-      <CryptoAuditSandbox />
-    </main>
+      <CryptoAuditSandbox headingLevel="h2" />
+    </div>
     <Footer />
     </div>
   )

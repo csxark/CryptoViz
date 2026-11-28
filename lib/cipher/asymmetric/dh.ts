@@ -56,6 +56,9 @@ export const TEST_VECTORS: TestVector[] = [
 /**
  * Computes the multiplicative order of generator g modulo prime p.
  * Returns order d where g^d ≡ 1 (mod p).
+ * @param g Group generator g.
+ * @param p Prime modulus p.
+ * @see https://www.rfc-editor.org/rfc/rfc3526
  */
 export function getGeneratorOrder(g: bigint, p: bigint): bigint {
   if (p <= 1n || g <= 0n || g >= p) return 0n

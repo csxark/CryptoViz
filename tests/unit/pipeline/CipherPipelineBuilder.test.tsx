@@ -28,9 +28,10 @@ describe('CipherPipelineBuilder Component', () => {
 
   it('loads preset pipelines when preset button is clicked', () => {
     render(<CipherPipelineBuilder />);
-    const presetBtn = screen.getByText(/Atbash → Caesar → Hex/i);
+    const presetBtn = screen.getByRole('button', { name: /Caesar → ROT13 → Base64/i });
     fireEvent.click(presetBtn);
 
-    expect(screen.getByText(/Atbash Substitution/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Caesar Cipher/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/ROT13/i).length).toBeGreaterThan(0);
   });
 });

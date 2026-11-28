@@ -288,6 +288,15 @@ describe('Standardization: Authoritative NPM Package Manager Policy (#1561)', ()
             })
 
             it('verifies that no duplicate lockfile artifacts exist in nested directories', () => {
+                const packageManagerLockfiles = new Set([
+                    'package-lock.json',
+                    'npm-shrinkwrap.json',
+                    'pnpm-lock.yaml',
+                    'yarn.lock',
+                    'bun.lockb',
+                    'bun.lock',
+                ])
+
                 function findLockfiles(dir: string, found: string[] = []): string[] {
                     const entries = fs.readdirSync(dir, { withFileTypes: true })
                     for (const entry of entries) {
@@ -295,7 +304,7 @@ describe('Standardization: Authoritative NPM Package Manager Policy (#1561)', ()
                         const full = path.join(dir, entry.name)
                         if (entry.isDirectory()) {
                             findLockfiles(full, found)
-                        } else if (entry.isFile() && (entry.name.endsWith('lock.yaml') || entry.name.endsWith('lock.json') || entry.name.endsWith('yarn.lock'))) {
+                        } else if (entry.isFile() && packageManagerLockfiles.has(entry.name)) {
                             found.push(full)
                         }
                     }

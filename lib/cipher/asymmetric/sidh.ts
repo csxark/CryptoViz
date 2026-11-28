@@ -20,6 +20,7 @@ const METADATA: CipherMetadata = {
 
 /**
  * Returns comprehensive cryptanalytic breakdown of the Castryck-Decru break on SIDH/SIKE.
+ * @see https://eprint.iacr.org/2022/975
  */
 export function getCastryckDecruAttackSummary(): {
     publication: string;
@@ -156,6 +157,7 @@ class Fp2Field {
  * 
  * @param A Curve coefficient A
  * @returns The j-invariant as an Fp2 element
+ * @see https://eprint.iacr.org/2022/975
  */
 export function computeJInvariant(A: Fp2): Fp2 {
     const a2 = Fp2Field.sq(A);
@@ -184,6 +186,9 @@ export function computeJInvariant(A: Fp2): Fp2 {
  * Walk an isogeny chain given a secret and torsion point images.
  * This function effectively connects the math helpers, making sure they
  * participate heavily in the computation and produce a dynamic curve.
+ * @param secret Secret isogeny key value.
+ * @param torsionImages Torsion basis point images on the starting curve.
+ * @see https://eprint.iacr.org/2022/975
  */
 export function walkIsogeny(secret: bigint, torsionImages: Fp2[]): Fp2 {
     let currentA: Fp2 = { a: Fp2Field.mod(secret * 123n, P), b: 0n };
@@ -312,6 +317,10 @@ function sidhCore(input: string, key: string, doDecrypt: boolean, instrument: bo
 
 /**
  * Encrypt cipher-engine utility export.
+ * @param input Input text or hex payload.
+ * @param key Cryptographic key string or encoded key parameters.
+ * @param options Optional cipher execution and instrumentation options.
+ * @see https://eprint.iacr.org/2022/975
  */
 export function encrypt(input: string, key: string, options: CipherOptions = {}): CipherResult {
     validateInput(input)
@@ -320,6 +329,10 @@ export function encrypt(input: string, key: string, options: CipherOptions = {})
 
 /**
  * Decrypt cipher-engine utility export.
+ * @param input Input text or hex payload.
+ * @param key Cryptographic key string or encoded key parameters.
+ * @param options Optional cipher execution and instrumentation options.
+ * @see https://eprint.iacr.org/2022/975
  */
 export function decrypt(input: string, key: string, options: CipherOptions = {}): CipherResult {
     validateInput(input)
@@ -328,6 +341,7 @@ export function decrypt(input: string, key: string, options: CipherOptions = {})
 
 /**
  * TEST VECTORS cipher-engine utility export.
+ * @see https://eprint.iacr.org/2022/975
  */
 export const TEST_VECTORS: TestVector[] = [
     {

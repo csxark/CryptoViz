@@ -3,7 +3,7 @@ import WorkspaceLayout from '@/components/layout/WorkspaceLayout'
 export default function BenchmarkLoading() {
   return (
     <WorkspaceLayout>
-      <main
+      <div
         aria-label="Loading benchmark workspace"
         className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 lg:px-8"
       >
@@ -63,7 +63,7 @@ export default function BenchmarkLoading() {
             <div className="h-64 rounded-2xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900 animate-pulse" />
           </div>
         </section>
-      </main>
+      </div>
     </WorkspaceLayout>
   )
 }

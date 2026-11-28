@@ -82,7 +82,13 @@ class LwePrng {
   }
 }
 
-/** Generate a pseudo-random n x n matrix A mod q */
+/**
+ * Generate a pseudo-random n x n matrix A mod q
+ * @param seed Deterministic PRNG seed value.
+ * @param n Matrix dimension or integer modulus/candidate.
+ * @param q Prime or power-of-two modulus q.
+ * @see https://frodokem.org/
+ */
 export function generateMatrixA(seed: number, n: number = FRODO_PARAMS.n, q: number = FRODO_PARAMS.q): number[][] {
   const prng = new LwePrng(seed)
   const A: number[][] = []
@@ -96,7 +102,10 @@ export function generateMatrixA(seed: number, n: number = FRODO_PARAMS.n, q: num
   return A
 }
 
-/** Generate noise / secret matrix sampled from error distribution */
+/**
+ * Generate noise / secret matrix sampled from error distribution
+ * @see https://frodokem.org/
+ */
 export function generateNoiseMatrix(
   rows: number,
   cols: number,
@@ -115,7 +124,10 @@ export function generateNoiseMatrix(
   return M
 }
 
-/** Matrix multiplication modulo q: C = (A * B) mod q */
+/**
+ * Matrix multiplication modulo q: C = (A * B) mod q
+ * @see https://frodokem.org/
+ */
 export function multiplyMatricesMod(
   A: number[][],
   B: number[][],
@@ -145,7 +157,10 @@ export function multiplyMatricesMod(
   return C
 }
 
-/** Matrix addition modulo q: C = (A + B) mod q */
+/**
+ * Matrix addition modulo q: C = (A + B) mod q
+ * @see https://frodokem.org/
+ */
 export function addMatricesMod(
   A: number[][],
   B: number[][],
@@ -164,7 +179,10 @@ export function addMatricesMod(
   return C
 }
 
-/** Matrix subtraction modulo q: C = (A - B) mod q */
+/**
+ * Matrix subtraction modulo q: C = (A - B) mod q
+ * @see https://frodokem.org/
+ */
 export function subtractMatricesMod(
   A: number[][],
   B: number[][],
@@ -183,7 +201,11 @@ export function subtractMatricesMod(
   return C
 }
 
-/** Matrix transpose */
+/**
+ * Matrix transpose
+ * @param M Input matrix to transpose.
+ * @see https://frodokem.org/
+ */
 export function transposeMatrix(M: number[][]): number[][] {
   const rows = M.length
   const cols = M[0].length
@@ -198,7 +220,10 @@ export function transposeMatrix(M: number[][]): number[][] {
   return T
 }
 
-/** Encodes a message string into an mBar x nBar matrix modulo q */
+/**
+ * Encodes a message string into an mBar x nBar matrix modulo q
+ * @see https://frodokem.org/
+ */
 export function encodeMessageToMatrix(
   msg: string,
   mBar: number = FRODO_PARAMS.mBar,
@@ -223,7 +248,10 @@ export function encodeMessageToMatrix(
   return M
 }
 
-/** Decodes a noisy mBar x nBar matrix back to a message string / byte array */
+/**
+ * Decodes a noisy mBar x nBar matrix back to a message string / byte array
+ * @see https://frodokem.org/
+ */
 export function decodeMatrixToBytes(
   M: number[][],
   q: number = FRODO_PARAMS.q
@@ -262,7 +290,11 @@ export function decodeMatrixToBytes(
   return bytes
 }
 
-/** Simple SHA-256 style hash digest for shared secret derivation */
+/**
+ * Simple SHA-256 style hash digest for shared secret derivation
+ * @param dataHex Hexadecimal input data to hash.
+ * @see https://frodokem.org/
+ */
 export function deriveSharedSecret(dataHex: string): string {
   let hash = 0x811c9dc5
   for (let i = 0; i < dataHex.length; i++) {

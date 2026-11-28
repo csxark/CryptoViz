@@ -455,6 +455,10 @@ function clefiaCore(input: string, key: string, doDecrypt: boolean, instrument: 
 
 /**
  * Encrypt cipher-engine utility export.
+ * @param input Input text or hex payload.
+ * @param key Cryptographic key string or encoded key parameters.
+ * @param options Optional cipher execution and instrumentation options.
+ * @see https://www.rfc-editor.org/rfc/rfc6114
  */
 export function encrypt(input: string, key: string, options: CipherOptions = {}): CipherResult {
     validateInput(input)
@@ -463,6 +467,10 @@ export function encrypt(input: string, key: string, options: CipherOptions = {})
 
 /**
  * Decrypt cipher-engine utility export.
+ * @param input Input text or hex payload.
+ * @param key Cryptographic key string or encoded key parameters.
+ * @param options Optional cipher execution and instrumentation options.
+ * @see https://www.rfc-editor.org/rfc/rfc6114
  */
 export function decrypt(input: string, key: string, options: CipherOptions = {}): CipherResult {
     validateInput(input)
@@ -472,6 +480,7 @@ export function decrypt(input: string, key: string, options: CipherOptions = {})
 /**
  * TEST VECTORS cipher-engine utility export.
  * Verified against RFC 6114 Appendix A.
+ * @see https://www.rfc-editor.org/rfc/rfc6114
  */
 export const TEST_VECTORS: TestVector[] = [
     {

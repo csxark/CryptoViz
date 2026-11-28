@@ -61,6 +61,12 @@ describe('Cryptography Resources Library (Issue #475)', () => {
     />
   );
 
+  expect(screen.getByPlaceholderText(/Search books/i)).toBeInTheDocument();
+  expect(screen.getByLabelText('Filter by category')).toBeInTheDocument();
+  expect(screen.getByLabelText('Filter by difficulty')).toBeInTheDocument();
+  expect(screen.getByLabelText('Filter by topic')).toBeInTheDocument();
+});
+
   it('updates topic filter when a topic is selected', () => {
   let topic = 'All';
 
@@ -85,12 +91,6 @@ describe('Cryptography Resources Library (Issue #475)', () => {
   });
 
   expect(topic).toBe('AES');
-});
-
-  expect(screen.getByPlaceholderText(/Search books/i)).toBeInTheDocument();
-  expect(screen.getByLabelText('Filter by category')).toBeInTheDocument();
-  expect(screen.getByLabelText('Filter by difficulty')).toBeInTheDocument();
-  expect(screen.getByLabelText('Filter by topic')).toBeInTheDocument();
 });
   it('renders SearchBar grid and empty state when resources are empty', () => {
     const { rerender } = render(<SearchBar resources={resources.slice(0, 3)} />);

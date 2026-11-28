@@ -1,8 +1,16 @@
 import TLSHandshakeVisualizer from "@/components/TLSHandshakeVisualizer";
+import type { Metadata } from 'next';
+import { buildPageMetadata } from '@/lib/seo/site';
+
+export const metadata: Metadata = buildPageMetadata({
+  path: "/visualizer/tls13-handshake/",
+  title: "TLS 1.3 Handshake Interactive Visualizer | CryptoViz",
+  description: "Trace every packet and cryptographic key derivation stage of the TLS 1.3 handshake—from ClientHello and ECDHE to certificate verification and Finished MACs.",
+});
 
 export default function TLS13HandshakePage() {
   return (
-    <main className="max-w-6xl mx-auto px-6 py-10">
+    <div className="max-w-6xl mx-auto px-6 py-10">
       <h1 className="text-4xl font-bold mb-3">
         🔐 TLS 1.3 Handshake Visualizer
       </h1>
@@ -13,6 +21,6 @@ export default function TLS13HandshakePage() {
       </p>
 
       <TLSHandshakeVisualizer />
-    </main>
+    </div>
   );
 }

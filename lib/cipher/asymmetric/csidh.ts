@@ -113,6 +113,9 @@ function csidhCore(input: string, key: string, instrument: boolean): CipherResul
 
 /**
  * Evaluates pedagogical CSIDH mathematical parameters for educational visualization.
+ * @param peerPubHex Peer public key in hexadecimal.
+ * @param privKeyHex Local private key in hexadecimal.
+ * @see https://eprint.iacr.org/2018/383
  */
 export function describeCsidhGroupAction(peerPubHex: string, privKeyHex: string): {
     simulatedSharedHex: string;

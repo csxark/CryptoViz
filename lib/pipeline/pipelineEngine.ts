@@ -4,6 +4,8 @@
 import { CIPHER_REGISTRY } from '@/lib/cipher/registry'
 import type { CipherOptions } from '@/lib/cipher/types'
 import { runCipherInWorker } from './pipelineWorkerClient'
+import { getDispatcher } from '../workers/cipher-dispatcher'
+import { validateWorkload, validateTraceStepCount } from '../security/workloadLimits'
 import type { PipelineExecutionResult, PipelinePreset, PipelineStage, PipelineStageResult } from './pipelineTypes'
 import { getStageTypes } from './pipelineTypes'
 
@@ -121,6 +123,13 @@ export function createPipelineStage(cipherId: string, index = 0): PipelineStage 
   throw new Error(`Unknown cipher: ${cipherId}`)
 }
 
+function transformAsciiLetters(input: string, mapIndex: (index: number) => number): string {
+  return input.replace(/[a-zA-Z]/g, (char) => {
+    const start = char >= 'a' ? 97 : 65
+    return String.fromCharCode(mapIndex(char.charCodeAt(0) - start) + start)
+  })
+}
+
 /**
  * Executes a single pipeline stage synchronously, supporting worker fallback and direct dispatch.
  */
@@ -136,29 +145,17 @@ export function executeStage(input: string, stage: PipelineStage): string {
     case 'hex-decode':
       return Buffer.from(input, 'hex').toString('utf-8')
     case 'caesar': {
-      const shift = Number(stage.params?.shift ?? 3)
-      return input.replace(/[a-zA-Z]/g, (char) => {
-        const start = char <= 'z' ? 97 : 65
-        return String.fromCharCode(((char.charCodeAt(0) - start + shift) % 26) + start)
-      })
+      const shift = ((Number(stage.params?.shift ?? 3) % 26) + 26) % 26
+      return transformAsciiLetters(input, (idx) => (idx + shift) % 26)
     }
     case 'caesar-decrypt': {
-      const shift = Number(stage.params?.shift ?? 3)
-      return input.replace(/[a-zA-Z]/g, (char) => {
-        const start = char <= 'z' ? 97 : 65
-        return String.fromCharCode(((char.charCodeAt(0) - start - shift + 26) % 26) + start)
-      })
+      const shift = ((Number(stage.params?.shift ?? 3) % 26) + 26) % 26
+      return transformAsciiLetters(input, (idx) => (idx - shift + 26) % 26)
     }
     case 'rot13':
-      return input.replace(/[a-zA-Z]/g, (char) => {
-        const start = char <= 'z' ? 97 : 65
-        return String.fromCharCode(((char.charCodeAt(0) - start + 13) % 26) + start)
-      })
+      return transformAsciiLetters(input, (idx) => (idx + 13) % 26)
     case 'atbash':
-      return input.replace(/[a-zA-Z]/g, (char) => {
-        const start = char <= 'z' ? 97 : 65
-        return String.fromCharCode(25 - (char.charCodeAt(0) - start) + start)
-      })
+      return transformAsciiLetters(input, (idx) => 25 - idx)
     case 'sha256':
     case 'md5': {
       const crypto = require('crypto')
@@ -233,11 +230,56 @@ export async function executePipeline(
       let workerOutput: string
       let workerSteps: any[] = []
 
-      try {
-        if (!cipher) {
-          // Encoding / standalone stage executed directly
-          workerOutput = executeStage(current, stage)
-        } else {
+      const executeViaDispatcher = async (): Promise<{ output: string; steps: any[] }> => {
+        try {
+          const workloadCheck = validateWorkload({
+            operation: 'cipher',
+            cipherId: stage.cipherId,
+            input: current,
+            key: defaultKey,
+            options,
+          })
+          if (!workloadCheck.valid && workloadCheck.failure) {
+            throw new Error(workloadCheck.failure.message)
+          }
+          const dispatcher = await getDispatcher(stage.cipherId)
+          if (signal?.aborted) {
+            throw new DOMException('Pipeline execution cancelled', 'AbortError')
+          }
+          const result = await dispatcher.encrypt(current, defaultKey, options)
+          if (signal?.aborted) {
+            throw new DOMException('Pipeline execution cancelled', 'AbortError')
+          }
+          const traceCheck = validateTraceStepCount(result.steps, workloadCheck.limits)
+          if (!traceCheck.valid && traceCheck.failure) {
+            throw new Error(traceCheck.failure.message)
+          }
+          return { output: result.output, steps: result.steps ?? [] }
+        } catch (dispatchError) {
+          if (signal?.aborted || (dispatchError instanceof DOMException && dispatchError.name === 'AbortError')) {
+            throw dispatchError
+          }
+          if (
+            dispatchError instanceof Error &&
+            'code' in dispatchError &&
+            (dispatchError as { code?: unknown }).code === 'ALGORITHM_UNSUPPORTED' &&
+            isStandaloneStage(stage.cipherId)
+          ) {
+            return { output: executeStage(current, stage), steps: [] }
+          }
+          throw dispatchError
+        }
+      }
+
+      if (!cipher) {
+        // Encoding / standalone stage executed directly
+        workerOutput = executeStage(current, stage)
+      } else if (typeof window === 'undefined' || typeof Worker === 'undefined') {
+        const directResult = await executeViaDispatcher()
+        workerOutput = directResult.output
+        workerSteps = directResult.steps
+      } else {
+        try {
           const result = await runCipherInWorker({
             cipherId: stage.cipherId,
             input: current,
@@ -248,10 +290,15 @@ export async function executePipeline(
           })
           workerOutput = result.output
           workerSteps = result.steps ?? []
+        } catch (workerError) {
+          if (signal?.aborted || (workerError instanceof DOMException && workerError.name === 'AbortError')) {
+            throw workerError
+          }
+          // Fallback to lazy-loaded cipher execution if worker environment fails or is unavailable
+          const fallbackResult = await executeViaDispatcher()
+          workerOutput = fallbackResult.output
+          workerSteps = fallbackResult.steps
         }
-      } catch (workerError) {
-        // Fallback to synchronous execution if worker environment fails or is unavailable
-        workerOutput = executeStage(current, stage)
       }
 
       const previousOutput = stageResults.at(-1)?.output ?? initialInput

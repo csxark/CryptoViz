@@ -16,6 +16,7 @@ export type InputEncoding = 'integer' | 'text' | 'hex'
  * @param input Raw input string
  * @param encoding Explicit input encoding mode ('integer' | 'text' | 'hex') or undefined
  * @param modulus Optional modulus n (or p) to validate integer range
+ * @see https://www.rfc-editor.org/rfc/rfc8017
  */
 export function parseAsymmetricInput(
   input: string,

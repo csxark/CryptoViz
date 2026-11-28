@@ -1,14 +1,16 @@
 import PaddingOracleSimulator from "@/components/attacks/PaddingOracleSimulator";
+import type { Metadata } from 'next';
+import { buildPageMetadata } from '@/lib/seo/site';
 
-export const metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: '/attacks/padding-oracle/',
   title: "Padding Oracle Attack Simulator — CryptoViz",
-  description:
-    "Watch a CBC padding-oracle attack recover plaintext byte-by-byte against a sandboxed oracle, then see the constant-time fix defeat it.",
-};
+  description: "Watch a CBC padding-oracle attack recover plaintext byte-by-byte against a sandboxed oracle, then see the constant-time fix defeat it.",
+});
 
 export default function PaddingOracleAttackPage() {
   return (
-    <main className="mx-auto max-w-4xl px-4 py-10">
+    <div className="mx-auto max-w-4xl px-4 py-10">
       <h1 className="mb-2 text-2xl font-semibold">Padding Oracle Attack Simulator</h1>
       <p className="mb-6 max-w-2xl text-slate-600">
         CBC decryption that reports <em>why</em> padding failed — rather than just that it
@@ -20,6 +22,6 @@ export default function PaddingOracleAttackPage() {
         same attack fail.
       </p>
       <PaddingOracleSimulator />
-    </main>
+    </div>
   );
 }

@@ -36,7 +36,10 @@ export function encrypt(
   }
 }
 
-/** ROT13 is self-inverse: ROT13(ROT13(x)) = x */
+/**
+ * ROT13 is self-inverse: ROT13(ROT13(x)) = x
+ * @see https://www.rfc-editor.org/rfc/rfc1036
+ */
 export function decrypt(
   input: string,
   key: string = '13',

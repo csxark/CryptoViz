@@ -205,6 +205,7 @@ interface GcmRaw {
 /**
  * Reference GCM encryption in pure TypeScript. Exported for the NIST test
  * vectors; the visualizer uses WebCrypto for the authoritative output.
+ * @see https://csrc.nist.gov/pubs/sp/800/38/d/final
  */
 export function gcmEncryptRaw(
   keyBytes: Uint8Array,

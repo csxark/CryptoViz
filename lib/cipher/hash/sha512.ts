@@ -36,6 +36,7 @@ export const TEST_VECTORS: TestVector[] = [
   },
 ]
 
+/** SHA-512 round constants (first 64 bits of fractional cube roots of first 80 primes). @see https://csrc.nist.gov/pubs/fips/180/4/upd1/final */
 export const K_512: bigint[] = [
   0x428a2f98d728ae22n, 0x7137449123ef65cdn, 0xb5c0fbcfec4d3b2fn, 0xe9b5dba58189dbbcn,
   0x3956c25bf348b538n, 0x59f111f1b605d019n, 0x923f82a4af194f9bn, 0xab1c5ed5da6d8118n,

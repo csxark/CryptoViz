@@ -17,7 +17,7 @@ export default function CaseStudyDetail({ study }: Props) {
     <div className="min-h-screen bg-zinc-50 text-zinc-950 dark:bg-zinc-950 dark:text-zinc-100">
       <Navbar />
 
-      <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
         {/* Navigation Back */}
         <div className="mb-6">
           <Link
@@ -162,7 +162,7 @@ export default function CaseStudyDetail({ study }: Props) {
             </Link>
           </footer>
         </article>
-      </main>
+      </div>
     </div>
   )
 }

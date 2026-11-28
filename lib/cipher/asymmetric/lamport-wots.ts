@@ -136,5 +136,7 @@ export function decrypt(input: string, key: string, options: CipherOptions = {})
  * @see https://csrc.nist.gov/pubs/fips/46-3/final — FIPS 46-3.
  */
 export const TEST_VECTORS: TestVector[] = [{ input: '48656c6c6f', key: '00'.repeat(32), expected: 'randomized', description: 'Lamport OTS sign' }]
+/** Self-test vectors for Lamport one-time signatures. @see https://www.rfc-editor.org/rfc/rfc8391 */
 export const TEST_VECTORS_LAMPORT: TestVector[] = [{ input: '48656c6c6f', key: '00'.repeat(32), expected: 'randomized', description: 'Lamport OTS sign' }]
+/** Self-test vectors for Winternitz one-time signatures. @see https://www.rfc-editor.org/rfc/rfc8391 */
 export const TEST_VECTORS_WOTS: TestVector[] = [{ input: '48656c6c6f', key: '00'.repeat(32), options: { w: 4 }, expected: 'randomized', description: 'WOTS sign' }]

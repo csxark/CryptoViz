@@ -46,7 +46,7 @@ describe("Footer Component", () => {
 
     // Check specific critical links
     expect(screen.getByRole("link", { name: /Cipher Sandbox/i })).toHaveAttribute("href", "/cipher-sandbox");
-    expect(screen.getByRole("link", { name: /Challenge Mode/i })).toHaveAttribute("href", "/challenge");
+    expect(screen.getByRole("link", { name: /Practice Challenges/i })).toHaveAttribute("href", "/challenge");
     expect(screen.getByRole("link", { name: /Getting Started/i })).toHaveAttribute("href", "/docs");
     
     const githubLinks = screen.getAllByRole("link", { name: /GitHub Repository/i });

@@ -119,9 +119,9 @@ export default function EMVExplorer() {
               <CreditCard className="w-4 h-4 text-blue-400" />
               EMVCo Specifications Books 1-4 Standard
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
               EMV Payment Cryptography Explorer
-            </h2>
+            </h1>
             <p className="mt-2 text-zinc-300 max-w-3xl leading-relaxed text-sm sm:text-base">
               Demystify applied financial cryptography powering global chip-and-PIN payments. Explore <b>ARQC / ARPC dynamic cryptograms</b>, key diversification ($MK \rightarrow UDK \rightarrow SK$), and Issuer HSM online authorization.
             </p>

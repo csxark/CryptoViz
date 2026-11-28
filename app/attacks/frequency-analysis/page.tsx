@@ -1,14 +1,16 @@
 import FrequencyAnalysisSimulator from "@/components/attacks/FrequencyAnalysisSimulator";
+import type { Metadata } from 'next';
+import { buildPageMetadata } from '@/lib/seo/site';
 
-export const metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: '/attacks/frequency-analysis/',
   title: "Frequency Analysis Attack Simulator (Caesar Cipher) — CryptoViz",
-  description:
-    "Break a Caesar-shifted ciphertext with no key guessing: score all 26 shifts against standard English letter frequencies and recover the plaintext by statistics alone.",
-};
+  description: "Break a Caesar-shifted ciphertext with no key guessing: score all 26 shifts against standard English letter frequencies and recover the plaintext by statistics alone.",
+});
 
 export default function FrequencyAnalysisAttackPage() {
   return (
-    <main className="mx-auto max-w-4xl px-4 py-10">
+    <div className="mx-auto max-w-4xl px-4 py-10">
       <h1 className="mb-2 text-2xl font-semibold text-zinc-900 dark:text-white">
         Frequency Analysis Attack Simulator
       </h1>
@@ -19,6 +21,6 @@ export default function FrequencyAnalysisAttackPage() {
         guessing. This is the classical attack that makes these ciphers unsafe for anything beyond education.
       </p>
       <FrequencyAnalysisSimulator />
-    </main>
+    </div>
   );
 }

@@ -4,12 +4,21 @@ import TestVectorManager from "@/components/TestVectorManager";
 import { TestVectorHarness } from "@/components/dev/TestVectorHarness";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import type { Metadata } from 'next';
+import { buildPageMetadata } from '@/lib/seo/site';
+
+export const metadata: Metadata = buildPageMetadata({
+  path: "/test-vectors/",
+  title: "Import & Export Cryptographic Test Vectors | CryptoViz",
+  description: "Developer utility to import, inspect, validate, and export JSON cryptographic test vectors across CryptoViz algorithms.",
+  noIndex: true,
+});
 
 export default function TestVectorsPage() {
   return (
     <div className="min-h-screen bg-white text-zinc-900 dark:bg-[#060816] dark:text-white">
       <Navbar />
-      <main className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <nav
           aria-label="Breadcrumb"
           className="mb-8 flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400"
@@ -42,7 +51,7 @@ export default function TestVectorsPage() {
         <section>
           <TestVectorHarness />
         </section>
-      </main>
+      </div>
       <Footer />
     </div>
   );

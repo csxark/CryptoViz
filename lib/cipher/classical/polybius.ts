@@ -288,6 +288,7 @@ export function decrypt(
  *
  * Provides diagnostic and architectural notes regarding Polybius Square cipher operations.
  * @returns Array of implementation detail notes.
+ * @see https://cacr.uwaterloo.ca/hac/
  */
 export function polybiusImplementationNotes(): string[] {
   return [

@@ -15,28 +15,40 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const SITE_URL = 'https://cryptoviz.app';
+import {
+  SITE_URL,
+  SITE_NAME,
+  DEFAULT_TITLE,
+  DEFAULT_DESCRIPTION,
+  OG_IMAGE_URL,
+  OG_IMAGE_WIDTH,
+  OG_IMAGE_HEIGHT,
+  OG_IMAGE_ALT,
+  TWITTER_CREATOR,
+} from '@/lib/seo/site';
 
 export const metadata: Metadata = {
-  title: 'CryptoViz — Interactive Cryptography Visualizer & Learning Platform',
-  description: 'Explore, visualize, and learn cryptographic algorithms step-by-step. Interactive ciphers, hashing, key exchange, and modern encryption — all in your browser.',
+  metadataBase: new URL(SITE_URL),
+  title: DEFAULT_TITLE,
+  description: DEFAULT_DESCRIPTION,
   icons: {
-    icon: '/icon.svg',
-  },
-  alternates: {
-    canonical: SITE_URL,
+    icon: [
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/favicon.ico', sizes: 'any' },
+    ],
+    shortcut: '/favicon.ico',
   },
   openGraph: {
-    title: 'CryptoViz — Interactive Cryptography Visualizer & Learning Platform',
-    description: 'Explore, visualize, and learn cryptographic algorithms step-by-step. Interactive ciphers, hashing, key exchange, and modern encryption — all in your browser.',
-    url: SITE_URL,
-    siteName: 'CryptoViz',
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    url: `${SITE_URL}/`,
+    siteName: SITE_NAME,
     images: [
       {
-        url: `${SITE_URL}/assets/og-sharing-banner.png`,
-        width: 1200,
-        height: 630,
-        alt: 'CryptoViz — Interactive Cryptography Visualizer',
+        url: OG_IMAGE_URL,
+        width: OG_IMAGE_WIDTH,
+        height: OG_IMAGE_HEIGHT,
+        alt: OG_IMAGE_ALT,
       },
     ],
     locale: 'en_IN',
@@ -44,10 +56,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'CryptoViz — Interactive Cryptography Visualizer & Learning Platform',
-    description: 'Explore, visualize, and learn cryptographic algorithms step-by-step. Interactive ciphers, hashing, key exchange, and modern encryption — all in your browser.',
-    images: [`${SITE_URL}/assets/og-sharing-banner.png`],
-    creator: '@CryptoViz',
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [OG_IMAGE_URL],
+    creator: TWITTER_CREATOR,
   },
 };
 
@@ -62,8 +74,8 @@ export default function RootLayout({
       {
         "@type": "WebApplication",
         "@id": `${SITE_URL}/#webapp`,
-        "url": SITE_URL,
-        "name": "CryptoViz",
+        "url": `${SITE_URL}/`,
+        "name": SITE_NAME,
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "All",
         "browserRequirements": "Requires JavaScript. Requires HTML5.",
@@ -71,17 +83,6 @@ export default function RootLayout({
           "@type": "Offer",
           "price": "0.00",
           "priceCurrency": "USD"
-        }
-      },
-      {
-        "@type": "Course",
-        "@id": `${SITE_URL}/#course`,
-        "name": "Interactive Cryptography Visualization & Learning",
-        "description": "Step-by-step visualization of classical, symmetric, asymmetric, and hash algorithms with mathematical traces.",
-        "provider": {
-          "@type": "Organization",
-          "name": "CryptoViz",
-          "url": SITE_URL
         }
       }
     ]
@@ -110,7 +111,15 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdStructuredData) }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-white dark:bg-[#060816] relative">
+      <body
+        // Browser extensions (e.g. Grammarly) inject attributes such as
+        // data-new-gr-c-s-check-loaded and data-gr-ext-installed onto <body>
+        // before React hydrates. suppressHydrationWarning only ignores
+        // attribute mismatches directly on <body> itself; descendants are
+        // still strictly checked during hydration.
+        suppressHydrationWarning
+        className="min-h-full flex flex-col bg-white dark:bg-[#060816] relative"
+      >
         {/* Skip-to-content link for keyboard and screen reader users */}
         <a href="#main-content" className="skip-to-content">
           Skip to main content

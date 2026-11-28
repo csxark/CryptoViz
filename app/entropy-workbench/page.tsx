@@ -1,4 +1,13 @@
+import type { Metadata } from "next";
 import ShannonEntropyWorkbench from "../../components/math/ShannonEntropyWorkbench";
+import { buildPageMetadata } from "@/lib/seo/site";
+
+export const metadata: Metadata = buildPageMetadata({
+  path: "/entropy-workbench/",
+  title: "Information-Theoretic Security & Shannon Entropy Workbench | CryptoViz",
+  description:
+    "Explore Shannon entropy, perfect secrecy, redundancy, and unicity distance interactively to understand fundamental cryptographic limits.",
+});
 
 export default function EntropyWorkbenchPage() {
   return (

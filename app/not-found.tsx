@@ -180,7 +180,7 @@ export default function NotFound() {
         <div className="min-h-screen bg-white dark:bg-[#09090B] font-sans transition-colors duration-300 flex flex-col">
             <Navbar />
 
-            <main className="relative flex flex-1 flex-col items-center justify-center overflow-visible px-4 py-16 sm:px-6 lg:px-8">
+            <div className="relative flex flex-1 flex-col items-center justify-center overflow-visible px-4 py-16 sm:px-6 lg:px-8">
                 <MatrixRain />
 
                 {/* Radial glow */}
@@ -308,7 +308,7 @@ export default function NotFound() {
                         ))}
                     </div>
                 </div>
-            </main>
+            </div>
 
             <Footer />    
 

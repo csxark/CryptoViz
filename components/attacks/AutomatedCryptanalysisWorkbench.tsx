@@ -4,7 +4,10 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { calculateIndexofCoincidence } from '@/lib/math/quadgrams';
 import { runHillClimbStep } from '@/lib/cryptanalysis/hillClimber';
 
-export const AutomatedCryptanalysisWorkbench: React.FC = () => {
+export const AutomatedCryptanalysisWorkbench: React.FC<{
+  headingLevel?: 'h1' | 'h2';
+}> = ({ headingLevel = 'h1' }) => {
+  const HeadingTag = headingLevel;
   const [ciphertext, setCiphertext] = useState<string>(
     "KNSQ WKBCP XMPRO GQZ ZKSPV KNSQB KNBV RZPKJ QVPKB RMVOM"
   );
@@ -62,7 +65,7 @@ export const AutomatedCryptanalysisWorkbench: React.FC = () => {
   return (
     <div className="max-w-4xl mx-auto p-6 bg-slate-900 border border-slate-800 rounded-xl text-slate-100 shadow-xl space-y-6">
       <header className="border-b border-slate-800 pb-4">
-        <h2 className="text-2xl font-bold text-teal-400">Automated Cryptanalysis & Hill-Climbing Workbench</h2>
+        <HeadingTag className="text-2xl font-bold text-teal-400">Automated Cryptanalysis & Hill-Climbing Workbench</HeadingTag>
         <p className="text-sm text-slate-400 mt-1">Break classical ciphers automatically using statistical quadgram language models and heuristic optimization.</p>
       </header>
 

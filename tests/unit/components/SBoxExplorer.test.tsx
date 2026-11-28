@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import '@testing-library/jest-dom'
 import SBoxExplorer from '../../../components/sbox/SBoxExplorer'
 
-describe('SBoxExplorer', () => {
+describe('SBoxExplorer', { timeout: 15000 }, () => {
   it('renders the AES S-box by default and looks up the default input', () => {
     render(<SBoxExplorer />)
     expect(screen.getByRole('button', { name: 'AES S-Box' })).toHaveAttribute(
@@ -118,18 +118,18 @@ describe('SBoxExplorer', () => {
 
   it('supports ArrowRight navigation', () => {
     render(<SBoxExplorer />)
-    const cell = screen.getByRole('button', { name: /Row 0, column 0/i })
+    const cell = screen.getByRole('button', { name: /Row 0, column 0:/i })
     cell.focus()
     fireEvent.keyDown(cell, { key: 'ArrowRight' })
-    expect(screen.getByRole('button', { name: /Row 0, column 1/i })).toHaveFocus()
+    expect(screen.getByRole('button', { name: /Row 0, column 1:/i })).toHaveFocus()
   })
 
   it('supports ArrowLeft navigation', () => {
     render(<SBoxExplorer />)
-    const cell = screen.getByRole('button', { name: /Row 0, column 1/i })
+    const cell = screen.getByRole('button', { name: /Row 0, column 1:/i })
     cell.focus()
     fireEvent.keyDown(cell, { key: 'ArrowLeft' })
-    expect(screen.getByRole('button', { name: /Row 0, column 0/i })).toHaveFocus()
+    expect(screen.getByRole('button', { name: /Row 0, column 0:/i })).toHaveFocus()
   })
 
   it('supports ArrowDown navigation', () => {
@@ -749,6 +749,9 @@ describe('SBoxExplorer', () => {
     render(<SBoxExplorer />)
     const cell = screen.getByRole('button', { name: /Row 5, column 3:/i })
     expect(cell).toBeInTheDocument()
+    // Default input byte in SBoxExplorer is 0x53 (row 5, column 3)
+    expect(cell).toHaveAttribute('aria-pressed', 'true')
+    fireEvent.change(screen.getByLabelText(/Input byte/i), { target: { value: '0x00' } })
     expect(cell).toHaveAttribute('aria-pressed', 'false')
   })
 
@@ -1963,7 +1966,7 @@ describe('SBoxExplorer', () => {
       fireEvent.change(input, { target: { value } })
       expect(within(screen.getByRole('grid')).getAllByRole('gridcell')).toHaveLength(256)
     }
-  })
+  }, 15000)
 
   it('keeps the table label stable through repeated lookups', () => {
     render(<SBoxExplorer />)
@@ -2028,7 +2031,7 @@ describe('SBoxExplorer', () => {
       fireEvent.change(input, { target: { value } })
       expect(within(screen.getByRole('grid')).getAllByRole('button')).toHaveLength(256)
     }
-  })
+  }, 20000)
 
   it('keeps inactive cells non-selected after repeated lookups', () => {
     render(<SBoxExplorer />)

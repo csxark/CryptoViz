@@ -1,14 +1,17 @@
 import ProtocolExplorer from '@/components/protocols/ProtocolExplorer'
 import Footer from '@/components/layout/footer'
+import type { Metadata } from 'next';
+import { buildPageMetadata } from '@/lib/seo/site';
 
-export const metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: '/protocols/',
   title: 'Interactive Protocol Explorer — CryptoViz',
   description: 'Visualize and understand modern cryptographic protocols like TLS, SSH, Signal, JWT, and HTTPS.',
-}
+});
 
 export default function ProtocolsPage() {
   return (
-    <main className="min-h-screen bg-zinc-50 dark:bg-zinc-950 transition-colors duration-300 flex flex-col">
+    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 transition-colors duration-300 flex flex-col">
       <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8 flex-1">
         <header className="mb-10 max-w-3xl">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal-600 dark:text-teal-400">
@@ -26,6 +29,6 @@ export default function ProtocolsPage() {
       </div>
       
       <Footer />
-    </main>
+    </div>
   )
 }

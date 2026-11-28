@@ -81,9 +81,9 @@ export default function BellcoreFaultSimulator() {
     <div className="max-w-6xl mx-auto p-6 bg-white dark:bg-neutral-900 rounded-3xl border border-neutral-200 dark:border-neutral-800 shadow-sm font-inter text-neutral-900 dark:text-neutral-100">
       <div className="flex items-center justify-between mb-6 pb-4 border-b border-neutral-200 dark:border-neutral-800">
         <div>
-          <h2 className="text-xl font-bold font-playfair flex items-center gap-2">
+          <h1 className="text-xl font-bold font-playfair flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-amber-500" /> RSA-CRT & Bellcore Fault Attack Simulator
-          </h2>
+          </h1>
           <p className="text-xs text-neutral-500 mt-1">Simulate CRT decryption acceleration and explore how hardware bit-flips break RSA private keys.</p>
         </div>
         <button onClick={handleGenerateKeys} className="px-3 py-1.5 bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 rounded-xl text-xs font-bold transition flex items-center gap-1.5">

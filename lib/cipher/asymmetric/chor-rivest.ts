@@ -370,6 +370,10 @@ function chorRivestCore(input: string, key: string, doDecrypt: boolean, instrume
 
 /**
  * Encrypt cipher-engine utility export.
+ * @param input Input text or hex payload.
+ * @param key Cryptographic key string or encoded key parameters.
+ * @param options Optional cipher execution and instrumentation options.
+ * @see https://link.springer.com/article/10.1007/BF00191321
  */
 export function encrypt(input: string, key: string, options: CipherOptions = {}): CipherResult {
     validateInput(input)
@@ -378,6 +382,10 @@ export function encrypt(input: string, key: string, options: CipherOptions = {})
 
 /**
  * Decrypt cipher-engine utility export.
+ * @param input Input text or hex payload.
+ * @param key Cryptographic key string or encoded key parameters.
+ * @param options Optional cipher execution and instrumentation options.
+ * @see https://link.springer.com/article/10.1007/BF00191321
  */
 export function decrypt(input: string, key: string, options: CipherOptions = {}): CipherResult {
     validateInput(input)
@@ -386,6 +394,7 @@ export function decrypt(input: string, key: string, options: CipherOptions = {})
 
 /**
  * TEST VECTORS cipher-engine utility export.
+ * @see https://link.springer.com/article/10.1007/BF00191321
  */
 export const TEST_VECTORS: TestVector[] = [
     {

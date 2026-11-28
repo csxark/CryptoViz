@@ -188,6 +188,10 @@ function ouCore(input: string, key: string, doDecrypt: boolean, instrument: bool
 
 /**
  * Encrypt cipher-engine utility export.
+ * @param input Input text or hex payload.
+ * @param key Cryptographic key string or encoded key parameters.
+ * @param options Optional cipher execution and instrumentation options.
+ * @see https://link.springer.com/chapter/10.1007/BFb0054135
  */
 export function encrypt(input: string, key: string, options: CipherOptions = {}): CipherResult {
     validateInput(input)
@@ -196,6 +200,10 @@ export function encrypt(input: string, key: string, options: CipherOptions = {})
 
 /**
  * Decrypt cipher-engine utility export.
+ * @param input Input text or hex payload.
+ * @param key Cryptographic key string or encoded key parameters.
+ * @param options Optional cipher execution and instrumentation options.
+ * @see https://link.springer.com/chapter/10.1007/BFb0054135
  */
 export function decrypt(input: string, key: string, options: CipherOptions = {}): CipherResult {
     validateInput(input)
@@ -205,6 +213,9 @@ export function decrypt(input: string, key: string, options: CipherOptions = {})
 /**
  * Additive homomorphism: multiply ciphertexts to add plaintexts.
  * Exported for direct testing of the homomorphic property.
+ * @param c1 First ciphertext operand.
+ * @param c2 Second ciphertext operand.
+ * @see https://link.springer.com/chapter/10.1007/BFb0054135
  */
 export function homomorphicAdd(c1: string, c2: string): string {
     const a = BigInt('0x' + c1)
@@ -214,6 +225,7 @@ export function homomorphicAdd(c1: string, c2: string): string {
 
 /**
  * TEST VECTORS cipher-engine utility export.
+ * @see https://link.springer.com/chapter/10.1007/BFb0054135
  */
 export const TEST_VECTORS: TestVector[] = [
     {

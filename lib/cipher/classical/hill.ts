@@ -55,6 +55,8 @@ function modInverse(a: number, m: number): number | null {
 /**
  * Parses a 4-letter key string into a 2x2 matrix (mod 26) and validates
  * that it is invertible (required for decryption to be possible at all).
+ * @param key Cryptographic key string or encoded key parameters.
+ * @see https://cacr.uwaterloo.ca/hac/
  */
 export function parseHillKey(key: string): { matrix: Matrix2x2; det: number; detInverse: number } {
   validateKey(key)

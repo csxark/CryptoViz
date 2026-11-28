@@ -453,6 +453,12 @@ export interface WorkloadAuditReport {
   rejectionReason?: string;
 }
 
+const WORKLOAD_DISPLAY_NAMES: Readonly<Record<string, string>> = {
+  argon2id: "Argon2id",
+  argon2: "Argon2",
+  scrypt: "Scrypt",
+};
+
 /**
  * Audits a requested cryptographic workload configuration against safety policies.
  * Evaluates memory allocation, iteration count, and execution time bounds.
@@ -473,13 +479,45 @@ export function auditWorkloadLimits({
   const limits = resolveWorkloadLimits(operation, cipherId);
   const warnings: string[] = [];
   let status: "PASSED" | "REJECTED" | "CLAMPED" = "PASSED";
+  let effectiveOptions = options;
+
+  if (cipherId === "argon2id" || cipherId === "argon2") {
+    const { clamped, modified, warnings: clampWarnings } = clampArgon2idParameters(
+      options ?? {},
+    );
+    if (modified) {
+      status = "CLAMPED";
+      warnings.push(...clampWarnings);
+      effectiveOptions = clamped;
+    }
+  } else if (cipherId === "scrypt") {
+    const { clamped, modified, warnings: clampWarnings } = clampScryptParameters(
+      (options ?? {}) as { N?: number; r?: number; p?: number },
+    );
+    if (modified) {
+      status = "CLAMPED";
+      warnings.push(...clampWarnings);
+      effectiveOptions = clamped;
+    }
+  }
+
+  const validationOptions =
+    cipherId === "scrypt" && status === "CLAMPED" && effectiveOptions
+      ? {
+          ...effectiveOptions,
+          N: Math.min(
+            typeof effectiveOptions.N === "number" ? effectiveOptions.N : 0,
+            limits.maxIterations,
+          ),
+        }
+      : effectiveOptions;
 
   const validation = validateWorkload({
     operation,
     cipherId,
     input,
     key,
-    options,
+    options: validationOptions,
   });
 
   if (!validation.valid && validation.failure) {
@@ -492,30 +530,6 @@ export function auditWorkloadLimits({
       warnings: [validation.failure.message],
       rejectionReason: validation.failure.message,
     };
-  }
-
-  if (cipherId === "argon2id" || cipherId === "argon2") {
-    const memBlocks = typeof options?.memoryBlocks === "number" ? options.memoryBlocks : 0;
-    const iterations = typeof options?.iterations === "number" ? options.iterations : 0;
-    if (memBlocks > 64) {
-      status = "CLAMPED";
-      warnings.push(`Argon2id memory blocks (${memBlocks}) exceeds client limit of 64.`);
-    }
-    if (iterations > 10) {
-      status = "CLAMPED";
-      warnings.push(`Argon2id iterations (${iterations}) exceeds client limit of 10.`);
-    }
-  } else if (cipherId === "scrypt") {
-    const costN = typeof options?.N === "number" ? options.N : 0;
-    const parallelP = typeof options?.p === "number" ? options.p : 0;
-    if (costN > 65536) {
-      status = "CLAMPED";
-      warnings.push(`Scrypt cost N (${costN}) exceeds client limit of 65536.`);
-    }
-    if (parallelP > 8) {
-      status = "CLAMPED";
-      warnings.push(`Scrypt parallelization p (${parallelP}) exceeds client limit of 8.`);
-    }
   }
 
   return {
@@ -534,9 +548,11 @@ export function auditWorkloadLimits({
 export function getWorkloadLimitSummary(cipherId?: string): string {
   const limits = resolveWorkloadLimits("cipher", cipherId);
   const memLimit = MEMORY_WORKLOAD_LIMITS[cipherId ?? ""];
-  
+  const displayName =
+    (cipherId && WORKLOAD_DISPLAY_NAMES[cipherId]) || cipherId || "Algorithm";
+
   if (memLimit) {
-    return `${cipherId ?? "Algorithm"} Workload Limits: Max Memory ${memLimit.maxMemoryMB} MB, Max Iterations ${memLimit.maxIterations}, Max Input ${formatBytes(limits.maxInputBytes)}, Execution Timeout ${limits.maxDurationMs}ms.`;
+    return `${displayName} Workload Limits: Max Memory ${memLimit.maxMemoryMB} MB, Max Iterations ${memLimit.maxIterations}, Max Input ${formatBytes(limits.maxInputBytes)}, Execution Timeout ${limits.maxDurationMs}ms.`;
   }
   return `Default Workload Limits: Max Input ${formatBytes(limits.maxInputBytes)}, Max Key ${formatBytes(limits.maxKeyBytes)}, Max Iterations ${limits.maxIterations.toLocaleString()}, Execution Timeout ${limits.maxDurationMs}ms.`;
 }

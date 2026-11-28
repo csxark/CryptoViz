@@ -124,6 +124,7 @@ export function encrypt(message: string, publicKey: string, options: CipherOptio
  * @param blindingFactor Input required by the Decrypt operation.
  * @param message Input required by the Decrypt operation.
  * @param publicKey Input required by the Decrypt operation.
+ * @param options Optional cipher execution and instrumentation options.
  * @returns The operation result produced by the cipher engine.
  * @see https://csrc.nist.gov/pubs/fips/46-3/final — FIPS 46-3.
  */

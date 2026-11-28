@@ -361,6 +361,7 @@ export function decrypt(
  * - Ranks are 0-indexed: rank 0 corresponds to the alphabetically first key character.
  * - Plaintext is padded with 'X' characters to fill incomplete grid rows.
  * - Columns are read off and concatenated in ascending rank order (0, 1, 2, ...).
+ * @see https://cacr.uwaterloo.ca/hac/
  */
 export const TEST_VECTORS = [
   {

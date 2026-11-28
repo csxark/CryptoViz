@@ -3,11 +3,13 @@ import { CipherError } from '../../utils/errors'
 
 /**
  * Types of substitution operations supported by the sandbox.
+ * @see https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
  */
 export type SubstitutionType = 'caesar' | 'sbox' | 'affine' | 'xor'
 
 /**
  * Types of permutation operations supported by the sandbox.
+ * @see https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
  */
 export type PermutationType = 'pbox' | 'columnar' | 'block_swap' | 'cyclic_shift' | 'reverse'
 

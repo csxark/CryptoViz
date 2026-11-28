@@ -149,6 +149,7 @@ export function decrypt(input: string, key: string, options: CipherOptions = {})
 }
 
 /** Not part of the standard contract — exposed for the test file and a
+ * @see https://csrc.nist.gov/pubs/fips/203/final
  * potential dedicated "generate keypair" UI action. */
 export function generateKeypair(): { publicKey: string; privateKey: string } {
   const { publicKey, secretKey } = ml_kem768.keygen()

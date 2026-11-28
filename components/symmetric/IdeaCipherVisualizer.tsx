@@ -21,7 +21,7 @@ export default function IdeaCipherVisualizer() {
     setActiveRound(0); setInput((current) => ({ ...current, [key]: value }))
   }
   return (
-    <main className="min-h-screen bg-slate-950 text-slate-100">
+    <div className="min-h-screen bg-slate-950 text-slate-100">
       <section className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-10 sm:px-6 lg:px-8">
         <header className="overflow-hidden rounded-3xl border border-white/10 bg-slate-900 shadow-2xl shadow-black/30">
           <div className="relative isolate px-6 py-10 sm:px-10">
@@ -64,7 +64,7 @@ export default function IdeaCipherVisualizer() {
         {result.value ? <section className="rounded-3xl border border-white/10 bg-white/[0.04] p-6"><h2 className="text-2xl font-black text-white">Subkey schedule</h2><div className="mt-5 grid gap-2 sm:grid-cols-4 md:grid-cols-8">{result.value.subkeys.map((key,index)=><div key={`${key}-${index}`} className="rounded-xl border border-white/10 bg-slate-900/70 p-3"><p className="text-xs font-bold text-slate-500">K{index+1}</p><p className="mt-1 font-mono text-sm text-cyan-100">{key}</p></div>)}</div></section> : null}
         <section className="rounded-3xl border border-white/10 bg-white/[0.04] p-6"><h2 className="text-2xl font-black text-white">Manual testing checklist</h2><ol className="mt-5 grid gap-3 md:grid-cols-2">{manualChecklist.map((item,index)=><li key={item} className="flex gap-3 rounded-2xl border border-white/10 bg-slate-900/70 p-4 text-sm leading-6 text-slate-300"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cyan-300 text-xs font-black text-slate-950">{index+1}</span><span>{item}</span></li>)}</ol></section>
       </section>
-    </main>
+    </div>
   )
 }
 function Metric({ label, value, mono = false }: { label: string; value: string | number; mono?: boolean }) { return <div className="rounded-2xl border border-white/10 bg-slate-900/70 p-4"><p className="text-xs font-bold uppercase tracking-[0.24em] text-slate-500">{label}</p><p className={`mt-2 break-all ${mono ? "font-mono text-sm text-cyan-200" : "text-3xl font-black text-white"}`}>{value}</p></div> }

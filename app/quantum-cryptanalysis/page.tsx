@@ -2,19 +2,20 @@ import React from "react";
 import type { Metadata } from "next";
 import Navbar from "../../components/layout/Navbar";
 import QuantumCircuitVisualizer from "../../components/quantum/QuantumCircuitVisualizer";
+import { buildPageMetadata } from '@/lib/seo/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: '/quantum-cryptanalysis/',
   title: "Quantum Cryptanalysis | CryptoViz",
-  description:
-    "Interactive quantum cryptanalysis laboratory simulating Shor's and Grover's algorithms.",
-};
+  description: "Interactive quantum cryptanalysis laboratory simulating Shor's and Grover's algorithms.",
+});
 
 export default function QuantumCryptanalysisPage() {
   return (
     <div className="min-h-screen bg-white dark:bg-[#09090B] text-zinc-900 dark:text-[#F5F5F7] font-sans">
       <Navbar />
       
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="mb-8">
           <h1 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-white sm:text-4xl">
             Quantum Cryptanalysis
@@ -45,7 +46,7 @@ export default function QuantumCryptanalysisPage() {
           </section>
 
         </div>
-      </main>
+      </div>
     </div>
   );
 }

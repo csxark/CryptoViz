@@ -39,13 +39,13 @@ describe('CipherSandbox Component Unit Tests', () => {
   it('switches tabs to Security Metrics and Export/Import', () => {
     render(<CipherSandbox />)
 
-    const metricsTab = screen.getByRole('button', { name: /Security Metrics/i })
+    const metricsTab = screen.getByRole('button', { name: /Show security metrics/i })
     fireEvent.click(metricsTab)
 
     expect(screen.getByText(/Avalanche Effect Metric/i)).toBeInTheDocument()
     expect(screen.getByText(/Ciphertext Symbol Distribution/i)).toBeInTheDocument()
 
-    const exportTab = screen.getByRole('button', { name: /Export \/ Import/i })
+    const exportTab = screen.getByRole('button', { name: /Show export and import/i })
     fireEvent.click(exportTab)
 
     expect(screen.getByText(/Copy Pipeline JSON/i)).toBeInTheDocument()

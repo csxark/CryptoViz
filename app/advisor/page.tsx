@@ -4,11 +4,13 @@ import Navbar from '../../components/layout/Navbar'
 import Footer from '../../components/layout/footer'
 import PracticePageTemplate from "@/components/layout/PracticePageTemplate";
 import CipherRecommendationAssistant from '../../components/advisor/CipherRecommendationAssistant'
+import { buildPageMetadata } from '@/lib/seo/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: '/advisor/',
   title: 'Algorithm Advisor | CryptoViz',
   description: 'An interactive algorithm advisor to help you choose the right cryptographic algorithm based on real-world use cases, environment constraints, and security requirements.',
-}
+});
 
 export default function AdvisorPage() {
   return (

@@ -69,14 +69,14 @@ describe('StepAnimator', () => {
     expect(onStepChange).toHaveBeenCalledWith(1)
   })
 
-  it('jumps to the last step when Jump to end is clicked', () => {
+  it('jumps to the last step when Go to last step is clicked', () => {
     const onStepChange = vi.fn()
     render(<StepAnimator steps={makeSteps(5)} currentStep={0} onStepChange={onStepChange} />)
-    fireEvent.click(screen.getByLabelText('Jump to end'))
+    fireEvent.click(screen.getByLabelText('Go to last step'))
     expect(onStepChange).toHaveBeenCalledWith(4)
   })
 
-  it('renders milestone markers at the correct percentage positions', () => {
+  it('renders phase jump navigation for milestone steps', () => {
     render(
       <StepAnimator
         steps={makeSteps(11, [0, 5, 10])}
@@ -85,12 +85,13 @@ describe('StepAnimator', () => {
       />,
     )
 
-    expect(screen.getByTestId('milestone-marker-0')).toHaveStyle({ left: '0%' })
-    expect(screen.getByTestId('milestone-marker-5')).toHaveStyle({ left: '50%' })
-    expect(screen.getByTestId('milestone-marker-10')).toHaveStyle({ left: '100%' })
+    expect(screen.getByText('Phases: 3')).toBeInTheDocument()
+    expect(screen.getByLabelText('Jump to phase: Round 1')).toHaveAttribute('aria-current', 'step')
+    expect(screen.getByLabelText('Jump to phase: Round 6')).toBeInTheDocument()
+    expect(screen.getByLabelText('Jump to phase: Round 11')).toBeInTheDocument()
   })
 
-  it('jumps directly to a milestone when its chip is clicked', () => {
+  it('jumps directly to a phase when its chip is clicked', () => {
     const onStepChange = vi.fn()
     render(
       <StepAnimator
@@ -100,7 +101,7 @@ describe('StepAnimator', () => {
       />,
     )
 
-    fireEvent.click(screen.getByLabelText('Jump to milestone: Round 4'))
+    fireEvent.click(screen.getByLabelText('Jump to phase: Round 4'))
     expect(onStepChange).toHaveBeenCalledWith(3)
   })
 
@@ -150,10 +151,10 @@ describe('StepAnimator', () => {
     expect(screen.getByTestId('phase-badge')).toHaveTextContent('Phase: Round 4')
   })
 
-  it('hides the milestone navigation when there are no milestones', () => {
+  it('hides the phase navigation when there are no milestones', () => {
     render(<StepAnimator steps={makeSteps(4)} currentStep={1} onStepChange={vi.fn()} />)
-    expect(screen.queryByTestId('milestone-track')).not.toBeInTheDocument()
-    expect(screen.queryByLabelText('Jump to milestone')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('phase-badge')).not.toBeInTheDocument()
+    expect(screen.queryByLabelText('Jump to phase')).not.toBeInTheDocument()
   })
 
   it('does not crash for a single-step trace', () => {
@@ -165,9 +166,10 @@ describe('StepAnimator', () => {
       />,
     )
 
-    expect(screen.getByText('Step 1 / 1 (100%)')).toBeInTheDocument()
-    expect(screen.queryByTestId('milestone-track')).not.toBeInTheDocument()
-    expect(screen.getByLabelText('Play')).toBeDisabled()
+    expect(screen.getByText('Step 1 / 1')).toBeInTheDocument()
+    expect(screen.getByText('(100%)')).toBeInTheDocument()
+    expect(screen.queryByLabelText('Jump to phase')).not.toBeInTheDocument()
+    expect(screen.getByLabelText('Play animation')).toBeDisabled()
   })
 
   it('auto-advances while playing at the selected speed', () => {
@@ -176,7 +178,7 @@ describe('StepAnimator', () => {
       <StepAnimator steps={makeSteps(3)} currentStep={0} onStepChange={onStepChange} />,
     )
 
-    fireEvent.click(screen.getByLabelText('Play'))
+    fireEvent.click(screen.getByLabelText('Play animation'))
     fireEvent.change(screen.getByLabelText('Animation speed'), {
       target: { value: '2' },
     })
@@ -239,7 +241,7 @@ describe('StepAnimator', () => {
     const onStepChange = vi.fn()
     render(<StepAnimator steps={makeSteps(4)} currentStep={0} onStepChange={onStepChange} />)
 
-    fireEvent.click(screen.getByLabelText('Play'))
+    fireEvent.click(screen.getByLabelText('Play animation'))
     expect(onStepChange).toHaveBeenCalledWith(3)
   })
 
@@ -248,14 +250,14 @@ describe('StepAnimator', () => {
     const onStepChange = vi.fn()
     render(<StepAnimator steps={makeSteps(4)} currentStep={0} onStepChange={onStepChange} />)
 
-    fireEvent.click(screen.getByLabelText('Play'))
-    expect(screen.getByLabelText('Pause')).toBeInTheDocument()
+    fireEvent.click(screen.getByLabelText('Play animation'))
+    expect(screen.getByLabelText('Pause animation')).toBeInTheDocument()
 
     act(() => {
       emitChange(true)
     })
 
-    expect(screen.getByLabelText('Play')).toBeInTheDocument()
+    expect(screen.getByLabelText('Play animation')).toBeInTheDocument()
 
     act(() => {
       vi.advanceTimersByTime(3000)
@@ -266,6 +268,6 @@ describe('StepAnimator', () => {
 
   it('disables playback controls when there is only one step', () => {
     render(<StepAnimator steps={makeSteps(1)} currentStep={0} onStepChange={vi.fn()} />)
-    expect(screen.getByLabelText('Play')).toBeDisabled()
+    expect(screen.getByLabelText('Play animation')).toBeDisabled()
   })
 })

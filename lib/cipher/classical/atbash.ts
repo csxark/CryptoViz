@@ -99,7 +99,10 @@ function atbashFast(input: string): CipherResult {
   }
 }
 
-/** Atbash is self-inverse — encrypt and decrypt are identical. */
+/**
+ * Atbash is self-inverse — encrypt and decrypt are identical.
+ * @see https://cacr.uwaterloo.ca/hac/
+ */
 export function encrypt(
   input: string,
   _key: string = '',

@@ -1,8 +1,16 @@
 import CertificateValidationVisualizer from "@/components/security/CertificateValidationVisualizer";
+import type { Metadata } from 'next';
+import { buildPageMetadata } from '@/lib/seo/site';
+
+export const metadata: Metadata = buildPageMetadata({
+  path: "/certificate-validation/",
+  title: "X.509 Certificate Chain & PKI Validation Visualizer | CryptoViz",
+  description: "Explore how X.509 digital certificates are chained, verified by digital signatures, checked for revocation, and anchored to a trusted Certificate Authority.",
+});
 
 export default function CertificateValidationPage() {
   return (
-    <main className="min-h-screen px-6 py-12">
+    <div className="min-h-screen px-6 py-12">
       <div className="max-w-6xl mx-auto">
 
         <div className="mb-10">
@@ -17,9 +25,9 @@ export default function CertificateValidationPage() {
           </p>
         </div>
 
-        <CertificateValidationVisualizer />
+        <CertificateValidationVisualizer showHeader={false} />
 
       </div>
-    </main>
+    </div>
   );
 }

@@ -377,6 +377,7 @@ function marsCore(input: string, key: string, doDecrypt: boolean, instrument: bo
  * @param key - Cipher key hex string (16, 24, or 32 bytes)
  * @param options - Options including instrument for intermediate step telemetry
  * @returns CipherResult with ciphertext hex output and round telemetry
+ * @see https://csrc.nist.gov/projects/aes
  */
 export function encrypt(input: string, key: string, options: CipherOptions = {}): CipherResult {
     return marsCore(input, key, false, !!options.instrument)
@@ -390,6 +391,7 @@ export function encrypt(input: string, key: string, options: CipherOptions = {})
  * @param key - Cipher key hex string (16, 24, or 32 bytes)
  * @param options - Options including instrument for intermediate step telemetry
  * @returns CipherResult with plaintext hex output and round telemetry
+ * @see https://csrc.nist.gov/projects/aes
  */
 export function decrypt(input: string, key: string, options: CipherOptions = {}): CipherResult {
     return marsCore(input, key, true, !!options.instrument)

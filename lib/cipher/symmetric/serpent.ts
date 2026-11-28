@@ -405,6 +405,7 @@ export function traceSerpentEncryption(
  * can understand the input contract without opening the implementation.
  * @param plaintext Input required by the Encrypt operation.
  * @param key Input required by the Encrypt operation.
+ * @param options Optional cipher execution and instrumentation options.
  * @returns The operation result produced by the cipher engine.
  * @see https://csrc.nist.gov/pubs/fips/197/final — FIPS 197.
  */
@@ -465,6 +466,7 @@ export function encrypt(plaintext: string, key: string, options?: CipherOptions)
  * can understand the input contract without opening the implementation.
  * @param ciphertext Input required by the Decrypt operation.
  * @param key Input required by the Decrypt operation.
+ * @param options Optional cipher execution and instrumentation options.
  * @returns The operation result produced by the cipher engine.
  * @see https://csrc.nist.gov/pubs/fips/197/final — FIPS 197.
  */

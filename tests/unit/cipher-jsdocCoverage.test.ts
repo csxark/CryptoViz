@@ -91,10 +91,27 @@ describe("cipher JSDoc coverage", () => {
         const close = signature.indexOf(")");
         if (open < 0 || close < 0 || close <= open) continue;
 
-        const parameters = signature
-          .slice(open + 1, close)
-          .split(",")
-          .map((value) => value.trim().split(":")[0].replace(/^\.\.\./, ""))
+        const rawParams: string[] = [];
+        let depth = 0;
+        let current = "";
+        for (const ch of signature.slice(open + 1, close)) {
+          if (ch === "(" || ch === "[" || ch === "{" || ch === "<") depth += 1;
+          else if (ch === ")" || ch === "]" || ch === "}" || ch === ">") depth = Math.max(0, depth - 1);
+          if (ch === "," && depth === 0) {
+            rawParams.push(current);
+            current = "";
+          } else {
+            current += ch;
+          }
+        }
+        if (current.trim()) rawParams.push(current);
+
+        const parameters = rawParams
+          .map((value) => {
+            const trimmed = value.trim().replace(/^\.\.\./, "");
+            const match = /^([A-Za-z_$][A-Za-z0-9_$]*)/.exec(trimmed);
+            return match ? match[1] : "";
+          })
           .filter(Boolean);
 
         const block = precedingJSDoc(lines, declaration.line);

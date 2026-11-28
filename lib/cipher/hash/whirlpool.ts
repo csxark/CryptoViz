@@ -122,6 +122,7 @@ function whirlpoolTransform(state: Uint8Array, block: Uint8Array, onRound?: (rou
  * This API is intentionally documented at the engine boundary so callers
  * can understand the input contract without opening the implementation.
  * @param inputBytes Input required by the Whirlpool Hash operation.
+ * @param trace Whether to record intermediate compression steps.
  * @returns The operation result produced by the cipher engine.
  * @see https://csrc.nist.gov/pubs/fips/46-3/final — FIPS 46-3.
  */

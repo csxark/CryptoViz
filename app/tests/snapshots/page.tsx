@@ -1,13 +1,22 @@
+import type { Metadata } from "next";
 import { requireDevelopment } from "@/lib/devOnly";
-
 import Navbar from "@/components/layout/Navbar";
 import SnapshotTestRunner from "@/components/tests/SnapshotTestRunner";
+import { buildPageMetadata } from "@/lib/seo/site";
+
+export const metadata: Metadata = buildPageMetadata({
+  path: "/tests/snapshots/",
+  title: "Visualization Snapshot Tests | CryptoViz",
+  description:
+    "Internal DOM snapshot and structural rendering verification runner for CryptoViz components.",
+  noIndex: true,
+});
 
 export default function SnapshotTestsPage() {
   return (
     <div className="min-h-screen bg-zinc-50 font-sans transition-colors duration-300 dark:bg-zinc-950">
       <Navbar />
-      <main className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
         <header className="space-y-2">
           <p className="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">
             Testing & Verification
@@ -21,7 +30,7 @@ export default function SnapshotTestsPage() {
         </header>
 
         <SnapshotTestRunner />
-      </main>
+      </div>
     </div>
   );
 }

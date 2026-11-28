@@ -58,6 +58,10 @@ const SAMPLE_PRESETS = [
   "sunshine",
 ];
 
+// Deterministic educational sample salt for SSR/hydration parity;
+// users can generate a fresh Web Crypto salt via handleGenerateNewSalt().
+const DEFAULT_DEMO_SALT = "a1b2c3d4e5f60718";
+
 export default function RainbowTableDemo() {
   // Navigation tab state
   const [activeTab, setActiveTab] = useState<ActiveTab>("lookup");
@@ -65,7 +69,7 @@ export default function RainbowTableDemo() {
   // User inputs
   const [inputPassword, setInputPassword] = useState("password");
   const [algorithm, setAlgorithm] = useState<HashAlgorithm>("sha1");
-  const [customSalt, setCustomSalt] = useState(() => generateRandomSalt(8));
+  const [customSalt, setCustomSalt] = useState(DEFAULT_DEMO_SALT);
 
   // Search filter for table inspector
   const [tableSearch, setTableSearch] = useState("");
@@ -75,12 +79,16 @@ export default function RainbowTableDemo() {
   const [error, setError] = useState<string | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
-  // Results
+  // Results (use deterministic lookupTime: 0 for initial SSR/hydration parity;
+  // interactive lookups measure live lookupInTable timing)
   const [lookupResult, setLookupResult] = useState<RainbowTableLookupResult | null>(() => {
     try {
       const table = buildRainbowTable(DEFAULT_PASSWORDS, "sha1");
       const userHashHex = computeHash("password", "sha1");
-      return lookupInTable(userHashHex, table);
+      return {
+        ...lookupInTable(userHashHex, table),
+        lookupTime: 0,
+      };
     } catch {
       return null;
     }
@@ -88,7 +96,7 @@ export default function RainbowTableDemo() {
 
   const [saltedResult, setSaltedResult] = useState<SaltedHashResult | null>(() => {
     try {
-      return demonstrateSalting("password", customSalt, "sha1");
+      return demonstrateSalting("password", DEFAULT_DEMO_SALT, "sha1");
     } catch {
       return null;
     }

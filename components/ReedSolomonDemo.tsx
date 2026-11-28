@@ -102,7 +102,7 @@ const ReedSolomonDemo: React.FC = () => {
 
   return (
     <div className="p-6 bg-white dark:bg-zinc-900 rounded-xl shadow-lg space-y-4">
-      <h2 className="text-2xl font-bold mb-2">Reed‑Solomon Error‑Correction Demo</h2>
+      <h1 className="text-2xl font-bold mb-2">Reed‑Solomon Error‑Correction Demo</h1>
       <textarea
         value={input}
         onChange={(e) => setInput(e.target.value)}

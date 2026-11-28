@@ -44,3 +44,5 @@ next-env.d.ts
 eslint-report*.json
 tscconfig.txt
 issues-audit.txt
+
+/.agents

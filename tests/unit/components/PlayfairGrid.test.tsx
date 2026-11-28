@@ -26,8 +26,8 @@ describe('PlayfairGrid', () => {
 
   it('gives each cell a descriptive aria-label', () => {
     render(<PlayfairGrid matrix={SAMPLE_MATRIX} highlights={[0]} />)
-    expect(screen.getByLabelText('Row 1, column 1: M, highlighted')).toBeInTheDocument()
-    expect(screen.getByLabelText('Row 1, column 2: O')).toBeInTheDocument()
+    expect(screen.getByLabelText('Row 1, column 1: M, highlighted.')).toBeInTheDocument()
+    expect(screen.getByLabelText('Row 1, column 2: O.')).toBeInTheDocument()
   })
 
   it('only the focused cell is in the tab order (roving tabindex)', () => {

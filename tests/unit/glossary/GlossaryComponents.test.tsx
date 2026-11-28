@@ -21,7 +21,7 @@ vi.mock('next/link', () => ({
 describe('Glossary Components & Explorer Page', () => {
   it('renders Glossary Page hero and title correctly', () => {
     render(<GlossaryPage />);
-    expect(screen.getByRole('heading', { name: /Glossary Explorer/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: /^Glossary$/i })).toBeInTheDocument();
   });
 
   it('filters glossary terms based on search input', () => {

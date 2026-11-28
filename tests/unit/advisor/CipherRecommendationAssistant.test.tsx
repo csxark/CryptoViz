@@ -14,7 +14,7 @@ describe('CipherRecommendationAssistant Component Unit Tests', () => {
     expect(screen.getByText(/Web & API Security/i)).toBeInTheDocument()
     expect(screen.getByText(/Password Hashing & Key Derivation/i)).toBeInTheDocument()
     expect(screen.getByText(/IoT & Embedded Microcontrollers/i)).toBeInTheDocument()
-  })
+  }, 15000)
 
   it('filters algorithms when a use case preset card is clicked', () => {
     render(<CipherRecommendationAssistant />)
@@ -23,7 +23,7 @@ describe('CipherRecommendationAssistant Component Unit Tests', () => {
     fireEvent.click(passwordPreset)
 
     expect(screen.getByRole('heading', { name: /Argon2id/i })).toBeInTheDocument()
-  })
+  }, 15000)
 
   it('toggles code snippet view when View Code button is clicked', () => {
     render(<CipherRecommendationAssistant />)

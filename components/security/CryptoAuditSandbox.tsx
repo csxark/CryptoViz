@@ -150,7 +150,12 @@ function SeverityBadge({
   )
 }
 
-export default function CryptoAuditSandbox() {
+export default function CryptoAuditSandbox({
+  headingLevel = 'h1',
+}: {
+  headingLevel?: 'h1' | 'h2'
+}) {
+  const HeadingTag = headingLevel
   const [selectedId, setSelectedId] =
     useState<AuditScenarioId>(DEFAULT_AUDIT_SCENARIO_ID)
 
@@ -397,9 +402,9 @@ export default function CryptoAuditSandbox() {
       {/* Challenge heading */}
       <div className="mb-5">
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white sm:text-3xl">
+          <HeadingTag className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white sm:text-3xl">
             {scenario.title}
-          </h1>
+          </HeadingTag>
 
           <SeverityBadge severity={scenario.severity} />
         </div>

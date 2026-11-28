@@ -23,7 +23,11 @@ describe('WeakParameterDetector', () => {
 
   it('detects 3DES single-key and adjacent-key degradation', () => {
     expect(base('3des', '01010101010101010101010101010101').map((f) => f.id)).toContain('3des-single-key')
-    expect(base('3des', '01010101010101010202020202020202').map((f) => f.id)).toContain('3des-key-equivalence')
+    // Distinct 2-key 3DES (K1-K2-K1 with K1 !== K2) has no adjacent key equivalence
+    expect(base('3des', '01010101010101010202020202020202').map((f) => f.id)).not.toContain('3des-key-equivalence')
+    // 3-key 3DES where K1 === K2 or K2 === K3 degrades to single-DES equivalence
+    expect(base('3des', '010101010101010101010101010101010202020202020202').map((f) => f.id)).toContain('3des-key-equivalence')
+    expect(base('3des', '010101010101010102020202020202020202020202020202').map((f) => f.id)).toContain('3des-key-equivalence')
   })
 
   it('detects insecure and risky RSA exponents', () => {

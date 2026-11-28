@@ -35,10 +35,29 @@ describe("TraceBuffer", () => {
       Array.from({ length: 5 }, (_, index) => makeStep(index)),
     );
 
+    expect(buffer.getStats().retained).toBe(3);
+
     buffer.complete();
 
     expect(buffer.getStats().completed).toBe(true);
-    expect(buffer.toArray()).toHaveLength(5);
+    expect(buffer.getStats().retained).toBe(5);
+    expect(buffer.toArray().map((step) => step.index)).toEqual([0, 1, 2, 3, 4]);
+  });
+
+  it("clears completed steps when retention is disabled", () => {
+    const buffer = new TraceBuffer({
+      capacity: 3,
+      retainCompleted: false,
+    });
+
+    buffer.pushBatch(
+      Array.from({ length: 5 }, (_, index) => makeStep(index)),
+    );
+    buffer.complete();
+
+    expect(buffer.getStats().completed).toBe(true);
+    expect(buffer.getStats().retained).toBe(0);
+    expect(buffer.toArray()).toHaveLength(0);
   });
 
   it("cleans up cancelled traces", () => {

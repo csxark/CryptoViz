@@ -1,5 +1,13 @@
 import React from 'react';
 import { CSIDH_METADATA } from '@/lib/cipher/asymmetric/csidh';
+import type { Metadata } from 'next';
+import { buildPageMetadata } from '@/lib/seo/site';
+
+export const metadata: Metadata = buildPageMetadata({
+  path: "/visualizer/csidh/",
+  title: "CSIDH Post-Quantum Isogeny Visualizer | CryptoViz",
+  description: "Interactive Commutative Supersingular Isogeny Diffie-Hellman (CSIDH) group action educational visualizer with reduced toy parameters.",
+});
 
 export default function CSIDHVisualizer() {
   return (

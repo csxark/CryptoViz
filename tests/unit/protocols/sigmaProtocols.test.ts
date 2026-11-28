@@ -70,11 +70,18 @@ describe("sigma protocol utilities", () => {
   it("runs a cheating prover experiment near the challenge bound", () => {
     const { y } = keygen(DEMO_GROUP, 5n);
     const experiment = runCheatingExperiment(DEMO_GROUP, y, 96);
+    const repeat = runCheatingExperiment(DEMO_GROUP, y, 96);
 
     expect(experiment.challengeSpace).toBe(8);
     expect(experiment.theoreticalProbability).toBe(0.125);
     expect(experiment.successes).toBeGreaterThan(0);
-    expect(experiment.observedProbability).toBeGreaterThanOrEqual(0);
+    expect(experiment.successes).toBeLessThan(experiment.attempts);
+    expect(experiment.observedProbability).toBeGreaterThan(0);
+    expect(repeat.successes).toBe(experiment.successes);
+
+    const empty = runCheatingExperiment(DEMO_GROUP, y, 0);
+    expect(empty.successes).toBe(0);
+    expect(empty.observedProbability).toBe(0);
   });
 
   it("creates Fiat-Shamir signatures and rejects tampering", () => {

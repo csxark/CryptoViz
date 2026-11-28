@@ -127,6 +127,7 @@ function invMixColumns(mixed: number[], numBytes: number): number[] {
  * @param round Round number index.
  * @param blockSize Block size in bits (128, 256, 512).
  * @returns The transformed byte state after SubBytes, ShiftRows, MixColumns, AddRoundKey.
+ * @see https://eprint.iacr.org/2015/650
  */
 export function kalynaSPN(
   state: number[],
@@ -154,6 +155,7 @@ export function kalynaSPN(
 
 /**
  * Kalyna inverse SPN round transformation.
+ * @see https://eprint.iacr.org/2015/650
  */
 export function kalynaInvSPN(
   state: number[],
@@ -290,6 +292,7 @@ function kalynaCore(
 
 /**
  * Encrypt cipher-engine utility export.
+ * @see https://eprint.iacr.org/2015/650
  */
 export function encrypt(
   input: string,
@@ -303,6 +306,7 @@ export function encrypt(
 
 /**
  * Decrypt cipher-engine utility export.
+ * @see https://eprint.iacr.org/2015/650
  */
 export function decrypt(
   input: string,
@@ -316,6 +320,7 @@ export function decrypt(
 
 /**
  * TEST VECTORS cipher-engine utility export.
+ * @see https://eprint.iacr.org/2015/650
  */
 export const TEST_VECTORS: TestVector[] = [
   {

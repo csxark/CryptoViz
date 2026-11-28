@@ -6,8 +6,7 @@ export default function CipherSandboxLoading() {
     <div className="min-h-screen flex flex-col bg-white text-zinc-900 dark:bg-[#060816] dark:text-white transition-colors duration-300">
       <Navbar />
 
-      <main
-        id="main-content"
+      <div
         aria-label="Loading cipher sandbox"
         className="flex-1 mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-12"
       >
@@ -49,7 +48,7 @@ export default function CipherSandboxLoading() {
             ))}
           </div>
         </section>
-      </main>
+      </div>
 
       <Footer />
     </div>

@@ -8,6 +8,14 @@ import InteractivePreview from "../components/landing/InteractivePreview";
 import WhyCryptoViz from "../components/landing/WhyCryptoViz";
 import StatisticsRow from "../components/landing/StatisticsRow";
 import { StartHereSection } from '@/components/landing/StartHereSection'
+import type { Metadata } from 'next';
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, buildPageMetadata } from '@/lib/seo/site';
+
+export const metadata: Metadata = buildPageMetadata({
+  path: '/',
+  title: DEFAULT_TITLE,
+  description: DEFAULT_DESCRIPTION,
+});
 
 export default function Home() {
 

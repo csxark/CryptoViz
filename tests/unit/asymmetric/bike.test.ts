@@ -11,17 +11,21 @@ describe('BIKE', () => {
     it('encap → decap round-trip recovers shared key', () => {
         const { publicKey, privateKey } = generate({ level: 'L1' })
         const ct = encrypt('test', publicKey, { level: 'L1' })
-        const K = decrypt(ct, privateKey, { level: 'L1' })
+        expect(ct.output.length).toBeGreaterThan(0)
+        expect(ct.outputEncoding).toBe('hex')
+        const K = decrypt(ct.output, privateKey, { level: 'L1' })
         expect(K).toBeDefined()
-        expect(K.length).toBeGreaterThan(0)
+        expect(K.outputEncoding).toBe('hex')
+        expect(K.output).toMatch(/^[0-9a-f]+$/i)
+        expect(K.output.length).toBe(64)
     })
 
-    it('decap failure returns deterministic rejection key', () => {
+    it('decap failure handles corrupted ciphertext cleanly', () => {
         const { privateKey } = generate({ level: 'L1' })
         const corruptedCt = 'ff'.repeat(100)
         const K = decrypt(corruptedCt, privateKey, { level: 'L1' })
         expect(K).toBeDefined()
-        // Rejection key is deterministic based on private key and ciphertext
+        expect(K.output.length).toBe(64)
     })
 
     it('parameter set changes key length', () => {

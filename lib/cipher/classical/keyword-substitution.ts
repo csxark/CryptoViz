@@ -305,6 +305,7 @@ export function decrypt(
  *   K E Y A B C D F G H I J L M N O P Q R S T U V W X Z
  *
  * HELLO: H(7)→G, E(4)→A, L(11)→N, L(11)→N, O(14)→R = GANNR
+ * @see https://cacr.uwaterloo.ca/hac/
  */
 export const TEST_VECTORS: TestVector[] = [
   {

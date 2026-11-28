@@ -93,9 +93,9 @@ export default function SignalMessagingLab() {
               <Shield className="w-4 h-4 text-emerald-400" />
               Signal Protocol Standard (RFC / Double Ratchet Specs)
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
               Signal Secure Messaging Lab
-            </h2>
+            </h1>
             <p className="mt-2 text-zinc-300 max-w-3xl leading-relaxed text-sm sm:text-base">
               Master the <b>Double Ratchet Algorithm</b> and <b>X3DH Handshake</b> powering Signal, WhatsApp, and Matrix. Observe KDF chain ratcheting, Diffie-Hellman key refreshes, and self-healing break-in recovery.
             </p>

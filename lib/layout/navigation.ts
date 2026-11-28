@@ -176,22 +176,32 @@ export const NAVIGATION_CONFIG: NavigationCategory[] = [
   },
 ]
 
+function resolveNavLabel(
+  t: (key: string) => string,
+  fallbackName: string,
+  translationKey?: string
+): string {
+  if (!translationKey) return fallbackName
+  const translated = t(translationKey)
+  // i18n t() returns the raw key when missing from a locale dictionary
+  if (!translated || translated === translationKey) {
+    return fallbackName
+  }
+  return translated
+}
+
 export function getNavigationCategories(
   t: (key: string) => string,
   includeDeveloperItems = false
 ): NavigationCategory[] {
   return NAVIGATION_CONFIG.map((category) => ({
     ...category,
-    name: category.translationKey
-      ? t(category.translationKey) || category.name
-      : category.name,
+    name: resolveNavLabel(t, category.name, category.translationKey),
     items: category.items
       ?.filter((item) => includeDeveloperItems || !item.devOnly)
       .map((item) => ({
         ...item,
-        name: item.translationKey
-          ? t(item.translationKey) || item.name
-          : item.name,
+        name: resolveNavLabel(t, item.name, item.translationKey),
       })),
   })).filter(
     (category) =>
@@ -209,8 +219,6 @@ export function getDeveloperNavigationItems(
     .filter((item) => item.devOnly)
     .map((item) => ({
       ...item,
-      name: item.translationKey
-        ? t(item.translationKey) || item.name
-        : item.name,
+      name: resolveNavLabel(t, item.name, item.translationKey),
     }))
 }

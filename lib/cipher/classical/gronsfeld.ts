@@ -285,6 +285,7 @@ export function decrypt(
  *   H(7)+3→K, E(4)+1→F, L(11)+4→P, L(11)+1→M, O(14)+5→T,
  *   space, W(22)+3→Z, O(14)+1→P, R(17)+4→V, L(11)+1→M, D(3)+5→I
  *   = KFPMT ZPVMI
+ * @see https://cacr.uwaterloo.ca/hac/
  */
 export const TEST_VECTORS: TestVector[] = [
   {

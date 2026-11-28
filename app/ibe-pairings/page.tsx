@@ -3,18 +3,20 @@ import Breadcrumbs from '../../components/layout/Breadcrumbs';
 import Navbar from '../../components/layout/Navbar';
 import Footer from '../../components/layout/footer';
 import PairingVisualizer from '../../components/math/PairingVisualizer';
+import { buildPageMetadata } from '@/lib/seo/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: '/ibe-pairings/',
   title: 'Bilinear Pairings & Identity-Based Encryption (IBE) Visualizer - CryptoViz',
   description: 'Interactive visualization of bilinear pairing maps e: G1 x G2 -> GT, Miller algorithm double-and-add step trace, and Boneh-Franklin IBE scheme.',
-};
+});
 
 export default function IbePairingsPage() {
   return (
     <div className="min-h-screen bg-zinc-50 text-zinc-950 dark:bg-[#09090B] dark:text-zinc-100 flex flex-col font-sans">
       <Navbar />
 
-      <main className="mx-auto max-w-7xl flex-1 space-y-8 px-4 py-10 sm:px-6 lg:px-8 w-full">
+      <div className="mx-auto max-w-7xl flex-1 space-y-8 px-4 py-10 sm:px-6 lg:px-8 w-full">
         <Breadcrumbs
           items={[
             { label: 'Sandbox', href: '/visualizer/caesar/' },
@@ -71,7 +73,7 @@ export default function IbePairingsPage() {
         <section aria-label="Interactive Bilinear Pairing Visualizer">
           <PairingVisualizer />
         </section>
-      </main>
+      </div>
 
       <Footer />
     </div>

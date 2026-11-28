@@ -37,16 +37,15 @@ describe('Centralized Enforced Security Headers (#1331)', () => {
     expect(getVercelHeader('Content-Security-Policy')).toBe(cspHeader)
   })
 
-  it('does not allow unsafe-inline scripts in script-src or script-src-elem', () => {
+  it('permits only self and static-export inline scripts while blocking eval and wildcards', () => {
     const cspHeader = getModuleHeader('Content-Security-Policy')!
-    const scriptSrcElem = cspHeader
-      .split(';')
-      .map((d: string) => d.trim())
-      .find((d: string) => d.startsWith('script-src-elem '))
+    const directives = cspHeader.split(';').map((d: string) => d.trim())
+    const scriptSrc = directives.find((d: string) => d.startsWith('script-src '))
+    const scriptSrcElem = directives.find((d: string) => d.startsWith('script-src-elem '))
 
-    expect(scriptSrcElem).toBeDefined()
-    expect(scriptSrcElem).toContain("'self'")
-    expect(scriptSrcElem).not.toContain("'unsafe-inline'")
+    expect(scriptSrc).toBe("script-src 'self' 'unsafe-inline'")
+    expect(scriptSrcElem).toBe("script-src-elem 'self' 'unsafe-inline'")
+    expect(cspHeader).not.toContain("'unsafe-eval'")
   })
 
   it('restricts worker-src to self and blob (required for cipher.worker.ts)', () => {
@@ -90,6 +89,6 @@ describe('Centralized Enforced Security Headers (#1331)', () => {
 
     expect(connectSrc).toBeDefined()
     expect(connectSrc).not.toContain('*')
-    expect(connectSrc).toContain("connect-src 'self' https://api.github.com https://vercel-insights.com https://supabase.co")
+    expect(connectSrc).toBe("connect-src 'self' https://api.github.com https://vercel-insights.com https://va.vercel-scripts.com https://supabase.co")
   })
 })

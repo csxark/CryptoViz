@@ -19,6 +19,7 @@ export class TraceBuffer {
   private readonly capacity: number;
   private readonly retainCompleted: boolean;
   private readonly entries = new Map<number, string>();
+  private readonly completedEntries = new Map<number, string>();
 
   private total = 0;
   private completed = false;
@@ -38,7 +39,11 @@ export class TraceBuffer {
     }
 
     const index = step.index ?? this.total;
-    this.entries.set(index, JSON.stringify(step));
+    const serialized = JSON.stringify(step);
+    this.entries.set(index, serialized);
+    if (this.retainCompleted) {
+      this.completedEntries.set(index, serialized);
+    }
     this.total = Math.max(this.total, index + 1);
 
     this.enforceCapacity();
@@ -77,7 +82,13 @@ export class TraceBuffer {
 
     if (!this.retainCompleted) {
       this.clear();
+      return;
     }
+
+    for (const [index, serialized] of this.completedEntries.entries()) {
+      this.entries.set(index, serialized);
+    }
+    this.completedEntries.clear();
   }
 
   cancel(): void {
@@ -87,6 +98,7 @@ export class TraceBuffer {
 
   clear(): void {
     this.entries.clear();
+    this.completedEntries.clear();
   }
 
   dispose(): void {

@@ -248,6 +248,10 @@ export function decrypt(input: string, key: string, options: CipherOptions = {})
  * Not part of the standard encrypt/decrypt contract — demonstrates the
  * homomorphic-addition property directly. Exported for the test file and
  * optionally for a dedicated UI panel if the maintainers want one later.
+ * @param c1 First ciphertext operand.
+ * @param c2 Second ciphertext operand.
+ * @param publicKeyStr Serialized Paillier public key.
+ * @see https://link.springer.com/chapter/10.1007/3-540-48910-X_16
  */
 export function homomorphicAdd(c1: string, c2: string, publicKeyStr: string): string {
   const pub = parsePublicKey(publicKeyStr)
@@ -259,6 +263,10 @@ export function homomorphicAdd(c1: string, c2: string, publicKeyStr: string): st
 /**
  * Homomorphic scalar multiplication: raise a ciphertext to the power k mod n².
  * Decrypting the result yields k * m mod n (E(m)^k = E(k·m)).
+ * @param c Encrypted ciphertext integer.
+ * @param k Plaintext scalar multiplier.
+ * @param publicKeyStr Serialized Paillier public key.
+ * @see https://link.springer.com/chapter/10.1007/3-540-48910-X_16
  */
 export function homomorphicScalarMul(c: string, k: string, publicKeyStr: string): string {
   const pub = parsePublicKey(publicKeyStr)

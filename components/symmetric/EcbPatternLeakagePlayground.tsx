@@ -40,7 +40,7 @@ export default function EcbPatternLeakagePlayground() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-950 text-slate-100">
+    <div className="min-h-screen bg-slate-950 text-slate-100">
       <section className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-10 sm:px-6 lg:px-8">
         <header className="overflow-hidden rounded-3xl border border-white/10 bg-slate-900 shadow-2xl shadow-black/30">
           <div className="relative isolate px-6 py-10 sm:px-10">
@@ -271,7 +271,7 @@ export default function EcbPatternLeakagePlayground() {
           </section>
         ) : null}
       </section>
-    </main>
+    </div>
   )
 }
 

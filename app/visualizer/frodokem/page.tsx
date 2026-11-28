@@ -2,12 +2,13 @@ import type { Metadata } from 'next';
 import WorkspaceLayout from '../../../components/layout/WorkspaceLayout';
 import FrodoKemVisualizer from '../../../components/cipher/FrodoKemVisualizer';
 import LearningProgressionFooter from '../../../components/learning/LearningProgressionFooter';
+import { buildPageMetadata } from '@/lib/seo/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: '/visualizer/frodokem/',
   title: 'FrodoKEM Post-Quantum KEM Visualizer | CryptoViz',
-  description:
-    'Interactive matrix-based Learning With Errors (LWE) post-quantum key encapsulation mechanism visualizer and comparison with ML-KEM (Kyber).',
-};
+  description: 'Interactive matrix-based Learning With Errors (LWE) post-quantum key encapsulation mechanism visualizer and comparison with ML-KEM (Kyber).',
+});
 
 export default function FrodoKemVisualizerPage() {
   return (
@@ -25,7 +26,7 @@ export default function FrodoKemVisualizerPage() {
               Explore Lab
             </a>
           </div>
-          <FrodoKemVisualizer />
+          <FrodoKemVisualizer headingLevel="h1" />
           <LearningProgressionFooter cipherId="frodokem" context="visualizer" />
         </div>
       </div>

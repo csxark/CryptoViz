@@ -28,6 +28,7 @@ const METADATA = {
   standardBody: 'RFC 8439',
 }
 
+/** ChaCha20 128-bit "expand 32-byte k" initialization constants. @see https://www.rfc-editor.org/rfc/rfc8439 */
 export const CONSTANTS = new Uint32Array([0x61707865, 0x3320646e, 0x79622d32, 0x6b206574])
 
 function rotl32(x: number, n: number): number {

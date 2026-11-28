@@ -492,6 +492,8 @@ function buildOutput(
  * This API is intentionally documented at the engine boundary so callers
  * can understand the input contract without opening the implementation.
  * @param input Input required by the Encrypt Rc6 operation.
+ * @param keyHex Optional hexadecimal key.
+ * @param options Optional cipher execution and instrumentation options.
  * @returns The operation result produced by the cipher engine.
  * @see https://csrc.nist.gov/pubs/fips/46-3/final — FIPS 46-3.
  */
@@ -509,6 +511,8 @@ export function encryptRc6(input: Rc6CipherInput | string, keyHex?: string, opti
  * This API is intentionally documented at the engine boundary so callers
  * can understand the input contract without opening the implementation.
  * @param input Input required by the Decrypt Rc6 operation.
+ * @param keyHex Optional hexadecimal key.
+ * @param options Optional cipher execution and instrumentation options.
  * @returns The operation result produced by the cipher engine.
  * @see https://csrc.nist.gov/pubs/fips/46-3/final — FIPS 46-3.
  */
@@ -607,6 +611,7 @@ export const TEST_VECTORS = [
  * can understand the input contract without opening the implementation.
  * @param input Input required by the Encrypt operation.
  * @param key Input required by the Encrypt operation.
+ * @param options Optional cipher execution and instrumentation options.
  * @returns The operation result produced by the cipher engine.
  * @see https://csrc.nist.gov/pubs/fips/46-3/final — FIPS 46-3.
  */
@@ -662,6 +667,7 @@ export function encrypt(input: string, key: string, options?: Rc6Options): Ciphe
  * can understand the input contract without opening the implementation.
  * @param input Input required by the Decrypt operation.
  * @param key Input required by the Decrypt operation.
+ * @param options Optional cipher execution and instrumentation options.
  * @returns The operation result produced by the cipher engine.
  * @see https://csrc.nist.gov/pubs/fips/46-3/final — FIPS 46-3.
  */

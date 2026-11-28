@@ -101,6 +101,9 @@ export function asconPermute(s: BigInt64Array, numRounds: number): void {
 
 /**
  * 5x64-bit state permutation helper for sponge modes (e.g. Ascon-Hash)
+ * @param state 64-bit word state array (5 lanes for Ascon).
+ * @param numRounds Number of permutation rounds to apply.
+ * @see https://csrc.nist.gov/pubs/sp/800/232/final
  */
 export function asconPermutation(state: bigint[], numRounds: number = 12): bigint[] {
     const s = new BigInt64Array(5)
@@ -340,6 +343,10 @@ function asconOpen(
  * encrypt: seal. output = nonce(32 hex) + ciphertext + tag(32 hex)
  * options.nonce: 32-char hex nonce (optional; random if absent)
  * options.ad: hex-encoded associated data (optional)
+ * @param input Input text or hex payload.
+ * @param key Cryptographic key string or encoded key parameters.
+ * @param options Optional cipher execution and instrumentation options.
+ * @see https://csrc.nist.gov/pubs/sp/800/232/final
  */
 export function encrypt(input: string, key: string, options: CipherOptions = {}): CipherResult {
     if (input === null || input === undefined || typeof input !== 'string') {
@@ -388,6 +395,10 @@ export function encrypt(input: string, key: string, options: CipherOptions = {})
 /**
  * decrypt: open. input = nonce(32 hex) + ciphertext + tag(32 hex)
  * options.ad: hex associated data (must match what was used during seal)
+ * @param input Input text or hex payload.
+ * @param key Cryptographic key string or encoded key parameters.
+ * @param options Optional cipher execution and instrumentation options.
+ * @see https://csrc.nist.gov/pubs/sp/800/232/final
  */
 export function decrypt(input: string, key: string, options: CipherOptions = {}): CipherResult {
     if (input === undefined || input === null) {

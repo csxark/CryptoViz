@@ -12,11 +12,12 @@ import {
   CheckCircle2,
   XCircle,
 } from "lucide-react";
+import { buildPageMetadata } from '@/lib/seo/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: '/rainbow-table/',
   title: "Rainbow Table Attack Simulator & Visualizer — CryptoViz",
-  description:
-    "Interactive demonstration of precomputed rainbow table attacks, hash reduction chains, O(1) password cracking, and why cryptographic salting defeats rainbow tables.",
+  description: "Interactive demonstration of precomputed rainbow table attacks, hash reduction chains, O(1) password cracking, and why cryptographic salting defeats rainbow tables.",
   keywords: [
     "rainbow table",
     "password cracking",
@@ -28,13 +29,7 @@ export const metadata: Metadata = {
     "bcrypt",
     "argon2",
   ],
-  openGraph: {
-    title: "Rainbow Table Attack Simulator — CryptoViz",
-    description:
-      "Interactive demonstration of precomputed rainbow table attacks and cryptographic salting defense.",
-    type: "website",
-  },
-};
+});
 
 export default function RainbowTablePage() {
   return (
@@ -42,7 +37,7 @@ export default function RainbowTablePage() {
       <div>
         <Navbar />
 
-        <main className="mx-auto max-w-7xl w-full space-y-10 px-4 py-10 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl w-full space-y-10 px-4 py-10 sm:px-6 lg:px-8">
           {/* HEADER */}
           <header className="max-w-4xl space-y-3">
             <div className="flex items-center gap-2">
@@ -228,7 +223,7 @@ export default function RainbowTablePage() {
               </div>
             </article>
           </section>
-        </main>
+        </div>
       </div>
 
       <Footer />

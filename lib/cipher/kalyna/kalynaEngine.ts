@@ -8,6 +8,7 @@ import { BaseCipher } from "../baseCipher";
  * documented as simulated so callers cannot mistake it for a DSTU 7624
  * implementation. The public metadata in symmetric/kalyna.ts is the source
  * of the user-facing security disclosure.
+ * @see https://eprint.iacr.org/2015/650
  */
 export class KalynaEngine extends BaseCipher {
   async encrypt(plaintext: Uint8Array): Promise<Uint8Array> {

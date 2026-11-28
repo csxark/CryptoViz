@@ -2,12 +2,14 @@ import DagPipelineCanvas from "@/components/pipeline/DagPipelineCanvas";
 import Navbar from "../../components/layout/Navbar";
 import Footer from "../../components/layout/footer";
 import PracticePageTemplate from "@/components/layout/PracticePageTemplate";
+import type { Metadata } from 'next';
+import { buildPageMetadata } from '@/lib/seo/site';
 
-export const metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: '/pipeline/',
   title: "Cryptographic DAG Pipeline Canvas | CryptoViz",
-  description:
-    "Design and execute multi-stage cryptographic protocol architectures using an interactive node-based DAG canvas with typed sockets and real-time buffer inspection.",
-};
+  description: "Design and execute multi-stage cryptographic protocol architectures using an interactive node-based DAG canvas with typed sockets and real-time buffer inspection.",
+});
 
 export default function PipelinePage() {
   return (
@@ -20,6 +22,7 @@ export default function PipelinePage() {
         breadcrumbs={[{ label: "Practice" }, { label: "DAG Pipeline" }]}
         hideHeader
       >
+        <h1 className="sr-only">Cryptographic DAG Pipeline Canvas</h1>
         <DagPipelineCanvas />
       </PracticePageTemplate>
 

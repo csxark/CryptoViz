@@ -70,9 +70,9 @@ export default function TLSHandshakeVisualizer() {
       <div className="grid md:grid-cols-3 gap-6 items-center mb-8">
 
         <div className="border rounded-lg p-5 text-center">
-          <h3 className="font-bold text-lg mb-3">
+          <h2 className="font-bold text-lg mb-3">
             Client
-          </h3>
+          </h2>
 
           <div className="text-blue-600 font-medium">
             {step.clientMessage || "Waiting..."}
@@ -84,9 +84,9 @@ export default function TLSHandshakeVisualizer() {
         </div>
 
         <div className="border rounded-lg p-5 text-center">
-          <h3 className="font-bold text-lg mb-3">
+          <h2 className="font-bold text-lg mb-3">
             Server
-          </h3>
+          </h2>
 
           <div className="text-green-600 font-medium">
             {step.serverMessage || "Waiting..."}
@@ -155,9 +155,9 @@ export default function TLSHandshakeVisualizer() {
 
       {/* Learning Note */}
       <div className="mt-8 rounded-lg border-l-4 border-blue-600 bg-blue-50 dark:bg-slate-800 p-4">
-        <h3 className="font-semibold mb-2">
+        <h2 className="font-semibold mb-2">
           📘 Learning Note
-        </h3>
+        </h2>
 
         <p className="text-sm">
           TLS 1.3 reduces the number of handshake round trips,

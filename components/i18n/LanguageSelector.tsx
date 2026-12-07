@@ -5,7 +5,7 @@ import { useLanguage } from '@/lib/i18n/context'
 import { SUPPORTED_LOCALES, type SupportedLocale } from '@/lib/i18n/types'
 
 export default function LanguageSelector() {
-  const { locale, setLocale, t } = useLanguage()
+  const { locale, setLocale } = useLanguage()
   const [isOpen, setIsOpen] = useState(false)
   const dropdownRef = useRef<HTMLDivElement>(null)
 
@@ -42,7 +42,6 @@ export default function LanguageSelector() {
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         className="flex h-9 items-center gap-1.5 rounded-lg border border-zinc-200 bg-white/50 px-2.5 text-xs font-medium text-zinc-700 transition-all duration-200 hover:bg-zinc-100 hover:text-zinc-900 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-1 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
-        aria-label={t('common.languageToggle')}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
       >

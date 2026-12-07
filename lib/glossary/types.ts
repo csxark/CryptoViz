@@ -15,6 +15,7 @@ export interface GlossaryTerm {
   definition: string;
   formula?: string;
   relatedCipherId?: string;
+  relatedPagePath?: string;
   relatedDocSlug?: string;
   tags: string[];
 }

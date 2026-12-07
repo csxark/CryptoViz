@@ -47,7 +47,7 @@ export default function Sm3Visualizer({ currentStep, result }: Sm3VisualizerProp
   const roundNum = currentStep >= 6 && currentStep <= 69 ? currentStep - 6 : null
 
   return (
-    <div className="flex flex-col gap-6 rounded-xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/40">
+    <div data-testid="sm3-compression-pipeline" className="flex flex-col gap-6 rounded-xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/40">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-100 pb-4 dark:border-zinc-800">
         <div>

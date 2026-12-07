@@ -73,9 +73,9 @@ export default function ReplayAttackSimulator() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Scenario Settings */}
         <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 space-y-4">
-          <h3 className="text-sm font-bold text-zinc-900 dark:text-white uppercase tracking-wider">
+          <h2 className="text-sm font-bold text-zinc-900 dark:text-white uppercase tracking-wider">
             1. Configure Protocol Protections
-          </h3>
+          </h2>
 
           <div className="flex items-center justify-between p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/50">
             <div className="space-y-0.5">
@@ -118,10 +118,10 @@ export default function ReplayAttackSimulator() {
         {/* Captured Payload Box */}
         <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-bold text-zinc-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
+            <h2 className="text-sm font-bold text-zinc-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
               <KeyRound className="h-4 w-4 text-purple-500" />
               Intercepted Network Packet
-            </h3>
+            </h2>
             {logs.length > 0 && (
               <button onClick={handleReset} className="text-xs font-semibold text-zinc-400 hover:text-zinc-600">
                 Clear Simulation
@@ -137,10 +137,10 @@ export default function ReplayAttackSimulator() {
 
       {/* Log Output */}
       <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 space-y-4">
-        <h3 className="text-sm font-bold text-zinc-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
+        <h2 className="text-sm font-bold text-zinc-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
           <Clock className="h-4 w-4 text-blue-500" />
           Server Audit Log & Protection Response
-        </h3>
+        </h2>
 
         {logs.length === 0 ? (
           <p className="text-xs text-zinc-400">Click "Alice Sends $500" to initiate transaction flow.</p>

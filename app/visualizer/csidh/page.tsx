@@ -19,9 +19,9 @@ export default function CSIDHVisualizer() {
         <div className="bg-amber-50 border-l-4 border-amber-500 p-4 my-4 rounded-r-md">
           <div className="flex">
             <div className="ml-3">
-              <h3 className="text-sm font-medium text-amber-800">
+              <h2 className="text-sm font-medium text-amber-800">
                 Pedagogical Simulation Notice
-              </h3>
+              </h2>
               <p className="text-xs text-amber-700 mt-1">
                 {CSIDH_METADATA.description} To keep the visualization lightweight and responsive, 
                 this dashboard uses a simplified scalar addition model <code className="bg-amber-100 px-1 rounded">(A + B) % P</code> 

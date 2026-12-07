@@ -126,9 +126,9 @@ export default function SideChannelWaveformLab({
         <section className="rounded-2xl border border-white/10 bg-white/[0.035] p-5">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <h3 className="text-xl font-black text-white">
+              <h2 className="text-xl font-black text-white">
                 1. SPA oscilloscope — RSA square-and-multiply
-              </h3>
+              </h2>
               <p className="mt-1 text-sm leading-6 text-slate-400">
                 A narrow Square pulse represents a 0 bit. A wider Square +
                 Multiply pair represents a 1 bit.
@@ -280,9 +280,9 @@ export default function SideChannelWaveformLab({
         <section className="rounded-2xl border border-white/10 bg-white/[0.035] p-5">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
-              <h3 className="text-xl font-black text-white">
+              <h2 className="text-xl font-black text-white">
                 2. DPA correlation — AES S-Box key byte
-              </h3>
+              </h2>
               <p className="mt-1 text-sm leading-6 text-slate-400">
                 Pearson correlation compares measured traces with the Hamming
                 weight predicted for every 8-bit key hypothesis.
@@ -415,9 +415,9 @@ export default function SideChannelWaveformLab({
 
         <section className="rounded-2xl border border-white/10 bg-white/[0.035] p-5">
           <div>
-            <h3 className="text-xl font-black text-white">
+            <h2 className="text-xl font-black text-white">
               3. Flush+Reload — cache-line eviction heatmap
-            </h3>
+            </h2>
             <p className="mt-1 text-sm leading-6 text-slate-400">
               Red cells are cache flushes, yellow cells are victim accesses,
               and reload timing distinguishes cached lines from uncached lines.
@@ -493,9 +493,9 @@ export default function SideChannelWaveformLab({
 
         <section className="grid gap-6 lg:grid-cols-2">
           <article className="rounded-2xl border border-white/10 bg-white/[0.035] p-5">
-            <h3 className="text-xl font-black text-white">
+            <h2 className="text-xl font-black text-white">
               Why the leak appears
-            </h3>
+            </h2>
             <ul className="mt-4 space-y-3 text-sm leading-7 text-slate-300">
               <li>
                 <strong className="text-white">SPA:</strong> square-and-multiply
@@ -516,7 +516,7 @@ export default function SideChannelWaveformLab({
           </article>
 
           <article className="rounded-2xl border border-emerald-400/20 bg-emerald-400/5 p-5">
-            <h3 className="text-xl font-black text-white">Defenses</h3>
+            <h2 className="text-xl font-black text-white">Defenses</h2>
             <ul className="mt-4 space-y-3 text-sm leading-7 text-slate-300">
               <li>
                 Use constant-time, constant-memory-access implementations for

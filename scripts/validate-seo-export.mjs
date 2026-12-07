@@ -28,11 +28,6 @@ const headingAuditPaths = new Set([
   '/homomorphic/', '/learning-paths/', '/modular-arithmetic/', '/myth-busters/',
   '/pipeline/', '/resources/', '/timeline/',
 ]);
-const internalLinkAuditPaths = new Set([
-  ...headingAuditPaths, '/demo/reed-solomon/', '/interview/', '/encoding/',
-  '/entropy-workbench/', '/entropy-harvesting/', '/docs/', '/cipher-sandbox/',
-  '/visualizer/aes/', '/visualizer/rsa/',
-]);
 const titleOwners = new Map();
 const failures = [];
 const stats = { routes: urls.length, titlesOver60: 0, descriptionsOver160: 0, skippedHeadings: 0, skippedOutsideAudit: 0, internalLinks: 0 };
@@ -40,6 +35,20 @@ const attribute = (tag, name) => {
   const match = tag.match(new RegExp(`\\b${name}=["']([^"']*)["']`, 'i'));
   return match?.[1] ?? '';
 };
+const decodeHtmlEntities = (value) => value.replace(
+  /&(#x[\da-f]+|#\d+|amp|lt|gt|quot|apos);/gi,
+  (entity, code) => {
+    if (code[0] === '#') {
+      const point = code[1].toLowerCase() === 'x'
+        ? Number.parseInt(code.slice(2), 16)
+        : Number.parseInt(code.slice(1), 10);
+      return Number.isFinite(point) && point <= 0x10ffff
+        ? String.fromCodePoint(point)
+        : entity;
+    }
+    return ({ amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" })[code.toLowerCase()] ?? entity;
+  },
+);
 
 for (const url of urls) {
   const pathname = new URL(url).pathname;
@@ -52,11 +61,15 @@ for (const url of urls) {
   }
 
   const html = readFileSync(resolvedFile, 'utf8');
-  const title = html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1].replace(/<[^>]*>/g, '').trim() ?? '';
+  const title = decodeHtmlEntities(html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1].replace(/<[^>]*>/g, '').trim() ?? '');
   const descriptionTag = html.match(/<meta\b(?=[^>]*\bname=["']description["'])[^>]*>/i)?.[0] ?? '';
   const robotsTag = html.match(/<meta\b(?=[^>]*\bname=["']robots["'])[^>]*>/i)?.[0] ?? '';
   const canonicalTag = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/i)?.[0] ?? '';
-  const description = attribute(descriptionTag, 'content').trim();
+  const metaContent = (kind, name) => {
+    const tag = html.match(new RegExp(`<meta\\b(?=[^>]*\\b${kind}=["']${name}["'])[^>]*>`, 'i'))?.[0] ?? '';
+    return attribute(tag, 'content');
+  };
+  const description = decodeHtmlEntities(attribute(descriptionTag, 'content').trim());
   const canonical = attribute(canonicalTag, 'href');
   const robots = attribute(robotsTag, 'content');
   const h1Count = [...html.matchAll(/<h1\b/gi)].length;
@@ -74,6 +87,13 @@ for (const url of urls) {
   else if (canonical !== url) failures.push(`${pathname}: canonical does not match sitemap URL (${canonical})`);
   if (/noindex/i.test(robots)) failures.push(`${pathname}: sitemap includes a noindex page`);
   if (h1Count !== 1) failures.push(`${pathname}: expected one H1, found ${h1Count}`);
+  for (const [kind, name] of [
+    ['property', 'og:title'], ['property', 'og:description'], ['property', 'og:url'], ['property', 'og:image'],
+    ['name', 'twitter:card'], ['name', 'twitter:title'], ['name', 'twitter:description'], ['name', 'twitter:image'],
+  ]) {
+    if (!metaContent(kind, name)) failures.push(`${pathname}: missing ${name} metadata`);
+  }
+  if (metaContent('property', 'og:url') !== url) failures.push(`${pathname}: Open Graph URL does not match sitemap URL`);
 
   let previousHeading = null;
   for (const heading of html.matchAll(/<h([1-4])\b[^>]*>([\s\S]*?)<\/h\1>/gi)) {
@@ -87,9 +107,12 @@ for (const url of urls) {
     previousHeading = { level, text: headingText };
   }
 
+  let jsonLdCount = 0;
   for (const script of html.matchAll(/<script\b(?=[^>]*\btype=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/gi)) {
+    jsonLdCount += 1;
     try {
       const data = JSON.parse(script[1]);
+      if (!data || data['@context'] !== 'https://schema.org') failures.push(`${pathname}: JSON-LD is missing the schema.org context`);
       const ids = [];
       const collectIds = (item) => {
         if (!item || typeof item !== 'object') return;
@@ -105,24 +128,23 @@ for (const url of urls) {
       failures.push(`${pathname}: invalid JSON-LD`);
     }
   }
+  if (jsonLdCount === 0) failures.push(`${pathname}: missing structured data`);
 
-  if (internalLinkAuditPaths.has(pathname)) {
-    for (const anchor of html.matchAll(/<a\b[^>]*>/gi)) {
-      const href = attribute(anchor[0], 'href');
-      if (!href || href.startsWith('#') || /^(mailto:|tel:|javascript:|data:)/i.test(href)) continue;
-      let target;
-      try { target = new URL(href, url); } catch { failures.push(`${pathname}: invalid internal link ${href}`); continue; }
-      if (target.origin !== new URL(url).origin) continue;
-      const targetPath = decodeURIComponent(target.pathname);
-      if (/\.[a-z0-9]{2,5}$/i.test(targetPath)) {
-        if (!existsSync(path.join(exportRoot, targetPath.replace(/^\/+/, '')))) failures.push(`${pathname}: broken internal asset link ${href}`);
-      } else {
-        const normalized = targetPath.replace(/^\/+|\/+$/g, '');
-        const targetFile = normalized ? path.join(exportRoot, normalized, 'index.html') : path.join(exportRoot, 'index.html');
-        if (!existsSync(targetFile)) failures.push(`${pathname}: broken internal route link ${href}`);
-      }
-      stats.internalLinks += 1;
+  for (const anchor of html.matchAll(/<a\b[^>]*>/gi)) {
+    const href = attribute(anchor[0], 'href');
+    if (!href || href.startsWith('#') || /^(mailto:|tel:|javascript:|data:)/i.test(href)) continue;
+    let target;
+    try { target = new URL(href, url); } catch { failures.push(`${pathname}: invalid internal link ${href}`); continue; }
+    if (target.origin !== new URL(url).origin) continue;
+    const targetPath = decodeURIComponent(target.pathname);
+    if (/\.[a-z0-9]{2,5}$/i.test(targetPath)) {
+      if (!existsSync(path.join(exportRoot, targetPath.replace(/^\/+/, '')))) failures.push(`${pathname}: broken internal asset link ${href}`);
+    } else {
+      const normalized = targetPath.replace(/^\/+|\/+$/g, '');
+      const targetFile = normalized ? path.join(exportRoot, normalized, 'index.html') : path.join(exportRoot, 'index.html');
+      if (!existsSync(targetFile)) failures.push(`${pathname}: broken internal route link ${href}`);
     }
+    stats.internalLinks += 1;
   }
 }
 

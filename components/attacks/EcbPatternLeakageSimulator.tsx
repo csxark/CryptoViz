@@ -96,10 +96,10 @@ export default function EcbPatternLeakageSimulator() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Plaintext Grid */}
         <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 space-y-3">
-          <h3 className="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+          <h2 className="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2">
             <Eye className="h-4 w-4 text-blue-500" />
             1. Original Plaintext Image
-          </h3>
+          </h2>
           <div className="grid grid-cols-8 gap-1.5 p-3 rounded-xl bg-zinc-100 dark:bg-zinc-950 aspect-square">
             {patternPixels.map((val, idx) => (
               <div
@@ -113,10 +113,10 @@ export default function EcbPatternLeakageSimulator() {
 
         {/* ECB Ciphertext Grid (Leaked Pattern) */}
         <div className="rounded-2xl border border-red-500/30 bg-red-500/5 p-6 space-y-3">
-          <h3 className="text-sm font-bold text-red-600 dark:text-red-400 flex items-center gap-2">
+          <h2 className="text-sm font-bold text-red-600 dark:text-red-400 flex items-center gap-2">
             <Lock className="h-4 w-4 text-red-500" />
             2. ECB Mode Ciphertext (Leaked!)
-          </h3>
+          </h2>
           <div className="grid grid-cols-8 gap-1.5 p-3 rounded-xl bg-zinc-100 dark:bg-zinc-950 aspect-square border border-red-500/30">
             {ecbEncrypted.map((val, idx) => (
               <div
@@ -132,10 +132,10 @@ export default function EcbPatternLeakageSimulator() {
 
         {/* CBC Ciphertext Grid (Secure Random Noise) */}
         <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-6 space-y-3">
-          <h3 className="text-sm font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-2">
+          <h2 className="text-sm font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-2">
             <Lock className="h-4 w-4 text-emerald-500" />
             3. CBC Mode Ciphertext (Random Noise)
-          </h3>
+          </h2>
           <div className="grid grid-cols-8 gap-1.5 p-3 rounded-xl bg-zinc-100 dark:bg-zinc-950 aspect-square border border-emerald-500/30">
             {cbcEncrypted.map((val, idx) => (
               <div

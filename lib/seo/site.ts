@@ -13,22 +13,6 @@ export const OG_IMAGE_HEIGHT = 630;
 export const OG_IMAGE_ALT = 'CryptoViz — Interactive Cryptography Visualizer';
 export const TWITTER_CREATOR = '@CryptoViz';
 
-const CATEGORY_LABELS: Record<CipherDefinition['category'], string> = {
-  classical: 'Classical Cryptography',
-  symmetric: 'Symmetric Encryption',
-  asymmetric: 'Asymmetric Cryptography',
-  hash: 'Cryptographic Hashing',
-};
-
-const SECURITY_LABELS: Record<CipherDefinition['securityStatus'], string> = {
-  recommended: 'NIST/industry-recommended',
-  secure: 'cryptographically secure',
-  legacy: 'legacy compatibility',
-  deprecated: 'deprecated — avoid in new systems',
-  broken: 'educational / historically broken',
-  experimental: 'experimental / research-grade',
-};
-
 /**
  * Normalizes an internal route path into its canonical production URL with trailing slash.
  */
@@ -148,17 +132,17 @@ export function formatCipherTitle(cipher: CipherDefinition): string {
   }
 }
 
-function trimDescription(text: string, maxLength = 165): string {
+function trimDescription(text: string, maxLength = 160): string {
   const clean = text.replace(/\s+/g, ' ').trim();
   if (clean.length <= maxLength) return clean;
-  const slice = clean.slice(0, maxLength);
+  const slice = clean.slice(0, maxLength - 1);
   const sentenceEnd = Math.max(slice.lastIndexOf('. '), slice.lastIndexOf('! '), slice.lastIndexOf('? '));
   if (sentenceEnd >= 90) {
     return slice.slice(0, sentenceEnd + 1).trim();
   }
   const lastSpace = slice.lastIndexOf(' ');
-  const clipped = lastSpace > 90 ? slice.slice(0, lastSpace) : slice.slice(0, maxLength - 1);
-  return `${clipped.replace(/[,:;.\-–—\s]+$/, '')}.`;
+  const clipped = lastSpace > 90 ? slice.slice(0, lastSpace) : slice;
+  return `${clipped.replace(/[,:;.\-–—\s]+$/, '')}…`;
 }
 
 /**
@@ -166,20 +150,10 @@ function trimDescription(text: string, maxLength = 165): string {
  */
 export function buildCipherMetadata(cipher: CipherDefinition): Metadata {
   const title = formatCipherTitle(cipher);
-  const categoryLabel = CATEGORY_LABELS[cipher.category];
-  const securityLabel = SECURITY_LABELS[cipher.securityStatus];
-  const keyNote =
-    cipher.keySize && !/^none\b/i.test(cipher.keySize.trim())
-      ? `, ${cipher.keySize} key`
-      : '';
   const baseDesc = cipher.description.replace(/\s+/g, ' ').trim();
-
-  const rawDescription =
-    baseDesc.length >= 60
-      ? `Interactive ${cipher.name} visualizer (${categoryLabel}, ${securityLabel}${keyNote}): ${baseDesc}`
-      : `Interactive ${cipher.name} visualizer for ${categoryLabel.toLowerCase()} (${securityLabel}${keyNote}): ${baseDesc} Explore step-by-step state transitions in your browser.`;
-
-  const description = trimDescription(rawDescription, 175);
+  const description = trimDescription(
+    `Interactive ${cipher.name} visualizer: ${baseDesc}`,
+  );
 
   return buildPageMetadata({
     path: `/visualizer/${cipher.id}/`,
@@ -188,7 +162,6 @@ export function buildCipherMetadata(cipher: CipherDefinition): Metadata {
     keywords: [
       cipher.name,
       `${cipher.name} visualizer`,
-      categoryLabel,
       'cryptography visualizer',
     ],
   });

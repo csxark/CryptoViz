@@ -13,6 +13,8 @@ export default [
       "next-env.d.ts",
       "scratch/**",
       "scripts/**",
+      "playwright-report/**",
+      "test-results/**",
     ],
   },
   {

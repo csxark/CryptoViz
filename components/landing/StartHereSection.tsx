@@ -63,10 +63,10 @@ const PATHS: Path[] = [
     level: "Beginner",
     duration: "~30 min",
     color: {
-      badge: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
+      badge: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30",
       border: "hover:border-emerald-500/50",
       glow: "hover:shadow-[0_0_30px_rgba(52,211,153,0.12)]",
-      icon: "bg-emerald-500/10 border-emerald-500/20 text-emerald-400",
+      icon: "bg-emerald-500/10 border-emerald-500/20 text-emerald-700 dark:text-emerald-400",
       progress: "bg-emerald-500",
     },
     icon: <BookOpen className="h-5 w-5" />,
@@ -84,10 +84,10 @@ const PATHS: Path[] = [
     level: "Intermediate",
     duration: "~45 min",
     color: {
-      badge: "bg-[#00C2AE]/15 text-[#00C2AE] border-[#00C2AE]/30",
+      badge: "bg-[#00C2AE]/15 text-teal-800 dark:text-[#00C2AE] border-[#00C2AE]/30",
       border: "hover:border-[#00C2AE]/50",
       glow: "hover:shadow-[0_0_30px_rgba(0,194,174,0.12)]",
-      icon: "bg-[#00C2AE]/10 border-[#00C2AE]/20 text-[#00C2AE]",
+      icon: "bg-[#00C2AE]/10 border-[#00C2AE]/20 text-teal-800 dark:text-[#00C2AE]",
       progress: "bg-[#00C2AE]",
     },
     icon: <Cpu className="h-5 w-5" />,
@@ -105,10 +105,10 @@ const PATHS: Path[] = [
     level: "Advanced",
     duration: "~60 min",
     color: {
-      badge: "bg-violet-500/15 text-violet-400 border-violet-500/30",
+      badge: "bg-violet-500/15 text-violet-700 dark:text-violet-400 border-violet-500/30",
       border: "hover:border-violet-500/50",
       glow: "hover:shadow-[0_0_30px_rgba(167,139,250,0.12)]",
-      icon: "bg-violet-500/10 border-violet-500/20 text-violet-400",
+      icon: "bg-violet-500/10 border-violet-500/20 text-violet-700 dark:text-violet-400",
       progress: "bg-violet-500",
     },
     icon: <FlaskConical className="h-5 w-5" />,
@@ -122,9 +122,9 @@ const PATHS: Path[] = [
 ];
 
 const LEVEL_COLOR: Record<string, string> = {
-  Beginner: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
-  Intermediate: "text-[#00C2AE] bg-[#00C2AE]/10 border-[#00C2AE]/20",
-  Advanced: "text-violet-400 bg-violet-500/10 border-violet-500/20",
+  Beginner: "text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
+  Intermediate: "text-teal-800 dark:text-[#00C2AE] bg-[#00C2AE]/10 border-[#00C2AE]/20",
+  Advanced: "text-violet-700 dark:text-violet-400 bg-violet-500/10 border-violet-500/20",
 };
 
 export function StartHereSection() {
@@ -166,7 +166,7 @@ export function StartHereSection() {
 
         {/* Header */}
         <div className="flex flex-col items-center text-center gap-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#00C2AE] bg-[#00C2AE]/10 border border-[#00C2AE]/20 rounded-full">
+          <div className="inline-flex items-center gap-2 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-teal-800 dark:text-[#00C2AE] bg-[#00C2AE]/10 border border-[#00C2AE]/20 rounded-full">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Guided Learning Journey</span>
           </div>
@@ -189,7 +189,7 @@ export function StartHereSection() {
           <div className="relative overflow-hidden rounded-2xl border border-[#00C2AE]/30 bg-[#00C2AE]/5 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
             <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#00C2AE]/10 blur-3xl" aria-hidden="true" />
             <div className="relative z-10 space-y-1">
-              <p className="text-[10px] font-bold uppercase tracking-widest text-[#00C2AE]">Continue Learning</p>
+              <p className="text-[10px] font-bold uppercase tracking-widest text-teal-800 dark:text-[#00C2AE]">Continue Learning</p>
               <h3 className="text-lg font-bold text-zinc-900 dark:text-[#F5F5F5]">{activePath.title}</h3>
               {nextStep ? (
                 <p className="text-sm text-zinc-500 dark:text-[#B3B3B8]">
@@ -252,20 +252,20 @@ export function StartHereSection() {
                       <span className={`px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full border ${LEVEL_COLOR[path.level]}`}>
                         {path.level}
                       </span>
-                      <span className="text-[10px] text-zinc-400 dark:text-[#8A8A94]">{path.duration}</span>
+                      <span className="text-[10px] text-zinc-600 dark:text-[#8A8A94]">{path.duration}</span>
                     </div>
                   </div>
 
                   {/* Title */}
                   <div>
                     <h3 className="text-lg font-bold text-zinc-900 dark:text-[#F5F5F5] group-hover:text-[#00C2AE] transition-colors">{path.title}</h3>
-                    <p className="mt-1 text-xs text-zinc-500 dark:text-[#8A8A94] leading-relaxed">{path.subtitle}</p>
+                    <p className="mt-1 text-xs text-zinc-600 dark:text-[#8A8A94] leading-relaxed">{path.subtitle}</p>
                   </div>
 
                   {/* Progress bar */}
                   {completedCount > 0 && (
                     <div className="space-y-1.5">
-                      <div className="flex items-center justify-between text-[10px] text-zinc-400 dark:text-[#8A8A94]">
+                      <div className="flex items-center justify-between text-[10px] text-zinc-600 dark:text-[#8A8A94]">
                         <span>Progress</span>
                         <span>{completedCount} / {path.steps.length} steps</span>
                       </div>
@@ -293,10 +293,10 @@ export function StartHereSection() {
                             aria-hidden="true"
                             className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] font-bold border transition-colors ${
                               done
-                                ? "bg-emerald-500/20 border-emerald-500/40 text-emerald-400"
+                                ? "bg-emerald-500/20 border-emerald-500/40 text-emerald-700 dark:text-emerald-400"
                                 : isCurrent
-                                ? "bg-[#00C2AE]/15 border-[#00C2AE]/40 text-[#00C2AE]"
-                                : "bg-zinc-50 dark:bg-[#1A1A1F] border-zinc-200 dark:border-[#2A2A31] text-zinc-400"
+                                ? "bg-[#00C2AE]/15 border-[#00C2AE]/40 text-teal-800 dark:text-[#00C2AE]"
+                                : "bg-zinc-50 dark:bg-[#1A1A1F] border-zinc-200 dark:border-[#2A2A31] text-zinc-600 dark:text-zinc-400"
                             }`}
                           >
                             {done ? <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" /> : i + 1}
@@ -304,17 +304,16 @@ export function StartHereSection() {
                           <Link
                             href={step.href}
                             onClick={() => { handleStartPath(path.id); handleMarkStep(path.id, i); }}
-                            aria-label={`${step.label}: ${step.description}${done ? " (completed)" : ""}`}
                             className={`group/step flex-1 min-w-0 text-xs transition-colors ${
                               done
-                                ? "text-zinc-400 dark:text-[#8A8A94] line-through"
+                                ? "text-zinc-600 dark:text-[#8A8A94] line-through"
                                 : isCurrent
-                                ? "font-semibold text-[#00C2AE]"
-                                : "text-zinc-700 dark:text-[#D4D4D8] hover:text-[#00C2AE]"
+                                ? "font-semibold text-teal-800 dark:text-[#00C2AE]"
+                                : "text-zinc-700 dark:text-[#D4D4D8] hover:text-teal-800 dark:hover:text-[#00C2AE]"
                             }`}
                           >
                             <span className="block font-medium truncate">{step.label}</span>
-                            <span className="block text-[10px] text-zinc-400 dark:text-[#8A8A94] truncate">{step.description}</span>
+                            <span className="block text-[10px] text-zinc-600 dark:text-[#8A8A94] truncate">{step.description}</span>
                           </Link>
                           <ChevronRight className="h-3.5 w-3.5 shrink-0 text-zinc-300 dark:text-[#3A3A41] transition-colors" aria-hidden="true" />
                         </li>
@@ -328,8 +327,8 @@ export function StartHereSection() {
                   <Link
                     href={isActive && nextStep ? nextStep.href : path.steps[0].href}
                     onClick={() => { handleStartPath(path.id); if (!isActive) handleMarkStep(path.id, 0); }}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00C2AE] hover:text-[#14D8C2] transition-colors focus-visible:outline-2 focus-visible:outline-[#00C2AE] focus-visible:outline-offset-2 rounded"
-                    aria-label={`${isActive ? "Continue" : "Start"} ${path.title}`}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-800 dark:text-[#00C2AE] hover:text-teal-900 dark:hover:text-[#14D8C2] transition-colors focus-visible:outline-2 focus-visible:outline-[#00C2AE] focus-visible:outline-offset-2 rounded"
+                    aria-label={`${isActive ? "Continue Path" : "Start Path"}: ${path.title}`}
                   >
                     {isActive ? "Continue Path" : "Start Path"}
                   </Link>

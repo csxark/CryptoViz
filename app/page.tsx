@@ -282,7 +282,7 @@ export default function Home() {
                   <div className="mt-6 border-t border-zinc-200 dark:border-[#2A2A31] pt-4 flex items-center justify-between">
                     <Link
                       href={cat.link}
-                      className="inline-flex items-center text-xs font-semibold tracking-wider text-[#00C2AE] hover:text-[#14D8C2]"
+                      className="inline-flex items-center text-xs font-semibold tracking-wider text-teal-800 hover:text-teal-900 dark:text-[#00C2AE] dark:hover:text-[#14D8C2]"
                     >
                       Explore Category
                     </Link>

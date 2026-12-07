@@ -68,7 +68,7 @@ export default function LearningJourney() {
                 {step.icon}
               </div>
               <div className="bg-zinc-50 dark:bg-[#09090B] px-2 transition-colors duration-300">
-                <div className="text-xs font-bold text-teal-600 dark:text-[#00C2AE] mb-2 uppercase tracking-widest">
+                <div className="text-xs font-bold text-teal-700 dark:text-[#00C2AE] mb-2 uppercase tracking-widest">
                   Step {step.id}
                 </div>
                 <h3 className="text-xl font-semibold text-zinc-900 dark:text-[#F5F5F5] mb-3">

@@ -111,7 +111,7 @@ function NextCipherCard({ cipher, compact }: { cipher: CipherDefinition; compact
           {cipher.description}
         </p>
       )}
-      <div className="mt-auto flex items-center gap-1 text-xs font-semibold text-teal-600 dark:text-teal-400">
+      <div className="mt-auto flex items-center gap-1 text-xs font-semibold text-teal-700 dark:text-teal-400">
         <span>Explore</span>
         <svg className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />

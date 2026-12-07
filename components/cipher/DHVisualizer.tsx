@@ -40,7 +40,7 @@ export default function DHVisualizer({ currentStep }: DHVisualizerProps) {
   }
 
   return (
-    <div className="flex flex-col items-center justify-center p-4">
+    <div data-testid="diffie-hellman-diagram" className="flex flex-col items-center justify-center p-4">
       <h5 className="mb-4 text-xs font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
         DH Paint Mixing Visual Analogy
       </h5>

@@ -25,7 +25,7 @@ export async function generateMetadata({
   return buildPageMetadata({
     path: `/learning-paths/${path.id}/`,
     title: `${path.title} — Learning Path | CryptoViz`,
-    description: `${path.fullDescription} (${path.difficulty} • ${path.estimatedTime} • ${path.lessons.length} lessons).`,
+    description: `${path.shortDescription} Learn at your own pace through ${path.lessons.length} lessons.`,
   })
 }
 

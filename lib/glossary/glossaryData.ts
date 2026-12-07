@@ -68,7 +68,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     category: 'Symmetric',
     summary: 'Arbitrary block of input used to randomize block cipher encryption modes.',
     definition: 'A fixed-size input to a cryptographic primitive that is typically required to be random or non-repeating to prevent identical plaintexts from yielding identical ciphertexts.',
-    relatedCipherId: 'modes',
+    relatedPagePath: '/modes/',
     relatedDocSlug: 'block-cipher-modes',
     tags: ['IV', 'Randomness', 'Cipher Modes']
   },
@@ -113,7 +113,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     category: 'Hashing',
     summary: 'Binary tree of hashes used for efficient and secure verification of large data structures.',
     definition: 'A tree in which every leaf node is labelled with the cryptographic hash of a data block, and every non-leaf node is labelled with the cryptographic hash of its child nodes.',
-    relatedCipherId: 'merkle',
+    relatedPagePath: '/merkle/',
     relatedDocSlug: 'merkle-trees',
     tags: ['Binary Tree', 'Data Integrity', 'Hash Trees']
   },
@@ -124,7 +124,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     category: 'Attacks',
     summary: 'Cryptanalytic attack systematically checking all possible keys until the correct one is found.',
     definition: 'An attack method consisting of trying every possible combination or key until the correct secret is discovered.',
-    relatedCipherId: 'brute-force',
+    relatedPagePath: '/attacks/brute-force/',
     relatedDocSlug: 'brute-force-attack',
     tags: ['Cryptanalysis', 'Key Search', 'Exhaustive']
   },
@@ -135,7 +135,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     category: 'Symmetric',
     summary: 'Property where flipping a single input bit changes approximately 50% of output bits.',
     definition: 'A desirable property of cryptographic algorithms (ciphers and hashes) where a small change in input results in a drastic, unpredictable change in output.',
-    relatedCipherId: 'avalanche',
+    relatedPagePath: '/avalanche/',
     relatedDocSlug: 'avalanche-effect',
     tags: ['Diffusion', 'Confusion', 'Bit Flip']
   },
@@ -157,7 +157,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     category: 'Asymmetric',
     summary: 'Cryptographic algorithms resistant to cryptanalysis by quantum computers.',
     definition: 'Cryptographic algorithms (usually public-key algorithms) that are thought to be secure against attack by quantum computers, such as lattice-based cryptography.',
-    relatedCipherId: 'kyber',
+    relatedCipherId: 'ml-kem',
     relatedDocSlug: 'pqc-standards',
     tags: ['Quantum', 'Lattice Cryptography', 'NIST PQC']
   },

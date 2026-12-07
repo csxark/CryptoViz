@@ -116,9 +116,9 @@ export default function GlossaryTermTooltip({
 
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-zinc-100 dark:border-zinc-800 pt-2.5 text-xs">
             <div className="flex items-center gap-2">
-              {term.relatedCipherId && (
+              {(term.relatedPagePath || term.relatedCipherId) && (
                 <Link
-                  href={`/visualizer/${term.relatedCipherId}`}
+                  href={term.relatedPagePath ?? `/visualizer/${term.relatedCipherId}`}
                   className="flex items-center gap-1 font-semibold text-teal-600 dark:text-teal-400 hover:underline"
                 >
                   Playground

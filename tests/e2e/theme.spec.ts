@@ -11,8 +11,5 @@ test("dark mode toggle changes the document theme when available", async ({ page
 
   const before = await page.locator("html").getAttribute("class");
   await toggle.click();
-  await page.waitForTimeout(150);
-
-  const after = await page.locator("html").getAttribute("class");
-  expect(after).not.toBe(before);
+  await expect.poll(() => page.locator("html").getAttribute("class")).not.toBe(before);
 });

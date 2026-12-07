@@ -133,14 +133,14 @@ export const AutomatedCryptanalysisWorkbench: React.FC<{
       {/* Live Plaintext Preview & Key Matrix */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="bg-slate-950 p-4 rounded-lg border border-slate-800 space-y-2">
-          <h3 className="text-sm font-semibold text-slate-300">Live Plaintext Convergence</h3>
+          <h2 className="text-sm font-semibold text-slate-300">Live Plaintext Convergence</h2>
           <div className="p-3 bg-black/50 border border-slate-800 rounded font-mono text-sm text-green-400 min-h-[4rem] break-all">
             {plaintextPreview || "Click 'Start Hill-Climbing' to begin automated decryption..."}
           </div>
         </div>
 
         <div className="bg-slate-950 p-4 rounded-lg border border-slate-800 space-y-2">
-          <h3 className="text-sm font-semibold text-slate-300">Mutating Substitution Key Map</h3>
+          <h2 className="text-sm font-semibold text-slate-300">Mutating Substitution Key Map</h2>
           <div className="grid grid-cols-13 gap-1 font-mono text-center text-xs">
             {currentKey.split('').map((char, idx) => (
               <div key={idx} className="bg-slate-900 border border-slate-800 p-1 rounded">

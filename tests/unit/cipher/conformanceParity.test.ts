@@ -272,6 +272,41 @@ async function benchmark(
   return median(durations)
 }
 
+async function benchmarkParityPair(
+  fastOperation: () => Promise<CipherResult> | CipherResult,
+  instrumentedOperation: () => Promise<CipherResult> | CipherResult,
+  samples = 7,
+): Promise<{ fastMedian: number; instrumentedMedian: number }> {
+  // Warm both paths, then alternate their order to reduce JIT, GC, and host-load bias.
+  await fastOperation()
+  await instrumentedOperation()
+
+  const fastDurations: number[] = []
+  const instrumentedDurations: number[] = []
+  for (let i = 0; i < samples; i += 1) {
+    const operations =
+      i % 2 === 0
+        ? [
+            [fastOperation, fastDurations],
+            [instrumentedOperation, instrumentedDurations],
+          ] as const
+        : [
+            [instrumentedOperation, instrumentedDurations],
+            [fastOperation, fastDurations],
+          ] as const
+
+    for (const [operation, durations] of operations) {
+      const result = await operation()
+      durations.push(Math.max(0, result.durationMs))
+    }
+  }
+
+  return {
+    fastMedian: median(fastDurations),
+    instrumentedMedian: median(instrumentedDurations),
+  }
+}
+
 describe('Cipher Engine Implementation Parity — Implementation-Consistency Evidence Only (#1162)', () => {
   it('covers every registered cipher', () => {
     expect(CIPHER_REGISTRY.length).toBeGreaterThan(0)
@@ -435,13 +470,11 @@ describe('Cipher Engine Implementation Parity — Implementation-Consistency Evi
         const fastOptions = normalizeOptions(vector, false)
         const instrumentedOptions = normalizeOptions(vector, true)
 
-        const fastMedianMs = await benchmark(
-          () => mod.encrypt!(vector.input, vector.key, fastOptions),
-        )
-        const instrumentedMedianMs = await benchmark(
-          () =>
-            mod.encrypt!(vector.input, vector.key, instrumentedOptions),
-        )
+        const { fastMedian: fastMedianMs, instrumentedMedian: instrumentedMedianMs } =
+          await benchmarkParityPair(
+            () => mod.encrypt!(vector.input, vector.key, fastOptions),
+            () => mod.encrypt!(vector.input, vector.key, instrumentedOptions),
+          )
 
         const tolerance = Math.max(instrumentedMedianMs * 0.5, 35.0)
         expect(

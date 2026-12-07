@@ -42,7 +42,7 @@ export default function StandardsLibrary() {
           aria-label="Search cryptographic standards and RFCs"
           className="border rounded-lg px-4 py-2 w-full dark:bg-zinc-900"
         />
-        <Link href="/docs/nist-rfc-standards-library">
+        <Link href="/docs/standards/">
   Read Documentation
 </Link>
 
@@ -80,9 +80,9 @@ export default function StandardsLibrary() {
               </span>
             </div>
 
-            <h3 className="text-xl font-bold mb-2">
+            <h2 className="text-xl font-bold mb-2">
               {item.title}
-            </h3>
+            </h2>
 
             <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">
               {item.description}
@@ -110,7 +110,7 @@ export default function StandardsLibrary() {
       {filtered.length === 0 && (
         <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-700 p-10 text-center">
           <SearchX className="h-10 w-10 text-zinc-400 mb-3" aria-hidden="true" />
-          <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">No cryptographic standards found</h3>
+          <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">No cryptographic standards found</h2>
           <p className="mt-1 max-w-sm text-sm text-zinc-500 dark:text-zinc-400">
             No standards match your current search query or category filter.
           </p>

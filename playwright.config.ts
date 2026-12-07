@@ -6,10 +6,14 @@ const isCI = Boolean(process.env.CI);
 export default defineConfig({
   testDir: "./tests",
   testMatch: ["e2e/**/*.spec.ts", "visual/**/*.spec.ts"],
+  // Visual references are reviewed and updated deliberately, never as a test side effect.
+  updateSnapshots: "none",
   fullyParallel: true,
   forbidOnly: isCI,
   retries: isCI ? 2 : 0,
-  workers: isCI ? 2 : undefined,
+  // Next's development server compiles routes on demand. A single local worker
+  // avoids competing page navigations while the CI profile keeps its existing cap.
+  workers: isCI ? 2 : 1,
   reporter: isCI
     ? [["list"], ["html", { outputFolder: "playwright-report", open: "never" }]]
     : [["list"], ["html", { outputFolder: "playwright-report", open: "never" }]],

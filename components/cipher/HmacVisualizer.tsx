@@ -34,7 +34,7 @@ export default function HmacVisualizer({ currentStep, result }: HmacVisualizerPr
   }
 
   return (
-    <div className="flex flex-col gap-6 rounded-xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/40">
+    <div data-testid="hmac-execution-pipeline" className="flex flex-col gap-6 rounded-xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/40">
       <div className="flex items-center justify-between border-b border-zinc-100 pb-3 dark:border-zinc-800">
         <div>
           <h3 className="text-base font-bold text-zinc-900 dark:text-white flex items-center gap-2">

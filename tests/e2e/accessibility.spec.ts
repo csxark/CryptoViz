@@ -8,9 +8,14 @@ for (const path of pages) {
     await page.goto(path);
     const results = await new AxeBuilder({ page }).analyze();
 
-    expect(
-      results.violations,
-      results.violations.map((violation) => `${violation.id}: ${violation.help}`).join("\n"),
-    ).toEqual([]);
+    const violations = results.violations.map((violation) => ({
+      rule: violation.id,
+      nodes: violation.nodes.map((node) => ({
+        target: node.target,
+        html: node.html.slice(0, 180),
+        contrast: node.any.map((check) => check.data).filter(Boolean),
+      })),
+    }));
+    expect(violations).toEqual([]);
   });
 }

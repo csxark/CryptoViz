@@ -45,9 +45,9 @@ export const ArchitectureDiagram: React.FC = () => {
     <div className="flex flex-col gap-6 p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-sm">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
         <div>
-          <h3 className="text-lg font-bold text-zinc-900 dark:text-white">
+          <h2 className="text-lg font-bold text-zinc-900 dark:text-white">
             Interactive Architecture & Data Flow
-          </h3>
+          </h2>
           <p className="text-xs text-zinc-500 dark:text-zinc-400">
             Click through execution steps to visualize thread isolation and WebCrypto hardware acceleration.
           </p>
@@ -137,9 +137,9 @@ export const ArchitectureDiagram: React.FC = () => {
       {/* Step Detail Explanation Box */}
       <div className="p-4 rounded-xl bg-zinc-100 dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-700/50 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h4 className="text-sm font-semibold text-zinc-900 dark:text-white">
+          <h3 className="text-sm font-semibold text-zinc-900 dark:text-white">
             {step.title}
-          </h4>
+          </h3>
           <p className="text-xs text-zinc-600 dark:text-zinc-300 mt-1 max-w-2xl">
             {step.description}
           </p>

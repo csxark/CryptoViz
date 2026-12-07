@@ -252,10 +252,10 @@ export default function SignalMessagingLab() {
           <div className="lg:col-span-5 space-y-4">
             <div className="bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 shadow-sm space-y-6">
               <div>
-                <h3 className="text-base font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+                <h2 className="text-base font-bold text-zinc-900 dark:text-white flex items-center gap-2">
                   <Zap className="w-4 h-4 text-emerald-500" />
                   Live Double Ratchet State Inspector
-                </h3>
+                </h2>
                 <p className="text-xs text-zinc-500 mt-1">
                   Inspect active key states. Notice how sending a message advances the KDF Chain, and replying triggers a DH Ratchet!
                 </p>
@@ -317,10 +317,10 @@ export default function SignalMessagingLab() {
       {activeTab === 'state' && (
         <div className="bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
           <div>
-            <h3 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+            <h2 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
               <Layers className="w-5 h-5 text-emerald-500" />
               Double Ratchet Architecture Diagram
-            </h3>
+            </h2>
             <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
               The Double Ratchet combines two distinct key progression systems: the <b>Symmetric KDF Chain</b> (advances per message) and the <b>Diffie-Hellman Ratchet</b> (advances per round-trip response).
             </p>
@@ -361,10 +361,10 @@ export default function SignalMessagingLab() {
         <div className="bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
-              <h3 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+              <h2 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
                 <Flame className="w-5 h-5 text-rose-500" />
                 Post-Compromise Security (Break-in Recovery) Simulator
-              </h3>
+              </h2>
               <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
                 Test what happens when an attacker temporarily steals an active Root Key. See how the Double Ratchet automatically self-heals as soon as legitimate parties exchange new DH keys!
               </p>
@@ -419,10 +419,10 @@ export default function SignalMessagingLab() {
       {activeTab === 'x3dh' && (
         <div className="bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
           <div>
-            <h3 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+            <h2 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
               <UserCheck className="w-5 h-5 text-emerald-500" />
               X3DH (Extended Triple Diffie-Hellman) Asynchronous Setup
-            </h3>
+            </h2>
             <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
               Before starting a Double Ratchet session, Alice fetches Bob&apos;s published Pre-Key Bundle from a server and performs 4 ECDH calculations asynchronously.
             </p>
@@ -474,10 +474,10 @@ export default function SignalMessagingLab() {
       {activeTab === 'theory' && (
         <div className="bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
           <div>
-            <h3 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+            <h2 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
               <BookOpen className="w-5 h-5 text-emerald-500" />
               Signal Protocol Standards & Cryptographic Principles
-            </h3>
+            </h2>
             <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
               Created by Trevor Perrin and Moxie Marlinspike, the Signal Protocol is the gold standard for asynchronous end-to-end encrypted messaging.
             </p>

@@ -95,9 +95,9 @@ export default function BellcoreFaultSimulator() {
         {/* Parallel Execution Trace */}
         <div className="lg:col-span-2 space-y-4">
           <div className="p-5 bg-neutral-50 dark:bg-neutral-950 rounded-2xl border border-neutral-200 dark:border-neutral-800 space-y-4">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-400 flex items-center gap-1.5">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-400 flex items-center gap-1.5">
               <Cpu className="w-4 h-4 text-amber-500" /> Parallel Sub-Ring Execution & Garner's Recombination
-            </h3>
+            </h2>
 
             <div className="grid grid-cols-2 gap-4 text-xs font-mono">
               <div className="p-3 bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800 space-y-1">
@@ -141,9 +141,9 @@ export default function BellcoreFaultSimulator() {
         {/* Cryptanalysis Factorization Result */}
         <div className="space-y-4">
           <div className="p-5 bg-neutral-50 dark:bg-neutral-950 rounded-2xl border border-neutral-200 dark:border-neutral-800 space-y-4">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-400 flex items-center gap-1.5">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-400 flex items-center gap-1.5">
               <ShieldAlert className="w-4 h-4 text-amber-500" /> GCD Factorization Extractor
-            </h3>
+            </h2>
 
             {extractedFactor ? (
               <div className="p-3 bg-red-500/10 border border-red-500/30 rounded-xl text-xs space-y-2">

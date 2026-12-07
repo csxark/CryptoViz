@@ -90,9 +90,9 @@ export default function GlossaryModal({ term, isOpen, onClose }: GlossaryModalPr
 
         {/* Footer Actions */}
         <div className="border-t border-zinc-100 dark:border-zinc-800 pt-4 flex items-center justify-between">
-          {term.relatedCipherId ? (
+          {term.relatedPagePath || term.relatedCipherId ? (
             <Link
-              href={`/visualizer/${term.relatedCipherId}`}
+              href={term.relatedPagePath ?? `/visualizer/${term.relatedCipherId}`}
               onClick={onClose}
               className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-teal-500 to-cyan-500 text-black font-bold px-4 py-2 text-xs shadow-md shadow-teal-500/20 hover:scale-[1.02] transition-transform"
             >

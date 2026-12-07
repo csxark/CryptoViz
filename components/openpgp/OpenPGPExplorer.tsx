@@ -196,10 +196,10 @@ export default function OpenPGPExplorer() {
         <div className="space-y-8">
           {/* Configurator Box */}
           <div className="bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 shadow-sm">
-            <h3 className="text-base font-bold text-zinc-900 dark:text-white mb-4 flex items-center gap-2">
+            <h2 className="text-base font-bold text-zinc-900 dark:text-white mb-4 flex items-center gap-2">
               <Zap className="w-4 h-4 text-teal-500" />
               Pipeline Parameters
-            </h3>
+            </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               <div>
                 <label className="block text-xs font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
@@ -290,10 +290,10 @@ export default function OpenPGPExplorer() {
             {activeStageIndex === 0 && (
               <div className="space-y-6">
                 <div>
-                  <h3 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+                  <h2 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
                     <FileText className="w-5 h-5 text-teal-500" />
                     Stage 1: Plaintext Input & Key setup
-                  </h3>
+                  </h2>
                   <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
                     The sender prepares the raw message payload and selects cryptographic keys.
                   </p>
@@ -301,14 +301,14 @@ export default function OpenPGPExplorer() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="bg-zinc-50 dark:bg-zinc-950 p-4 rounded-xl border border-zinc-200 dark:border-zinc-800">
-                    <h4 className="text-xs font-bold uppercase text-teal-600 dark:text-teal-400 mb-2">Sender (Alice) Signer Key</h4>
+                    <h3 className="text-xs font-bold uppercase text-teal-600 dark:text-teal-400 mb-2">Sender (Alice) Signer Key</h3>
                     <p className="text-sm font-semibold text-zinc-900 dark:text-white">Name: {config.signerName}</p>
                     <p className="text-xs font-mono text-zinc-500">Key ID: {config.signerKeyId}</p>
                     <p className="text-xs text-zinc-400 mt-1">Algorithm: {config.signerKeyType}</p>
                   </div>
 
                   <div className="bg-zinc-50 dark:bg-zinc-950 p-4 rounded-xl border border-zinc-200 dark:border-zinc-800">
-                    <h4 className="text-xs font-bold uppercase text-teal-600 dark:text-teal-400 mb-2">Recipient (Bob) Encryption Key</h4>
+                    <h3 className="text-xs font-bold uppercase text-teal-600 dark:text-teal-400 mb-2">Recipient (Bob) Encryption Key</h3>
                     <p className="text-sm font-semibold text-zinc-900 dark:text-white">Name: {config.recipientName}</p>
                     <p className="text-xs font-mono text-zinc-500">Key ID: {config.recipientKeyId}</p>
                     <p className="text-xs text-zinc-400 mt-1">Algorithm: {config.recipientKeyType}</p>
@@ -334,10 +334,10 @@ export default function OpenPGPExplorer() {
             {activeStageIndex === 1 && (
               <div className="space-y-6">
                 <div>
-                  <h3 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+                  <h2 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
                     <Key className="w-5 h-5 text-teal-500" />
                     Stage 2: Sign Plaintext (Literal Data & Signature Packets)
-                  </h3>
+                  </h2>
                   <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
                     Plaintext is hashed with {config.hashAlgo} and signed with Alice&apos;s private key. OpenPGP creates One-Pass Signature (Tag 4), Literal Data (Tag 11), and Signature (Tag 2) packets.
                   </p>
@@ -379,10 +379,10 @@ export default function OpenPGPExplorer() {
             {activeStageIndex === 2 && (
               <div className="space-y-6">
                 <div>
-                  <h3 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+                  <h2 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
                     <Layers className="w-5 h-5 text-teal-500" />
                     Stage 3: Compression Stage ({config.compressionAlgo})
-                  </h3>
+                  </h2>
                   <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
                     The combined signed bundle is compressed BEFORE encryption. This removes patterns, enhances entropy, and reduces message size.
                   </p>
@@ -428,10 +428,10 @@ export default function OpenPGPExplorer() {
             {activeStageIndex === 3 && (
               <div className="space-y-6">
                 <div>
-                  <h3 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+                  <h2 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
                     <Lock className="w-5 h-5 text-teal-500" />
                     Stage 4: Encrypt Payload ({config.cipherAlgo})
-                  </h3>
+                  </h2>
                   <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
                     A random symmetric session key is generated. The session key is encrypted with Bob&apos;s Public Key (PKESK Packet - Tag 1), and compressed payload is encrypted using {config.cipherAlgo} (SEIPD Packet - Tag 18).
                   </p>
@@ -470,10 +470,10 @@ export default function OpenPGPExplorer() {
               <div className="space-y-6">
                 <div className="flex justify-between items-start">
                   <div>
-                    <h3 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+                    <h2 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
                       <Shield className="w-5 h-5 text-teal-500" />
                       Stage 5: ASCII Armor Encoding (Radix-64)
-                    </h3>
+                    </h2>
                     <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
                       Binary OpenPGP packets are converted to human-readable ASCII armor text format with CRC-24 checksum for email transmission.
                     </p>
@@ -496,10 +496,10 @@ export default function OpenPGPExplorer() {
             {activeStageIndex === 5 && (
               <div className="space-y-6">
                 <div>
-                  <h3 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+                  <h2 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
                     <Unlock className="w-5 h-5 text-teal-500" />
                     Stage 6: Recipient (Bob) Decryption & Verification
-                  </h3>
+                  </h2>
                   <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
                     Bob executes the reverse pipeline: PKESK session key decryption → SEIPD payload decryption → Decompression → Signature verification.
                   </p>
@@ -565,10 +565,10 @@ export default function OpenPGPExplorer() {
       {activeTab === 'packets' && (
         <div className="bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
           <div>
-            <h3 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+            <h2 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
               <FileSearch className="w-5 h-5 text-teal-500" />
               OpenPGP Binary Packet Hierarchy Explorer
-            </h3>
+            </h2>
             <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
               OpenPGP messages consist of nested tag-length-value binary packets. Inspect the exact packet tree generated for this workflow.
             </p>
@@ -585,10 +585,10 @@ export default function OpenPGPExplorer() {
         <div className="space-y-8">
           <div className="bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
             <div>
-              <h3 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+              <h2 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
                 <BarChart3 className="w-5 h-5 text-teal-500" />
                 Shannon Entropy & Compression Science Lab
-              </h3>
+              </h2>
               <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
                 Why does OpenPGP specify <b>Sign → Compress → Encrypt</b> rather than Encrypt → Compress? Explore the entropy physics of plaintext vs compressed vs ciphertext.
               </p>
@@ -645,10 +645,10 @@ export default function OpenPGPExplorer() {
             </div>
 
             <div className="p-6 bg-teal-500/10 border border-teal-500/30 rounded-2xl space-y-3">
-              <h4 className="text-base font-bold text-teal-400 flex items-center gap-2">
+              <h3 className="text-base font-bold text-teal-400 flex items-center gap-2">
                 <Zap className="w-5 h-5 text-teal-400" />
                 Why Encrypt-then-Compress Fails
-              </h4>
+              </h3>
               <p className="text-sm text-zinc-300 leading-relaxed">
                 If you attempt to compress encrypted ciphertext, compression algorithms like DEFLATE or ZIP will achieve a <b>0% compression ratio</b>. Compressing plaintext BEFORE encryption reduces ciphertext size and removes statistical redundancy that cryptanalysts could exploit.
               </p>
@@ -661,10 +661,10 @@ export default function OpenPGPExplorer() {
       {activeTab === 'sandbox' && (
         <div className="bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
           <div>
-            <h3 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+            <h2 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
               <ShieldAlert className="w-5 h-5 text-teal-500" />
               Recipient Tamper Testing & Integrity Sandbox
-            </h3>
+            </h2>
             <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
               Simulate attacks in transit (tampered ciphertext, invalid recipient private key, or forged signature) to observe how SEIPD MDC and OpenPGP signatures detect corruption.
             </p>
@@ -693,15 +693,15 @@ export default function OpenPGPExplorer() {
           </div>
 
           <div className="p-6 bg-zinc-50 dark:bg-zinc-950 rounded-2xl border border-zinc-200 dark:border-zinc-800 space-y-4">
-            <h4 className="text-sm font-bold uppercase text-teal-600 dark:text-teal-400">
+            <h3 className="text-sm font-bold uppercase text-teal-600 dark:text-teal-400">
               Recipient Execution Status
-            </h4>
+            </h3>
 
             {sandboxResult.tamperMessage ? (
               <div className="p-4 bg-rose-500/10 border border-rose-500/30 rounded-xl flex items-start gap-3">
                 <AlertTriangle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
                 <div>
-                  <h5 className="text-sm font-bold text-rose-400">Cryptographic Verification Failed</h5>
+                  <h4 className="text-sm font-bold text-rose-400">Cryptographic Verification Failed</h4>
                   <p className="text-xs text-zinc-300 mt-1">{sandboxResult.tamperMessage}</p>
                 </div>
               </div>
@@ -709,7 +709,7 @@ export default function OpenPGPExplorer() {
               <div className="p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-xl flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
                 <div>
-                  <h5 className="text-sm font-bold text-emerald-400">All Security Checks Passed</h5>
+                  <h4 className="text-sm font-bold text-emerald-400">All Security Checks Passed</h4>
                   <p className="text-xs text-zinc-300 mt-1">
                     PKESK session key decrypted, SEIPD MDC integrity verified, and Alice&apos;s digital signature authenticated!
                   </p>
@@ -754,10 +754,10 @@ export default function OpenPGPExplorer() {
       {activeTab === 'theory' && (
         <div className="bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
           <div>
-            <h3 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+            <h2 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
               <BookOpen className="w-5 h-5 text-teal-500" />
               OpenPGP Architecture & Standards Guide (RFC 4880 / RFC 9580)
-            </h3>
+            </h2>
             <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
               Deep dive into OpenPGP principles, Sign-then-Compress-then-Encrypt ordering guarantees, and Web-of-Trust trust delegation.
             </p>
@@ -765,28 +765,28 @@ export default function OpenPGPExplorer() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="p-5 bg-zinc-50 dark:bg-zinc-950 rounded-xl border border-zinc-200 dark:border-zinc-800 space-y-2">
-              <h4 className="text-sm font-bold text-teal-600 dark:text-teal-400">1. Sign-then-Compress-then-Encrypt</h4>
+              <h3 className="text-sm font-bold text-teal-600 dark:text-teal-400">1. Sign-then-Compress-then-Encrypt</h3>
               <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
                 Signing raw plaintext ensures that signature computation depends strictly on uncompressed text content, making verification independent of compression algorithms. Compressing before encrypting maximizes entropy and reduces data redundancy.
               </p>
             </div>
 
             <div className="p-5 bg-zinc-50 dark:bg-zinc-950 rounded-xl border border-zinc-200 dark:border-zinc-800 space-y-2">
-              <h4 className="text-sm font-bold text-teal-600 dark:text-teal-400">2. SEIPD & Modification Detection Codes (MDC)</h4>
+              <h3 className="text-sm font-bold text-teal-600 dark:text-teal-400">2. SEIPD & Modification Detection Codes (MDC)</h3>
               <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
                 Legacy PGP used unauthenticated AES-CFB, making it vulnerable to ciphertext bit-flipping attacks (EFAIL). Modern OpenPGP RFC 4880/9580 mandates SEIPD (Tag 18) with SHA-1 MDC or AEAD (AES-GCM) to guarantee authenticated encryption.
               </p>
             </div>
 
             <div className="p-5 bg-zinc-50 dark:bg-zinc-950 rounded-xl border border-zinc-200 dark:border-zinc-800 space-y-2">
-              <h4 className="text-sm font-bold text-teal-600 dark:text-teal-400">3. Hybrid Cryptography</h4>
+              <h3 className="text-sm font-bold text-teal-600 dark:text-teal-400">3. Hybrid Cryptography</h3>
               <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
                 Asymmetric algorithms (RSA/X25519) are computationally heavy. OpenPGP generates a high-speed random symmetric session key for bulk payload encryption, then encrypts only the session key with public key cryptography.
               </p>
             </div>
 
             <div className="p-5 bg-zinc-50 dark:bg-zinc-950 rounded-xl border border-zinc-200 dark:border-zinc-800 space-y-2">
-              <h4 className="text-sm font-bold text-teal-600 dark:text-teal-400">4. Web-of-Trust (WoT) vs Central CAs</h4>
+              <h3 className="text-sm font-bold text-teal-600 dark:text-teal-400">4. Web-of-Trust (WoT) vs Central CAs</h3>
               <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
                 Unlike TLS which relies on centralized Certificate Authorities (CAs), OpenPGP pioneered decentralized Web-of-Trust where users sign each other&apos;s public keys directly, building a web of peer-verified identities.
               </p>

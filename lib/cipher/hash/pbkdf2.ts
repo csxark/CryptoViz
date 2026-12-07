@@ -111,5 +111,5 @@ export function decrypt(input: string, key: string, options: CipherOptions = {})
  * @see https://csrc.nist.gov/pubs/fips/46-3/final — FIPS 46-3.
  */
 export const TEST_VECTORS: TestVector[] = [
-    { input: 'password', key: 'salt', expected: '120fb6cffcf8b32c43e7225256c4f837a86548c92ccc35480805987cb70be17b', description: 'RFC 6070-style vector (c=1, dkLen=32)' }
+    { input: 'password', key: 'salt', expected: '120fb6cffcf8b32c43e7225256c4f837a86548c92ccc35480805987cb70be17b', description: 'RFC 6070-style vector (c=1, dkLen=32)', options: { iterations: 1 } }
 ]

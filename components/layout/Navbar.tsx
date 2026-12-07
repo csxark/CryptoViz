@@ -182,7 +182,7 @@ export default function Navbar() {
                       duration-300
                       ${
                         isCategoryActive
-                          ? 'text-teal-500'
+                          ? 'text-teal-700 dark:text-teal-400'
                           : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
                       }
                     `}
@@ -219,7 +219,7 @@ export default function Navbar() {
                         duration-300
                         ${
                           isCategoryActive
-                            ? 'text-teal-500'
+                            ? 'text-teal-700 dark:text-teal-400'
                             : 'text-zinc-600 group-hover:text-zinc-900 dark:text-zinc-400 dark:group-hover:text-white'
                         }
                       `}

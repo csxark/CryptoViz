@@ -39,10 +39,10 @@ export default function CipherOptionsPanel(props: CipherOptionsPanelProps) {
   return (
     <div className="flex flex-col gap-4 rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/40">
       {cipher.category !== "hash" && cipher.id !== "dh" && (
-        <div className="flex rounded-lg bg-zinc-100 p-0.5 dark:bg-zinc-800/80" role="tablist" aria-label="Cipher direction">
+        <div className="flex rounded-lg bg-zinc-100 p-0.5 dark:bg-zinc-800/80" role="group" aria-label="Cipher direction">
           {(["encrypt", "decrypt"] as const).map((value) => (
-            <button key={value} type="button" onClick={() => props.onActionChange(value)} aria-selected={action === value}
-              className={`flex-1 rounded-md py-2.5 text-center text-xs font-semibold ${action === value ? "bg-white text-zinc-950 shadow dark:bg-zinc-900 dark:text-white" : "text-zinc-500 hover:text-zinc-900 dark:hover:text-white"}`}>
+            <button key={value} type="button" onClick={() => props.onActionChange(value)} aria-pressed={action === value}
+              className={`flex-1 rounded-md py-2.5 text-center text-xs font-semibold ${action === value ? "bg-white text-zinc-950 shadow dark:bg-zinc-900 dark:text-white" : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"}`}>
               {value === "encrypt" ? "Encrypt / Sign" : "Decrypt / Verify"}
             </button>
           ))}
@@ -109,7 +109,7 @@ export default function CipherOptionsPanel(props: CipherOptionsPanelProps) {
       )}
 
       <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <button type="button" onClick={props.onRun} disabled={loading} className="flex h-10 w-full items-center justify-center rounded-lg bg-teal-600 text-sm font-semibold text-white shadow-sm hover:bg-teal-500 disabled:opacity-50 dark:bg-teal-500 dark:hover:bg-teal-400 sm:flex-1">
+        <button type="button" onClick={props.onRun} disabled={loading} className="flex h-10 w-full items-center justify-center rounded-lg bg-teal-700 text-sm font-semibold text-white shadow-sm hover:bg-teal-800 disabled:opacity-50 dark:bg-teal-300 dark:text-zinc-950 dark:hover:bg-teal-200 sm:flex-1">
           {loading ? "Processing cryptographic operation..." : "Run Computation"}        </button>
         <div className="flex items-center gap-3">
           <label htmlFor={autoComputeId} className="cursor-pointer select-none text-xs font-semibold text-zinc-500 dark:text-zinc-400">

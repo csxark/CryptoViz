@@ -75,7 +75,7 @@ export const CRYPTO_MYTHS: MythItem[] = [
     realitySummary: 'Quantum computers (Grover\'s algorithm) halve symmetric key security, reducing AES-256 to 128 bits—which remains completely unbroken.',
     detailedExplanation: 'Shor\'s quantum algorithm effectively breaks public-key cryptography (RSA, ECC, Diffie-Hellman) in polynomial time. However, Grover\'s algorithm only provides a quadratic speedup against symmetric ciphers. Doubling key size (from AES-128 to AES-256) provides 128 bits of post-quantum security strength, which is mathematically uncrackable for centuries.',
     keyTakeaway: 'Public-key systems (RSA/ECC) must transition to Post-Quantum Cryptography (ML-KEM/Kyber); AES-256 remains secure.',
-    relatedCipherId: 'kyber',
+    relatedCipherId: 'ml-kem',
     relatedDocSlug: 'pqc-standards',
     tags: ['Quantum', 'Grover Algorithm', 'AES-256', 'PQC']
   },
@@ -101,7 +101,7 @@ export const CRYPTO_MYTHS: MythItem[] = [
     realitySummary: 'Nonce reuse in AES-GCM completely destroys confidentiality and enables catastrophic authentication key recovery.',
     detailedExplanation: 'AES-GCM (Galois/Counter Mode) uses a counter keystream. Encrypting two different messages with the same key and Nonce creates a "two-time pad" exposure where XORing ciphertexts reveals plaintext XORs. Furthermore, IV reuse in GCM allows an attacker to solve quadratic equations over GF(2^128) and recover the GHASH authentication key.',
     keyTakeaway: 'Never reuse a Nonce or IV under the same symmetric key in CTR or GCM operating modes.',
-    relatedCipherId: 'modes',
+    relatedCipherId: 'aes',
     relatedDocSlug: 'block-cipher-modes',
     tags: ['AES-GCM', 'Nonce Reuse', 'Catastrophic Failure']
   }

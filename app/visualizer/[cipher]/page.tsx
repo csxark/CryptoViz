@@ -8,6 +8,7 @@ import FrodoKemVisualizer from "../../../components/cipher/FrodoKemVisualizer";
 import WorkerErrorBoundary from "../../../components/error/WorkerErrorBoundary";
 import RecentCipherTracker from "../../../components/cipher/RecentCipherTracker";
 import LearningProgressionFooter from "../../../components/learning/LearningProgressionFooter";
+import EducationalContent from "../../../components/seo/EducationalContent";
 import { CIPHER_REGISTRY } from "../../../lib/cipher/registry";
 
 // Generate static routes for all ciphers for 'output: export' static build
@@ -91,6 +92,20 @@ export default async function VisualizerPage({
           
           </div>
       </WorkspaceLayout>
+      {cipher.id === "aes" && (
+        <EducationalContent sections={[
+          { heading: 'AES block cipher fundamentals', paragraphs: ['The Advanced Encryption Standard (AES) is a symmetric block cipher standardized by NIST in FIPS 197. It transforms 128-bit blocks with 128-, 192-, or 256-bit keys; the key size determines 10, 12, or 14 rounds. AES is a block cipher, so applications also need a mode of operation and correct key and nonce handling.'] },
+          { heading: 'Inside an AES round', paragraphs: ['AES arranges the block as a 4-by-4 byte state. Each full round applies SubBytes, ShiftRows, MixColumns, and AddRoundKey; the final round omits MixColumns. The initial AddRoundKey and key expansion connect the round transformations to the selected key. The visualizer exposes these steps so learners can inspect state changes.'] },
+          { heading: 'AES modes and safe use', paragraphs: ['A raw block cipher does not by itself encrypt arbitrary-length messages safely. Modes define how blocks are processed; authenticated encryption modes also provide integrity when used correctly. ECB reveals repeated-block patterns, and nonce reuse can break security in modes that require unique nonces. This CryptoViz page is an educational demonstration, not a place to protect production secrets.'], links: [{ href: '/modes/', label: 'Compare AES modes of operation' }, { href: '/sbox/', label: 'Inspect AES substitution tables' }, { href: '/finite-field/', label: 'Explore AES finite-field arithmetic' }, { href: 'https://csrc.nist.gov/pubs/fips/197/final', label: 'Read the NIST AES standard' }] },
+        ]} />
+      )}
+      {cipher.id === "rsa" && (
+        <EducationalContent sections={[
+          { heading: 'Public and private keys', paragraphs: ['RSA is an asymmetric cryptosystem built from modular arithmetic. A public key contains a modulus n and exponent e; the private key contains secret information that enables the inverse operation. Key generation chooses primes p and q, forms n = pq, and selects exponents that satisfy the required modular inverse relationship.'] },
+          { heading: 'A small worked example', paragraphs: ['For illustration only, choose p = 5 and q = 11, giving n = 55 and φ(n) = 40. With e = 3, d = 27 satisfies ed ≡ 1 (mod 40). A small message representative m = 7 encrypts as c = 7³ mod 55 = 13 and decrypts as 13²⁷ mod 55 = 7. These tiny parameters are trivially insecure and are used only to show the arithmetic.'] },
+          { heading: 'Padding and real-world limitations', paragraphs: ['Textbook RSA is deterministic and malleable, so it must not be used directly on messages. Real systems use standardized schemes such as RSA-OAEP for encryption or RSA-PSS for signatures, with appropriately generated keys and carefully validated parameters. RSA is not simply “encrypt with one exponent and decrypt with another”: protocol design, encoding, and side-channel resistant implementations matter.'], links: [{ href: '/modular-arithmetic/', label: 'Practice modular arithmetic' }, { href: '/visualizer/rsa-keygen/', label: 'Explore the RSA key-generation wizard' }, { href: '/attacks/rsa/', label: 'Study RSA attack demonstrations' }, { href: 'https://www.rfc-editor.org/rfc/rfc8017', label: 'Read RFC 8017: RSA Cryptography Specifications' }, { href: 'https://csrc.nist.gov/pubs/fips/186-5/final', label: 'Read NIST digital-signature guidance' }] },
+        ]} />
+      )}
     </>
   );
 }

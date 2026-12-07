@@ -73,18 +73,28 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebApplication",
-        "@id": `${SITE_URL}/#webapp`,
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
         "url": `${SITE_URL}/`,
         "name": SITE_NAME,
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        "url": `${SITE_URL}/`,
+        "name": SITE_NAME,
+        "publisher": { "@id": `${SITE_URL}/#organization` },
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${SITE_URL}/#software`,
+        "url": `${SITE_URL}/`,
+        "name": SITE_NAME,
+        "description": DEFAULT_DESCRIPTION,
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "All",
         "browserRequirements": "Requires JavaScript. Requires HTML5.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0.00",
-          "priceCurrency": "USD"
-        }
+        "provider": { "@id": `${SITE_URL}/#organization` },
       }
     ]
   };

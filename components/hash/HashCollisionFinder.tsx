@@ -179,7 +179,7 @@ function CollisionCard({ collision }: { collision: KnownCollision }) {
       <div className="flex items-start gap-3">
         <ShieldAlert size={16} className="text-amber-400 mt-0.5 shrink-0" />
         <div>
-          <h4 className="text-sm font-bold text-white">{collision.algorithm}</h4>
+          <h3 className="text-sm font-bold text-white">{collision.algorithm}</h3>
           <p className="mt-1 text-xs text-zinc-400 leading-relaxed">
             {collision.description}
           </p>
@@ -427,9 +427,9 @@ export default function HashCollisionFinder() {
                   <div className="flex items-start gap-3">
                     <ShieldAlert size={14} className="text-amber-400 mt-0.5 shrink-0" />
                     <div>
-                      <h4 className="text-sm font-bold text-white">
+                      <h3 className="text-sm font-bold text-white">
                         {item.algorithm}
-                      </h4>
+                      </h3>
                       <p className="mt-1 text-xs text-zinc-400 leading-relaxed">
                         {item.description}
                       </p>
@@ -590,7 +590,7 @@ export default function HashCollisionFinder() {
                 >
                   <item.icon size={14} className="text-teal-400 mt-0.5 shrink-0" />
                   <div>
-                    <h4 className="text-xs font-bold text-white">{item.title}</h4>
+                    <h3 className="text-xs font-bold text-white">{item.title}</h3>
                     <p className="mt-0.5 text-[11px] text-zinc-500">{item.desc}</p>
                   </div>
                 </div>

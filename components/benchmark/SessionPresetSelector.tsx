@@ -16,9 +16,9 @@ export default function SessionPresetSelector({
     <div className="rounded-xl border border-teal-200/80 bg-teal-50/40 p-4 dark:border-teal-900/50 dark:bg-teal-950/20">
       <div className="flex items-center gap-2 mb-3">
         <Sparkles className="h-4 w-4 text-teal-600 dark:text-teal-400" />
-        <h4 className="text-xs font-bold uppercase tracking-wider text-teal-900 dark:text-teal-300">
+        <h3 className="text-xs font-bold uppercase tracking-wider text-teal-900 dark:text-teal-300">
           Educational Benchmark Comparison Presets
-        </h4>
+        </h3>
       </div>
       <p className="text-xs text-zinc-600 dark:text-zinc-400 mb-3">
         Select a preset scenario to instantly explore hardware acceleration, payload scaling, and concurrency deltas.
@@ -45,9 +45,9 @@ export default function SessionPresetSelector({
                   </span>
                   <ArrowRight className="h-3.5 w-3.5 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:text-teal-600 dark:group-hover:text-teal-400" />
                 </div>
-                <h5 className="font-semibold text-xs text-zinc-900 dark:text-white line-clamp-1">
+                <h4 className="font-semibold text-xs text-zinc-900 dark:text-white line-clamp-1">
                   {preset.title}
-                </h5>
+                </h4>
                 <p className="mt-1 text-[11px] text-zinc-500 dark:text-zinc-400 line-clamp-2">
                   {preset.description}
                 </p>

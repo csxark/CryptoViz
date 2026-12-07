@@ -7,7 +7,7 @@ import { buildPageMetadata } from '@/lib/seo/site';
 export const metadata: Metadata = buildPageMetadata({
   path: '/fpe-playground/',
   title: 'Format-Preserving Encryption (FF1) | CryptoViz',
-  description: 'Encrypt a card number into another valid card number with FF1 (NIST SP 800-38G): format-preserving encryption over any alphabet, with the 10-round Feistel network visualized.',
+  description: 'Explore FF1 format-preserving encryption with a Feistel-round trace. See how ciphertext can retain an input format, and learn this demo’s limits.',
 });
 
 export default function FpePlaygroundPage() {

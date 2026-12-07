@@ -54,10 +54,10 @@ export default function QuizComponent({ quiz, onComplete }: QuizComponentProps) 
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h4 className="text-lg font-bold text-slate-100 flex items-center gap-2">
+        <h2 className="text-lg font-bold text-slate-100 flex items-center gap-2">
           <HelpCircle className="w-5 h-5 text-indigo-400" />
           <span>Knowledge Check ({quiz.length} Questions)</span>
-        </h4>
+        </h2>
 
         {submitted && (
           <button

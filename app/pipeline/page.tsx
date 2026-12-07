@@ -8,7 +8,7 @@ import { buildPageMetadata } from '@/lib/seo/site';
 export const metadata: Metadata = buildPageMetadata({
   path: '/pipeline/',
   title: "Cryptographic DAG Pipeline Canvas | CryptoViz",
-  description: "Design and execute multi-stage cryptographic protocol architectures using an interactive node-based DAG canvas with typed sockets and real-time buffer inspection.",
+  description: "Connect cryptographic operations in an interactive directed-graph canvas. Inspect typed inputs, outputs, and intermediate buffers across a multi-step pipeline.",
 });
 
 export default function PipelinePage() {

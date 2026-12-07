@@ -180,10 +180,10 @@ export default function EMVExplorer() {
           {/* Configurator Controls */}
           <div className="bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 shadow-sm">
             <div className="flex justify-between items-center mb-4">
-              <h3 className="text-base font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+              <h2 className="text-base font-bold text-zinc-900 dark:text-white flex items-center gap-2">
                 <Zap className="w-4 h-4 text-blue-500" />
                 Point-of-Sale (POS) & Chip Card Inputs
-              </h3>
+              </h2>
               <button
                 onClick={handleIncrementATC}
                 className="px-3 py-1.5 text-xs font-bold bg-blue-500/10 text-blue-500 border border-blue-500/30 rounded-xl hover:bg-blue-500/20 transition-all flex items-center gap-1.5"
@@ -252,10 +252,10 @@ export default function EMVExplorer() {
           <div className="bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
             <div className="flex justify-between items-center">
               <div>
-                <h3 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+                <h2 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
                   <CreditCard className="w-5 h-5 text-blue-500" />
                   EMV Transaction Lifecycle Trajectory
-                </h3>
+                </h2>
                 <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
                   Follow the 7 sequential stages from card chip insertion to online authorization and settlement cryptogram logging.
                 </p>
@@ -278,12 +278,12 @@ export default function EMVExplorer() {
                       {s.stepNumber}
                     </span>
                     <div>
-                      <h4 className="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+                      <h3 className="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2">
                         {s.title}
                         <span className="px-2 py-0.5 text-[10px] uppercase font-bold bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 rounded">
                           {s.actor}
                         </span>
-                      </h4>
+                      </h3>
                       <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-1">{s.description}</p>
                     </div>
                   </div>
@@ -304,10 +304,10 @@ export default function EMVExplorer() {
       {activeTab === 'cryptogram' && (
         <div className="bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
           <div>
-            <h3 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+            <h2 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
               <Lock className="w-5 h-5 text-blue-500" />
               EMV Application Cryptograms Inspector
-            </h3>
+            </h2>
             <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
               Deep dive into the 3DES-MAC / AES-CMAC payload data structure used to derive dynamic cryptograms.
             </p>
@@ -370,10 +370,10 @@ export default function EMVExplorer() {
       {activeTab === 'hierarchy' && (
         <div className="bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
           <div>
-            <h3 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+            <h2 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
               <Sliders className="w-5 h-5 text-blue-500" />
               EMV Key Diversification Hierarchy ($MK \rightarrow UDK \rightarrow SK$)
-            </h3>
+            </h2>
             <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
               To prevent a single card compromise from breaking the system, EMV uses 3 tiers of dynamic key derivation.
             </p>
@@ -416,10 +416,10 @@ export default function EMVExplorer() {
       {activeTab === 'fraud' && (
         <div className="bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
           <div>
-            <h3 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+            <h2 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
               <ShieldAlert className="w-5 h-5 text-blue-500" />
               Payment Attack & Issuer HSM Verification Sandbox
-            </h3>
+            </h2>
             <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
               Simulate fraud attacks in payment networks (Replay attack, Modified transaction amount, or Counterfeit chip key) to observe Bank HSM cryptogram validation failure.
             </p>
@@ -449,15 +449,15 @@ export default function EMVExplorer() {
 
           {/* HSM Validation Output */}
           <div className="p-6 bg-zinc-50 dark:bg-zinc-950 rounded-2xl border border-zinc-200 dark:border-zinc-800 space-y-4">
-            <h4 className="text-sm font-bold uppercase text-blue-600 dark:text-blue-400">
+            <h3 className="text-sm font-bold uppercase text-blue-600 dark:text-blue-400">
               Issuer Payment Host HSM Verification Status
-            </h4>
+            </h3>
 
             {!fraudResult.arqcVerified ? (
               <div className="p-4 bg-rose-500/10 border border-rose-500/30 rounded-xl flex items-start gap-3">
                 <AlertTriangle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
                 <div>
-                  <h5 className="text-sm font-bold text-rose-400">Transaction Declined by Issuer HSM</h5>
+                  <h4 className="text-sm font-bold text-rose-400">Transaction Declined by Issuer HSM</h4>
                   <p className="text-xs text-zinc-300 mt-1">{fraudResult.hsmStatusMessage}</p>
                   <p className="text-xs text-zinc-400 mt-2 font-mono">{fraudResult.details}</p>
                 </div>
@@ -466,7 +466,7 @@ export default function EMVExplorer() {
               <div className="p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-xl flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
                 <div>
-                  <h5 className="text-sm font-bold text-emerald-400">Transaction Approved (00)</h5>
+                  <h4 className="text-sm font-bold text-emerald-400">Transaction Approved (00)</h4>
                   <p className="text-xs text-zinc-300 mt-1">{fraudResult.hsmStatusMessage}</p>
                 </div>
               </div>
@@ -479,10 +479,10 @@ export default function EMVExplorer() {
       {activeTab === 'theory' && (
         <div className="bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
           <div>
-            <h3 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+            <h2 className="text-xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
               <BookOpen className="w-5 h-5 text-blue-500" />
               EMV Payment Security Standards Guide
-            </h3>
+            </h2>
             <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
               Maintained by EMVCo (Europay, Mastercard, Visa, JCB, Discover, UnionPay), EMV specifications govern point-of-sale chip card authentication worldwide.
             </p>
@@ -490,28 +490,28 @@ export default function EMVExplorer() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="p-5 bg-zinc-50 dark:bg-zinc-950 rounded-xl border border-zinc-200 dark:border-zinc-800 space-y-2">
-              <h4 className="text-sm font-bold text-blue-400">1. ARQC vs Static Magnetic Stripes</h4>
+              <h3 className="text-sm font-bold text-blue-400">1. ARQC vs Static Magnetic Stripes</h3>
               <p className="text-xs text-zinc-300 leading-relaxed">
                 Magnetic stripe cards send static CVV data that can be cloned easily. EMV chip cards compute a unique <b>ARQC cryptogram per transaction</b> using an internal transaction counter (ATC) and terminal random number (UN), rendering cloned data useless.
               </p>
             </div>
 
             <div className="p-5 bg-zinc-50 dark:bg-zinc-950 rounded-xl border border-zinc-200 dark:border-zinc-800 space-y-2">
-              <h4 className="text-sm font-bold text-blue-400">2. Hardware Security Modules (HSMs)</h4>
+              <h3 className="text-sm font-bold text-blue-400">2. Hardware Security Modules (HSMs)</h3>
               <p className="text-xs text-zinc-300 leading-relaxed">
                 Issuer Master Keys ($MK_{'{AC}'}$) never exist in general computer memory. They are stored inside tamper-resistant Hardware Security Modules (HSMs) in bank data centers that perform ARQC validation and ARPC generation under strict PCI-DSS rules.
               </p>
             </div>
 
             <div className="p-5 bg-zinc-50 dark:bg-zinc-950 rounded-xl border border-zinc-200 dark:border-zinc-800 space-y-2">
-              <h4 className="text-sm font-bold text-blue-400">3. Contactless Tokenization (Apple Pay / Google Pay)</h4>
+              <h3 className="text-sm font-bold text-blue-400">3. Contactless Tokenization (Apple Pay / Google Pay)</h3>
               <p className="text-xs text-zinc-300 leading-relaxed">
                 Mobile contactless payments replace the real 16-digit PAN with a Device Account Number (Token) and generate dynamic cryptograms over NFC, keeping real account numbers invisible to merchants.
               </p>
             </div>
 
             <div className="p-5 bg-zinc-50 dark:bg-zinc-950 rounded-xl border border-zinc-200 dark:border-zinc-800 space-y-2">
-              <h4 className="text-sm font-bold text-blue-400">4. Offline Authentication (DDA & CDA)</h4>
+              <h3 className="text-sm font-bold text-blue-400">4. Offline Authentication (DDA & CDA)</h3>
               <p className="text-xs text-zinc-300 leading-relaxed">
                 Dynamic Data Authentication (DDA) uses RSA asymmetric signatures signed by the chip card. Combined DDA (CDA) signs the ARQC payload directly to prevent man-in-the-middle terminal manipulation.
               </p>

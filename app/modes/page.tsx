@@ -8,8 +8,8 @@ import { buildPageMetadata } from '@/lib/seo/site';
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/modes/',
-  title: 'Block Cipher Modes Lab — CryptoViz',
-  description: 'Compare AES modes of operation side by side — ECB, CBC, CTR, CFB, and OFB — and watch how a single one-byte plaintext change propagates through each, plus the classic ECB penguin.',
+  title: 'AES Modes of Operation Lab | CryptoViz',
+  description: 'Compare ECB, CBC, CTR, CFB, and OFB with interactive block-cipher examples. See how modes process data and where patterns or nonce reuse create risks.',
 });
 
 export default function ModesPage() {

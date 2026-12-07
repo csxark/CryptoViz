@@ -45,9 +45,9 @@ export default function PathCard({ path, progressPercentage, isCompleted }: Path
         </div>
 
         {/* Title & Description */}
-        <h3 className="text-xl font-bold text-slate-100 group-hover:text-cyan-400 transition-colors mb-2">
+        <h2 className="text-xl font-bold text-slate-100 group-hover:text-cyan-400 transition-colors mb-2">
           {path.title}
-        </h3>
+        </h2>
 
         <p className="text-sm text-slate-400 leading-relaxed mb-6">
           {path.shortDescription}

@@ -6,8 +6,8 @@ import { buildPageMetadata } from '@/lib/seo/site';
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/emv/',
-  title: 'EMV Payment Cryptography Explorer | ARQC & Card Auth | CryptoViz',
-  description: 'Explore applied payment cryptography powering global chip-and-PIN transactions. Understand ARQC, ARPC, TC cryptograms, key diversification (MK -> UDK -> SK), DDA, and HSM validation.',
+  title: 'EMV Payment Cryptography and ARQC Explorer | CryptoViz',
+  description: 'Explore EMV payment cryptography, ARQC and ARPC cryptograms, issuer authentication, key diversification, and transaction flows in an interactive guide.',
 });
 
 export default function EMVPage() {

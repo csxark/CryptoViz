@@ -13,7 +13,7 @@ import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, buildPageMetadata } from '@/lib/seo
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/',
-  title: DEFAULT_TITLE,
+  title: 'Interactive Cryptography Learning Platform | CryptoViz',
   description: DEFAULT_DESCRIPTION,
 });
 
@@ -210,19 +210,19 @@ export default function Home() {
               <div className="mt-12 pt-6 grid grid-cols-3 gap-4">
                 <div className="group rounded-xl border border-zinc-200 dark:border-[#2A2A31] bg-white dark:bg-[#16161A] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#00C2AE]/40">
                   <Zap className="mb-3 text-[#00C2AE] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6" size={20} />
-                  <h4 className="text-sm font-semibold text-zinc-900 dark:text-[#F5F5F5]">Interactive</h4>
+                  <p className="text-sm font-semibold text-zinc-900 dark:text-[#F5F5F5]">Interactive</p>
                   <p className="mt-1 text-xs text-zinc-500 dark:text-[#8A8A94]">Live playground execution</p>
                 </div>
  
                 <div className="group rounded-xl border border-zinc-200 dark:border-[#2A2A31] bg-white dark:bg-[#16161A] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#00C2AE]/40">
                   <ShieldCheck className="mb-3 text-[#00C2AE] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6" size={20} />
-                  <h4 className="text-sm font-semibold text-zinc-900 dark:text-[#F5F5F5]">Secure</h4>
+                  <p className="text-sm font-semibold text-zinc-900 dark:text-[#F5F5F5]">Secure</p>
                   <p className="mt-1 text-xs text-zinc-500 dark:text-[#8A8A94]">Standard algorithms</p>
                 </div>
  
                 <div className="group rounded-xl border border-zinc-200 dark:border-[#2A2A31] bg-white dark:bg-[#16161A] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#00C2AE]/40">
                   <BookOpen className="mb-3 text-[#00C2AE] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6" size={20} />
-                  <h4 className="text-sm font-semibold text-zinc-900 dark:text-[#F5F5F5]">Learn</h4>
+                  <p className="text-sm font-semibold text-zinc-900 dark:text-[#F5F5F5]">Learn</p>
                   <p className="mt-1 text-xs text-zinc-500 dark:text-[#8A8A94]">Step-by-step analytics</p>
                 </div>
               </div>

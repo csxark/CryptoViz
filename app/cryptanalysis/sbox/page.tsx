@@ -5,7 +5,7 @@ import { buildPageMetadata } from '@/lib/seo/site';
 export const metadata: Metadata = buildPageMetadata({
   path: '/cryptanalysis/sbox/',
   title: 'S-Box DDT & LAT Workbench | CryptoViz',
-  description: 'Interactive Difference Distribution Table (DDT) and Linear Approximation Table (LAT) generator for custom and standard 4-bit and 8-bit S-Boxes, with differential uniformity, nonlinearity, and Matsui piling-up trail stacking.',
+  description: 'Generate difference distribution and linear approximation tables for S-boxes. Inspect differential uniformity, nonlinearity, and linear trail estimates.',
 });
 
 export default function SboxCryptanalysisPage() {

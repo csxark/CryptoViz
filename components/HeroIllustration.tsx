@@ -88,7 +88,7 @@ export default function HeroIllustration() {
             <div style={{ animation: 'orbit-item 25s linear infinite' }} className="rounded-2xl border border-zinc-200 dark:border-[#2A2A31] bg-white dark:bg-[#16161A] px-6 py-4 shadow-2xl min-w-[130px]">
               <Lock className="mb-2 text-teal-600 dark:text-[#00C2AE]" size={20} />
               <p className="text-[10px] font-medium tracking-widest text-zinc-500 dark:text-[#8A8A94] uppercase">AES-256</p>
-              <h3 className="text-[15px] font-semibold text-zinc-900 dark:text-[#F5F5F5] whitespace-nowrap">Encryption</h3>
+              <p className="text-[15px] font-semibold text-zinc-900 dark:text-[#F5F5F5] whitespace-nowrap">Encryption</p>
             </div>
           </div>
 
@@ -97,7 +97,7 @@ export default function HeroIllustration() {
             <div style={{ animation: 'orbit-item 25s linear infinite' }} className="rounded-2xl border border-zinc-200 dark:border-[#2A2A31] bg-white dark:bg-[#16161A] px-6 py-4 shadow-2xl min-w-[130px]">
               <Cpu className="mb-2 text-teal-600 dark:text-[#00C2AE]" size={20} />
               <p className="text-[10px] font-medium tracking-widest text-zinc-500 dark:text-[#8A8A94] uppercase">SHA-512</p>
-              <h3 className="text-[15px] font-semibold text-zinc-900 dark:text-[#F5F5F5] whitespace-nowrap">Hash Function</h3>
+              <p className="text-[15px] font-semibold text-zinc-900 dark:text-[#F5F5F5] whitespace-nowrap">Hash Function</p>
             </div>
           </div>
 
@@ -106,7 +106,7 @@ export default function HeroIllustration() {
             <div style={{ animation: 'orbit-item 25s linear infinite' }} className="rounded-2xl border border-zinc-200 dark:border-[#2A2A31] bg-white dark:bg-[#16161A] px-6 py-4 shadow-2xl min-w-[130px]">
               <KeyRound className="mb-2 text-teal-600 dark:text-[#00C2AE]" size={20} />
               <p className="text-[10px] font-medium tracking-widest text-zinc-500 dark:text-[#8A8A94] uppercase">RSA</p>
-              <h3 className="text-[15px] font-semibold text-zinc-900 dark:text-[#F5F5F5] whitespace-nowrap">Asymmetric</h3>
+              <p className="text-[15px] font-semibold text-zinc-900 dark:text-[#F5F5F5] whitespace-nowrap">Asymmetric</p>
             </div>
           </div>
 
@@ -115,7 +115,7 @@ export default function HeroIllustration() {
             <div style={{ animation: 'orbit-item 25s linear infinite' }} className="rounded-2xl border border-zinc-200 dark:border-[#2A2A31] bg-white dark:bg-[#16161A] px-6 py-4 shadow-2xl min-w-[130px]">
               <Shield className="mb-2 text-teal-600 dark:text-[#00C2AE]" size={20} />
               <p className="text-[10px] font-medium tracking-widest text-zinc-500 dark:text-[#8A8A94] uppercase">ECC</p>
-              <h3 className="text-[15px] font-semibold text-zinc-900 dark:text-[#F5F5F5] whitespace-nowrap">Elliptic Curve</h3>
+              <p className="text-[15px] font-semibold text-zinc-900 dark:text-[#F5F5F5] whitespace-nowrap">Elliptic Curve</p>
             </div>
           </div>
 

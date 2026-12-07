@@ -187,7 +187,7 @@ export default function HomomorphicWorkbench() {
       {/* ── Encrypt / Homomorphic Operations ─────────────────────────────── */}
       <section aria-label="Homomorphic Operations" className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className={cardClass}>
-          <h3 className="text-sm font-semibold text-zinc-500">Value A</h3>
+          <h2 className="text-sm font-semibold text-zinc-500">Value A</h2>
           <input id="valueA" type="number" value={valueA} onChange={(e) => setValueA(e.target.value)} className={inputClass} />
           <button onClick={handleEncryptA} className={`${btnClass} mt-3 w-full`}>
             Encrypt A
@@ -200,7 +200,7 @@ export default function HomomorphicWorkbench() {
         </div>
 
         <div className={cardClass}>
-          <h3 className="text-sm font-semibold text-zinc-500">Value B</h3>
+          <h2 className="text-sm font-semibold text-zinc-500">Value B</h2>
           <input id="valueB" type="number" value={valueB} onChange={(e) => setValueB(e.target.value)} className={inputClass} />
           <button onClick={handleEncryptB} className={`${btnClass} mt-3 w-full`}>
             Encrypt B
@@ -213,7 +213,7 @@ export default function HomomorphicWorkbench() {
         </div>
 
         <div className={cardClass}>
-          <h3 className="text-sm font-semibold text-zinc-500">Homomorphic Operations</h3>
+          <h2 className="text-sm font-semibold text-zinc-500">Homomorphic Operations</h2>
           <button onClick={handleHomomorphicAdd} disabled={!cipherA || !cipherB} className={`${btnClass} mt-3 w-full`}>
             Add (C<sub>A</sub>·C<sub>B</sub> mod n²)
           </button>
@@ -229,7 +229,7 @@ export default function HomomorphicWorkbench() {
 
       {/* ── Result & Decrypt ─────────────────────────────────────────────── */}
       <section aria-label="Result" className={cardClass}>
-        <h3 className="text-sm font-semibold text-zinc-500">Result</h3>
+        <h2 className="text-sm font-semibold text-zinc-500">Result</h2>
         <div className="mt-3 flex flex-wrap items-center gap-3">
           <code className="break-all rounded-lg bg-zinc-100 px-3 py-2 font-mono text-sm dark:bg-zinc-800">
             {result || '—'}
@@ -247,7 +247,7 @@ export default function HomomorphicWorkbench() {
 
       {/* ── Private E-Voting Sandbox ─────────────────────────────────────── */}
       <section aria-label="Private E-Voting Sandbox" className={cardClass}>
-        <h3 className="text-sm font-semibold text-zinc-500">Private E-Voting Sandbox</h3>
+        <h2 className="text-sm font-semibold text-zinc-500">Private E-Voting Sandbox</h2>
         <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
           Cast encrypted votes (m ∈ {'{0, 1}'}). The tally is computed entirely on
           ciphertexts: C_total = ∏ c_i mod n². Individual votes are never revealed.
@@ -305,7 +305,7 @@ export default function HomomorphicWorkbench() {
 
       {/* ── Mathematical Trace ───────────────────────────────────────────── */}
       <section aria-label="Mathematical Trace" className={cardClass}>
-        <h3 className="text-sm font-semibold text-zinc-500">Real-Time Mathematical Trace</h3>
+        <h2 className="text-sm font-semibold text-zinc-500">Real-Time Mathematical Trace</h2>
         <p className="mt-2 text-xs text-zinc-500">
           Demo keypair: n = 221 (p=13, q=17), n² = {n2.toString()}, g = 222
         </p>

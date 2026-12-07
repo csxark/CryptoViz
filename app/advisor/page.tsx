@@ -9,7 +9,7 @@ import { buildPageMetadata } from '@/lib/seo/site';
 export const metadata: Metadata = buildPageMetadata({
   path: '/advisor/',
   title: 'Algorithm Advisor | CryptoViz',
-  description: 'An interactive algorithm advisor to help you choose the right cryptographic algorithm based on real-world use cases, environment constraints, and security requirements.',
+  description: 'Answer guided questions about your use case, security goals, and constraints to compare cryptographic algorithms and understand their trade-offs.',
 });
 
 export default function AdvisorPage() {

@@ -73,9 +73,9 @@ export default function ResourcesPage() {
                   Open →
                 </span>
               </div>
-              <h3 className="mt-2 text-lg font-bold text-zinc-900 dark:text-white group-hover:text-[#00C2AE]">
+              <h2 className="mt-2 text-lg font-bold text-zinc-900 dark:text-white group-hover:text-[#00C2AE]">
                 Standards & RFC Explorer
-              </h3>
+              </h2>
               <p className="mt-1 text-xs text-zinc-500 dark:text-[#8A8A94]">
                 Interactive RFC specifications, FIPS publications, and NIST cryptographic standards.
               </p>
@@ -93,9 +93,9 @@ export default function ResourcesPage() {
                   Open →
                 </span>
               </div>
-              <h3 className="mt-2 text-lg font-bold text-zinc-900 dark:text-white group-hover:text-[#00C2AE]">
+              <h2 className="mt-2 text-lg font-bold text-zinc-900 dark:text-white group-hover:text-[#00C2AE]">
                 Cryptography Video Library
-              </h3>
+              </h2>
               <p className="mt-1 text-xs text-zinc-500 dark:text-[#8A8A94]">
                 Curated lectures, Computerphile videos, and Stanford cryptography course previews.
               </p>

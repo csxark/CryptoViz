@@ -17,7 +17,7 @@ import { buildPageMetadata } from '@/lib/seo/site';
 export const metadata: Metadata = buildPageMetadata({
   path: '/rainbow-table/',
   title: "Rainbow Table Attack Simulator & Visualizer — CryptoViz",
-  description: "Interactive demonstration of precomputed rainbow table attacks, hash reduction chains, O(1) password cracking, and why cryptographic salting defeats rainbow tables.",
+  description: "See how precomputed hash chains trade storage for lookup work, and why unique salts prevent one rainbow table from being reused across password records.",
   keywords: [
     "rainbow table",
     "password cracking",

@@ -6,7 +6,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: '/collections/',
   title: 'Cryptographic Algorithm Collections | CryptoViz',
   description:
-    'Browse curated cryptographic algorithm families—AES modes, SHA hash suites, classical substitution, and post-quantum schemes—contrasting security levels and designs.',
+    'Browse cryptographic algorithm families, including AES modes, hash functions, classical ciphers, and post-quantum schemes, with concise design comparisons.',
 });
 
 export default function CollectionsPage() {

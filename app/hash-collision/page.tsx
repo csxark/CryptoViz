@@ -6,7 +6,7 @@ import { buildPageMetadata } from '@/lib/seo/site';
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/hash-collision/',
-  title: "Hash Collision Finder — Birthday Attack Simulator | CryptoViz",
+  title: "Hash Collision and Birthday Attack Finder | CryptoViz",
   description: "Find hash collisions using the birthday attack method. Interactive educational tool demonstrating why hash function collision resistance matters for security.",
 });
 

@@ -39,9 +39,9 @@ const communityLinks: FooterLink[] = [
 function FooterColumn({ title, links }: { title: string; links: FooterLink[] }) {
   return (
     <div>
-      <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-900 dark:text-[#F5F5F5]">
+      <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-900 dark:text-[#F5F5F5]">
         {title}
-      </h3>
+      </h2>
       <ul className="mt-4 space-y-2.5" aria-label={`${title} links`}>
         {links.map((link) => {
           const isExternal = link.href.startsWith("http");

@@ -3,10 +3,9 @@ import type { CipherDefinition } from '@/lib/cipher/registry';
 
 export const SITE_URL = 'https://www.cryptovizapp.xyz';
 export const SITE_NAME = 'CryptoViz';
-export const DEFAULT_TITLE =
-  'CryptoViz — Interactive Cryptography Visualizer & Learning Platform';
+export const DEFAULT_TITLE = 'Interactive Cryptography Learning Platform | CryptoViz';
 export const DEFAULT_DESCRIPTION =
-  'Explore, visualize, and learn cryptographic algorithms step-by-step. Interactive ciphers, hashing, key exchange, and modern encryption — all in your browser.';
+  'Learn cryptography through interactive visualizations of ciphers, hashing, key exchange, and security concepts. Explore algorithms step by step in your browser.';
 export const OG_IMAGE_PATH = '/assets/og-sharing-banner.png';
 export const OG_IMAGE_URL = `${SITE_URL}${OG_IMAGE_PATH}`;
 export const OG_IMAGE_WIDTH = 1200;

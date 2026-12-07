@@ -11,6 +11,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "validate:ci": "node scripts/validate-ci-pipeline.mjs",
+    "validate:seo": "node scripts/validate-seo-export.mjs",
     "check:budgets": "node scripts/check-bundle-budgets.mjs",
     "test": "vitest run",
     "conformance": "node scripts/run-conformance-tests.mjs",

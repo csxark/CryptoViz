@@ -6,8 +6,8 @@ import { buildPageMetadata } from '@/lib/seo/site';
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/cipher-identifier/',
-  title: "Cipher Identifier — Automated Cryptanalysis | CryptoViz",
-  description: "Identify unknown ciphertext using automated statistical analysis. Uses frequency analysis, index of coincidence, entropy, Kasiski examination, and pattern matching to classify encryption methods.",
+  title: "Cipher Identifier and Analysis Tool | CryptoViz",
+  description: "Analyze unknown text with frequency, index-of-coincidence, entropy, Kasiski, and pattern tests. Compare clues that may indicate a classical cipher.",
 });
 
 export default function CipherIdentifierPage() {

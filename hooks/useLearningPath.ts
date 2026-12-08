@@ -70,14 +70,23 @@ export function useLearningPath() {
   }, [updateProgress])
 
   const setLastActiveLesson = useCallback((pathId: string, lessonId: string) => {
-    updateProgress((prev) => ({
-      ...prev,
-      lastActiveLesson: {
-        pathId,
-        lessonId,
-        timestamp: Date.now(),
-      },
-    }))
+    updateProgress((prev) => {
+      if (
+        prev.lastActiveLesson?.pathId === pathId &&
+        prev.lastActiveLesson.lessonId === lessonId
+      ) {
+        return prev
+      }
+
+      return {
+        ...prev,
+        lastActiveLesson: {
+          pathId,
+          lessonId,
+          timestamp: Date.now(),
+        },
+      }
+    })
   }, [updateProgress])
 
   const resetProgress = useCallback(() => {

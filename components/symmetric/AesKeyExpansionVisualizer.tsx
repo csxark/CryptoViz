@@ -131,7 +131,10 @@ export default function AesKeyExpansionVisualizer() {
             </div>
           </aside>
 
-          <section className="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
+          <section
+            data-testid="aes-round-keys"
+            className="rounded-3xl border border-white/10 bg-white/[0.04] p-6"
+          >
             <h2 className="text-2xl font-black text-white">Round keys</h2>
             <p className="mt-2 text-sm leading-6 text-slate-400">
               Each AES-128 round key contains four 32-bit words.

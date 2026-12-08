@@ -40,6 +40,22 @@ describe('useLearningPath Hook', () => {
     expect(result.current.progress.quizScores['intro-security-goals']).toBe(100)
   })
 
+  it('does not replace last-active progress when the lesson is unchanged', () => {
+    const { result } = renderHook(() => useLearningPath())
+
+    act(() => {
+      result.current.setLastActiveLesson('cryptography-fundamentals', 'intro-security-goals')
+    })
+
+    const firstUpdate = result.current.progress.lastActiveLesson
+
+    act(() => {
+      result.current.setLastActiveLesson('cryptography-fundamentals', 'intro-security-goals')
+    })
+
+    expect(result.current.progress.lastActiveLesson).toBe(firstUpdate)
+  })
+
   it('provides recommended next lesson when no activity exists', () => {
     const { result } = renderHook(() => useLearningPath())
     const rec = result.current.getRecommendedNextLesson()

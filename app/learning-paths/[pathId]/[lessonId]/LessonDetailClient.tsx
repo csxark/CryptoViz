@@ -17,7 +17,7 @@ export default function LessonDetailClient({
 
   useEffect(() => {
     if (result) setLastActiveLesson(result.path.id, result.lesson.id)
-  }, [result, setLastActiveLesson])
+  }, [resolvedParams.pathId, resolvedParams.lessonId, setLastActiveLesson])
 
   if (!result) notFound()
 

@@ -62,7 +62,7 @@ export default function InteractivePreview() {
           <div className="p-6 md:p-10 font-mono text-sm md:text-base min-h-[300px] flex flex-col justify-center">
             
             <div className="mb-6">
-              <span className="text-teal-600 dark:text-[#00C2AE] mr-2">❯</span>
+              <span className="text-teal-700 dark:text-[#00C2AE] mr-2">❯</span>
               <span className="text-zinc-500 dark:text-[#8A8A94]">Input text: </span>
               <span className="text-zinc-900 dark:text-[#F5F5F5]">
                 {step >= 1 ? "Hello Crypto" : <motion.span animate={{ opacity: [0, 1] }} transition={{ repeat: Infinity, duration: 0.8 }} className="w-2 h-4 inline-block bg-teal-600 dark:bg-[#00C2AE]" />}
@@ -75,7 +75,7 @@ export default function InteractivePreview() {
                 animate={{ opacity: 1, x: 0 }} 
                 className="mb-6"
               >
-                <span className="text-teal-600 dark:text-[#00C2AE] mr-2">❯</span>
+                <span className="text-teal-700 dark:text-[#00C2AE] mr-2">❯</span>
                 <span className="text-zinc-500 dark:text-[#8A8A94]">Algorithm: </span>
                 <span className="text-zinc-900 dark:text-[#F5F5F5] bg-zinc-100 dark:bg-[#16161A] px-2 py-1 rounded border border-zinc-200 dark:border-[#2A2A31]">AES-256-CBC</span>
               </motion.div>
@@ -88,7 +88,7 @@ export default function InteractivePreview() {
                 className="p-4 bg-zinc-50 dark:bg-[#16161A] rounded-lg border border-zinc-200 dark:border-[#2A2A31] mt-4 transition-colors duration-300"
               >
                 <div className="text-xs text-zinc-500 dark:text-[#8A8A94] mb-2 uppercase tracking-wider">Encrypted Output</div>
-                <div className="text-teal-600 dark:text-[#00C2AE] break-all leading-relaxed">
+                <div className="text-teal-700 dark:text-[#00C2AE] break-all leading-relaxed">
                   U2FsdGVkX1+9M/j4J3nKx9Pq1y2R+lG7...
                 </div>
               </motion.div>

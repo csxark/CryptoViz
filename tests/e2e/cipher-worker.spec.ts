@@ -4,7 +4,7 @@ test.describe("Web Worker Cipher Execution & State Reliability", () => {
   test.beforeEach(async ({ page }) => {
     // Navigate to Caesar visualizer
     await page.goto("/visualizer/caesar/");
-    await page.waitForLoadState("domcontentloaded");
+    await expect(page.locator('section[aria-label="Cipher result"]')).toBeVisible();
   });
 
   test("Test 1: Enter plaintext + key -> encrypt -> correct ciphertext appears", async ({ page }) => {
@@ -98,10 +98,10 @@ test.describe("Web Worker Cipher Execution & State Reliability", () => {
     await keyInput.fill("3");
     await expect(resultSection).toContainText("KHOOR", { timeout: 10_000 });
 
-    // State B: GOODBYE + 5 -> LTTGJDJ
+    // State B: GOODBYE + 5 -> LTTIGDJ
     await inputArea.fill("GOODBYE");
     await keyInput.fill("5");
-    await expect(resultSection).toContainText("LTTGJDJ", { timeout: 10_000 });
+    await expect(resultSection).toContainText("LTTIGDJ", { timeout: 10_000 });
 
     // State A again: HELLO + 3 -> KHOOR
     await inputArea.fill("HELLO");

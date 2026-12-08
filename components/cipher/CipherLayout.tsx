@@ -239,7 +239,7 @@ export default function CipherLayout({ cipher }: CipherLayoutProps) {
         <div className="flex flex-col gap-6 lg:col-span-7">
           <div
             className="flex rounded-lg bg-zinc-100 p-0.5 dark:bg-zinc-800/80"
-            role="tablist"
+            role="group"
             aria-label="Cipher result views"
           >
             {(() => {
@@ -254,11 +254,11 @@ export default function CipherLayout({ cipher }: CipherLayoutProps) {
                   key={tab}
                   type="button"
                   onClick={() => setActiveTab(tab)}
-                  aria-selected={activeTab === tab}
+                  aria-pressed={activeTab === tab}
                   className={`flex-1 rounded-md py-1.5 text-center text-xs font-semibold ${
                     activeTab === tab
                       ? "bg-white text-zinc-950 shadow dark:bg-zinc-900 dark:text-white"
-                      : "text-zinc-500 hover:text-zinc-900 dark:hover:text-white"
+                      : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
                   }`}
                 >
                   {tab[0].toUpperCase() + tab.slice(1)}
@@ -274,7 +274,7 @@ export default function CipherLayout({ cipher }: CipherLayoutProps) {
                 aria-label="Cipher result"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-2xs font-semibold uppercase tracking-wider text-zinc-400">
+                  <span className="text-2xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                     {cipher.category === "hash" ? "Generated Hash Digest" : "Output Result"}
                   </span>
                   <DataProvenanceBadge provenance={provenance} />
@@ -285,7 +285,7 @@ export default function CipherLayout({ cipher }: CipherLayoutProps) {
                   ) : result ? (
                     result.output
                   ) : (
-                    <span className="italic text-zinc-400">No output yet</span>
+                    <span className="italic text-zinc-600 dark:text-zinc-400">No output yet</span>
                   )}
                 </div>
               </section>
@@ -313,7 +313,7 @@ export default function CipherLayout({ cipher }: CipherLayoutProps) {
               {result?.steps?.length ? (
                 <section aria-label="Step-by-step trace" className="flex flex-col gap-4">
                   <div className="flex items-center justify-between px-1">
-                    <span className="text-2xs font-semibold uppercase tracking-wider text-zinc-400">
+                    <span className="text-2xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                       Step-by-Step Mathematical Trace
                     </span>
                     <button

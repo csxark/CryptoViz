@@ -13,7 +13,7 @@ export default function VisualizerIndex() {
 
       <div className="mx-auto max-w-7xl space-y-10 px-4 py-10 sm:px-6 lg:px-8">
         <header className="max-w-3xl">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal-600 dark:text-teal-400">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal-700 dark:text-teal-400">
             Cipher visualizer
           </p>
           <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">

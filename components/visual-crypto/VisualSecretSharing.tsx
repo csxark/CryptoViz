@@ -105,9 +105,9 @@ export default function VisualSecretSharing() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/60 lg:col-span-6">
           <div className="mb-4 flex items-center justify-between">
-            <h3 className="text-base font-bold text-zinc-900 dark:text-white">
+            <h2 className="text-base font-bold text-zinc-900 dark:text-white">
               1. Secret Binary Canvas (32 × 32)
-            </h3>
+            </h2>
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
@@ -212,9 +212,9 @@ export default function VisualSecretSharing() {
 
         {/* Individual Share Inspection */}
         <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/60 lg:col-span-6">
-          <h3 className="mb-2 text-base font-bold text-zinc-900 dark:text-white">
+          <h2 className="mb-2 text-base font-bold text-zinc-900 dark:text-white">
             2. Generated Transparency Slides (64 × 64 Subpixels)
-          </h3>
+          </h2>
           <p className="mb-6 text-xs text-zinc-500 dark:text-zinc-400">
             Inspecting Share 1 or Share 2 in isolation reveals 100% entropy (pure subpixel noise). No information about the secret can be computed from a single slide.
           </p>
@@ -249,9 +249,9 @@ export default function VisualSecretSharing() {
       <div className="rounded-2xl border border-teal-500/30 bg-teal-50/30 p-6 dark:border-teal-500/20 dark:bg-teal-950/20 shadow-sm">
         <div className="mb-4 flex flex-col gap-1 md:flex-row md:items-center md:justify-between">
           <div>
-            <h3 className="text-lg font-bold text-zinc-900 dark:text-white">
+            <h2 className="text-lg font-bold text-zinc-900 dark:text-white">
               3. Interactive Optical Decryption via Subpixel Superposition
-            </h3>
+            </h2>
             <p className="text-xs text-zinc-600 dark:text-zinc-400">
               Drag the slide overlay control below to stack Share 2 onto Share 1. Notice how alignment optically reconstructs the secret image!
             </p>
@@ -314,7 +314,7 @@ export default function VisualSecretSharing() {
           <Card className="p-4">
             <div className="mb-1 flex items-center gap-2">
               <div className="h-3 w-3 rounded-full bg-zinc-300 border border-zinc-400" />
-              <h4 className="text-xs font-bold text-zinc-900 dark:text-white">White Pixel Subpixel Overlay</h4>
+              <h3 className="text-xs font-bold text-zinc-900 dark:text-white">White Pixel Subpixel Overlay</h3>
             </div>
             <p className="text-xs text-zinc-600 dark:text-zinc-400">
               Share 1 & Share 2 receive <strong>identical</strong> 2×2 subpixel patterns. Superposition covers 2 out of 4 subpixel quadrants (50% light transmission).
@@ -324,7 +324,7 @@ export default function VisualSecretSharing() {
           <Card className="p-4">
             <div className="mb-1 flex items-center gap-2">
               <div className="h-3 w-3 rounded-full bg-zinc-900 border border-zinc-950" />
-              <h4 className="text-xs font-bold text-zinc-900 dark:text-white">Black Pixel Subpixel Overlay</h4>
+              <h3 className="text-xs font-bold text-zinc-900 dark:text-white">Black Pixel Subpixel Overlay</h3>
             </div>
             <p className="text-xs text-zinc-600 dark:text-zinc-400">
               Share 1 & Share 2 receive <strong>complementary</strong> 2×2 subpixel patterns. Superposition covers all 4 out of 4 subpixel quadrants (0% light transmission).

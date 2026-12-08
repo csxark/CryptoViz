@@ -56,8 +56,8 @@ export const docCategories: DocCategory[] = [
   {
     type: 'general',
     title: "Getting Started",
-    description: "An overview of the CryptoViz visualization architecture and baseline requirements.",
-    content: "CryptoViz is a real-time cryptocurrency data visualization dashboard. It delivers an intuitive environment engineered to break down complex cryptographic concepts and cipher execution models into clear, human-readable algorithmic visualizations.",
+    description: "An introduction to CryptoViz as an interactive cryptography learning and visualization platform.",
+    content: "CryptoViz is an interactive cryptography learning platform. Its visualizers and educational tools help learners inspect cipher operations, mathematical concepts, protocols, and security ideas step by step. It is not a cryptocurrency market data dashboard.",
     difficulty: 'beginner',
     readingTimeMinutes: 3,
     tracks: ['beginner'],

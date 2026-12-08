@@ -92,7 +92,6 @@ export default function GlobalSearch() {
       <button
         onClick={() => setIsOpen(true)}
         className="flex items-center gap-2 px-3 py-2 rounded-lg border border-zinc-200 bg-white text-sm text-zinc-600 hover:border-zinc-300 hover:bg-zinc-50 transition-colors dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-600 dark:hover:bg-zinc-800"
-        aria-label="Open search"
       >
         <Search className="w-4 h-4" />
         <span className="hidden sm:inline">Search</span>

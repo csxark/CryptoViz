@@ -37,7 +37,7 @@ export default function WhyCryptoViz() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <div className="inline-flex items-center space-x-2 bg-white dark:bg-[#16161A] border border-zinc-200 dark:border-[#2A2A31] rounded-full px-4 py-1.5 mb-4">
-            <span className="text-sm font-medium text-teal-600 dark:text-[#00C2AE]">🌟 Why CryptoViz?</span>
+            <span className="text-sm font-medium text-teal-700 dark:text-[#00C2AE]">🌟 Why CryptoViz?</span>
           </div>
           <h2 className="text-3xl font-bold text-zinc-900 dark:text-[#F5F5F5] sm:text-4xl">
             More than just documentation
@@ -58,7 +58,7 @@ export default function WhyCryptoViz() {
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-zinc-50 dark:bg-[#16161A] border border-zinc-200 dark:border-[#2A2A31] mb-4 group-hover:bg-teal-50 dark:group-hover:bg-[#00C2AE]/10 transition-colors duration-300">
                   {feature.icon}
                 </div>
-                <h3 className="text-lg font-bold text-zinc-900 dark:text-[#F5F5F5] group-hover:text-teal-600 dark:group-hover:text-[#00C2AE] transition-colors duration-200">
+                <h3 className="text-lg font-bold text-zinc-900 dark:text-[#F5F5F5] group-hover:text-teal-700 dark:group-hover:text-[#00C2AE] transition-colors duration-200">
                   {feature.title}
                 </h3>
                 <p className="mt-2 text-sm text-zinc-500 dark:text-[#8A8A94] leading-relaxed">

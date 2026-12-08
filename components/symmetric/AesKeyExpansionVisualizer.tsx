@@ -46,7 +46,7 @@ export default function AesKeyExpansionVisualizer() {
   const manualChecklist = getAesKeyExpansionManualChecklist();
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
+    <div data-testid="aes-key-expansion-visualizer" className="min-h-screen bg-slate-950 text-slate-100">
       <section className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-10 sm:px-6 lg:px-8">
         <header className="overflow-hidden rounded-3xl border border-white/10 bg-slate-900 shadow-2xl shadow-black/30">
           <div className="relative isolate px-6 py-10 sm:px-10">
@@ -131,7 +131,10 @@ export default function AesKeyExpansionVisualizer() {
             </div>
           </aside>
 
-          <section className="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
+          <section
+            data-testid="aes-round-keys"
+            className="rounded-3xl border border-white/10 bg-white/[0.04] p-6"
+          >
             <h2 className="text-2xl font-black text-white">Round keys</h2>
             <p className="mt-2 text-sm leading-6 text-slate-400">
               Each AES-128 round key contains four 32-bit words.

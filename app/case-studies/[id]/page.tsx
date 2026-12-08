@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return buildPageMetadata({
     path: `/case-studies/${study.id}/`,
-    title: `${study.title} | Cryptographic Case Studies | CryptoViz`,
+    title: `${study.title} | CryptoViz`,
     description: study.subtitle,
     type: 'article',
   });

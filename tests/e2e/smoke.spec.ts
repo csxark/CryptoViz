@@ -5,13 +5,15 @@ test.describe("CryptoViz critical user flows", () => {
     await page.goto("/");
     await expect(page).toHaveTitle(/CryptoViz/i);
     await expect(page.locator("body")).toContainText(/cryptography/i);
-    await expect(page.locator('a[href="/visualizer/"]')).toBeVisible();
+    await expect(page.getByRole("link", { name: /Caesar Cipher/i }).first()).toBeVisible();
   });
 
   test("visualizer index loads and contains cipher destinations", async ({ page }) => {
     await page.goto("/visualizer/");
     await expect(page).toHaveTitle(/CryptoViz/i);
-    await expect(page.locator("a[href*='/visualizer/']").first()).toBeVisible();
+    await page.getByRole("button", { name: "Beginner" }).click();
+    await page.getByRole("button", { name: "Classical" }).click();
+    await expect(page.getByRole("link", { name: /Caesar/i }).first()).toBeVisible();
   });
 
   test("selecting Caesar opens a working cipher visualizer", async ({ page }) => {
@@ -51,9 +53,14 @@ test.describe("CryptoViz critical user flows", () => {
       ).slice(0, 30),
     );
 
-    for (const href of hrefs) {
-      const response = await request.get(new URL(href, page.url()).toString());
-      expect(response.status(), `${href} returned ${response.status()}`).toBeLessThan(400);
+    for (let index = 0; index < hrefs.length; index += 5) {
+      const batch = hrefs.slice(index, index + 5);
+      const responses = await Promise.all(
+        batch.map(async (href) => ({ href, response: await request.get(new URL(href, page.url()).toString(), { timeout: 30_000 }) })),
+      );
+      for (const { href, response } of responses) {
+        expect(response.status(), `${href} returned ${response.status()}`).toBeLessThan(400);
+      }
     }
   });
 });

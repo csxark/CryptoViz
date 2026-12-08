@@ -83,7 +83,7 @@ export default function QuantumCircuitVisualizer({ className }: QuantumCircuitVi
           </div>
 
           <div className="p-4 bg-zinc-50 dark:bg-zinc-950 rounded-lg border border-zinc-200 dark:border-zinc-800">
-            <h4 className="text-sm font-semibold text-zinc-800 dark:text-zinc-200 mb-3">Algorithm Execution</h4>
+            <h3 className="text-sm font-semibold text-zinc-800 dark:text-zinc-200 mb-3">Algorithm Execution</h3>
             
             <div className="space-y-4 text-sm font-mono text-zinc-700 dark:text-zinc-300">
               <div className="flex gap-2">
@@ -124,7 +124,7 @@ export default function QuantumCircuitVisualizer({ className }: QuantumCircuitVi
           
           {shorResults.probs && (
             <div className="p-4 bg-zinc-50 dark:bg-zinc-950 rounded-lg border border-zinc-200 dark:border-zinc-800 h-48 flex flex-col">
-              <h4 className="text-xs font-semibold text-zinc-500 uppercase mb-2">Simulated Measurement Probability (Upper Register)</h4>
+              <h3 className="text-xs font-semibold text-zinc-500 uppercase mb-2">Simulated Measurement Probability (Upper Register)</h3>
               <div className="flex-1 flex items-end gap-1 relative overflow-hidden">
                 {Array.from({ length: 64 }).map((_, i) => {
                   const state = i * 4; // Mocking 256 states grouped into 64 bins
@@ -192,9 +192,9 @@ export default function QuantumCircuitVisualizer({ className }: QuantumCircuitVi
 
           {groverResults.success && (
             <div className="p-4 bg-zinc-50 dark:bg-zinc-950 rounded-lg border border-zinc-200 dark:border-zinc-800 flex flex-col gap-4">
-              <h4 className="text-sm font-semibold text-zinc-800 dark:text-zinc-200">
+              <h3 className="text-sm font-semibold text-zinc-800 dark:text-zinc-200">
                 Probability Distribution (State: |{groverTarget}⟩ is the target)
-              </h4>
+              </h3>
               <div className="text-xs text-zinc-600 dark:text-zinc-400">
                 Probability of finding target: <strong className="text-indigo-600 dark:text-indigo-400">{(groverResults.probabilities![groverTarget] * 100).toFixed(2)}%</strong> 
                 {groverIter > optimalIters && " (Note: Over-iterating causes amplitude to drop!)"}

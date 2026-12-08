@@ -4,7 +4,7 @@ import CipherLifecycleClient from './CipherLifecycleClient';
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/cipher-lifecycle/',
-  title: 'Cryptographic Security Lifecycle & NIST Status Guide | CryptoViz',
+  title: 'Cryptographic Security Status and Lifecycle | CryptoViz',
   description:
     'Inspect NIST SP 800-57 security classifications across every algorithm in CryptoViz: recommended modern standards, legacy compatibility, and broken ciphers.',
 });

@@ -27,7 +27,7 @@ export default function FiniteFieldPage() {
 
         {/* Educational Context */}
         <section className="bg-white dark:bg-zinc-900 p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 space-y-4">
-          <h3 className="text-lg font-bold">Understanding GF(2^8)</h3>
+          <h2 className="text-lg font-bold">Understanding GF(2^8)</h2>
           <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
             In cryptography, particularly AES, we operate in the finite field GF(2<sup>8</sup>). 
             This means elements are represented as polynomials of maximum degree 7 with coefficients in GF(2) (0 or 1).

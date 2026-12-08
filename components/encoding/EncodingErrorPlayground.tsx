@@ -192,9 +192,9 @@ export default function EncodingErrorPlayground() {
 
           {/* Byte Timeline Inspector */}
           <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/50 dark:bg-zinc-900/40 p-6 space-y-4">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">
               Byte-by-Byte Timeline Inspector
-            </h4>
+            </h2>
 
             {byteItems.length > 0 ? (
               <div className="flex flex-wrap gap-2 overflow-x-auto pb-2">
@@ -222,7 +222,7 @@ export default function EncodingErrorPlayground() {
           {/* Diagnostic Error Log */}
           <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 space-y-4">
             <div className="flex items-center justify-between">
-              <h4 className="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+              <h3 className="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2">
                 {errors.length > 0 ? (
                   <>
                     <AlertCircle className="h-4 w-4 text-red-500" />
@@ -234,7 +234,7 @@ export default function EncodingErrorPlayground() {
                     Valid Encoded Sequence (0 Errors)
                   </>
                 )}
-              </h4>
+              </h3>
             </div>
 
             {errors.length > 0 ? (

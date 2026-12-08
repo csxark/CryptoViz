@@ -99,9 +99,9 @@ function TimelineCard({
           </div>
 
           {/* Title */}
-          <h3 className="text-lg sm:text-xl font-bold text-zinc-900 dark:text-white group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
+          <h2 className="text-lg sm:text-xl font-bold text-zinc-900 dark:text-white group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
             {entry.title}
-          </h3>
+          </h2>
 
           {/* Summary */}
           <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">

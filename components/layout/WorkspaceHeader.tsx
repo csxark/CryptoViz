@@ -23,7 +23,7 @@ export default function WorkspaceHeader({ activeCipherId }: WorkspaceHeaderProps
   return (
     <header className="border-b border-zinc-200 bg-white/50 p-4 dark:border-zinc-800 dark:bg-zinc-900/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4 sticky top-[88px] z-40 backdrop-blur-md">
       <div>
-        <p className="text-sm font-semibold uppercase tracking-wider text-teal-600 dark:text-teal-400">
+        <p className="text-sm font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400">
           Workspace
         </p>
         <h2 className="text-xl font-bold text-zinc-900 dark:text-white">

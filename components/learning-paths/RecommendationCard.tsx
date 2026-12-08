@@ -35,9 +35,9 @@ export default function RecommendationCard({ recommendation }: RecommendationCar
           {path.title}
         </div>
 
-        <h4 className="text-lg font-bold text-slate-100 group-hover:text-cyan-400 transition-colors">
+        <h2 className="text-lg font-bold text-slate-100 group-hover:text-cyan-400 transition-colors">
           {lesson.title}
-        </h4>
+        </h2>
 
         <p className="text-sm text-slate-400 line-clamp-2">
           {lesson.description}

@@ -5,8 +5,8 @@ import { buildPageMetadata } from '@/lib/seo/site';
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/bloom-filter/',
-  title: "Bloom Filter Simulator — CryptoViz",
-  description: "Explore space-efficient probabilistic data structures with zero false negatives. Visualize bit array saturation, hash index calculations, and theoretical false positive rates.",
+  title: "Bloom Filter Simulator | CryptoViz",
+  description: "Explore how Bloom filters represent set membership with a compact bit array. Visualize hash positions, saturation, and the false-positive trade-off.",
 });
 
 export default function BloomFilterPage() {

@@ -40,12 +40,15 @@ export default function DHVisualizer({ currentStep }: DHVisualizerProps) {
   }
 
   return (
-    <div className="flex flex-col items-center justify-center p-4">
+    <div data-testid="diffie-hellman-diagram" className="flex flex-col items-center justify-center p-4">
       <h5 className="mb-4 text-xs font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
         DH Paint Mixing Visual Analogy
       </h5>
 
-      <div className="w-full max-w-lg rounded-xl border border-zinc-200 bg-zinc-50/50 p-6 dark:border-zinc-800 dark:bg-zinc-950/30">
+      <div
+        data-testid="diffie-hellman-paint-mixing"
+        className="w-full max-w-lg rounded-xl border border-zinc-200 bg-zinc-50/50 p-6 dark:border-zinc-800 dark:bg-zinc-950/30"
+      >
         <div className="flex flex-col items-center justify-center gap-8">
           {/* Top parameters / public */}
           {currentStep >= 1 && (

@@ -9,7 +9,7 @@ export default function RailFenceViz({ matrix, highlight = [] }: RailFenceVizPro
   if (!matrix || matrix.length === 0) return null
 
   return (
-    <div className="flex flex-col items-center justify-center p-4">
+    <div data-testid="rail-fence-diagram" className="flex flex-col items-center justify-center p-4">
       <h5 className="mb-3 text-xs font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
         Rail Fence Zigzag Rails
       </h5>

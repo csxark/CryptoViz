@@ -7,7 +7,7 @@ import { buildPageMetadata } from '@/lib/seo/site';
 export const metadata: Metadata = buildPageMetadata({
   path: '/timeline/',
   title: 'Cryptography Timeline | CryptoViz',
-  description: 'Explore the evolution of cryptography from ancient hand ciphers (Caesar, Atbash) to post-quantum lattice-based cryptography (Kyber, Dilithium). Interactive historical timeline with technical details and visualizer links.',
+  description: 'Trace cryptography from historical hand ciphers to modern and post-quantum algorithms. Explore a timeline with technical notes and links to visualizers.',
 });
 
 export default function TimelinePage() {

@@ -11,6 +11,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "validate:ci": "node scripts/validate-ci-pipeline.mjs",
+    "validate:seo": "node scripts/validate-seo-export.mjs",
     "check:budgets": "node scripts/check-bundle-budgets.mjs",
     "test": "vitest run",
     "conformance": "node scripts/run-conformance-tests.mjs",
@@ -40,6 +41,8 @@
     "tailwind-merge": "^3.5.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.51.1",
     "@tailwindcss/postcss": "^4",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.9.1",

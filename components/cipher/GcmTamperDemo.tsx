@@ -103,9 +103,9 @@ function GcmTamperDemoInner() {
   return (
     <div className="flex flex-col gap-4 rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/40">
       <div>
-        <h3 className="text-base font-bold text-zinc-900 dark:text-white">
+        <h2 className="text-base font-bold text-zinc-900 dark:text-white">
           Tamper Demo — Integrity vs. Confidentiality
-        </h3>
+        </h2>
         <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
           Seal a message, flip one ciphertext byte, then decrypt. GCM verifies the GHASH tag first, so any change is
           rejected instead of silently returning corrupted plaintext.

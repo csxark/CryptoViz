@@ -22,7 +22,7 @@ export const PipelineNode = ({ node }: { node: NodeModel }) => {
       style={{ transform: `translate(${node.position.x}px, ${node.position.y}px)` }}
     >
       <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
-        <h4 className="text-xs font-bold uppercase tracking-wider text-teal-400">{node.label}</h4>
+        <h2 className="text-xs font-bold uppercase tracking-wider text-teal-400">{node.label}</h2>
         <span className="font-mono text-[10px] text-slate-500">{node.type}</span>
       </div>
 

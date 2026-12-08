@@ -50,12 +50,12 @@ export default function MythQuiz() {
             <HelpCircle className="h-5 w-5" />
           </div>
           <div>
-            <h3 className="text-lg font-bold text-white flex items-center gap-2">
+            <h2 className="text-lg font-bold text-white flex items-center gap-2">
               Cryptography Reality Check Quiz
               <span className="rounded-full bg-teal-500/10 px-2.5 py-0.5 text-xs font-semibold text-teal-400 border border-teal-500/20">
                 Interactive Test
               </span>
-            </h3>
+            </h2>
             <p className="text-xs text-zinc-400">
               Test your understanding against real-world cryptographic misconceptions.
             </p>
@@ -75,9 +75,9 @@ export default function MythQuiz() {
             <span className="text-xs font-mono text-zinc-400 italic">
               Context: {currentQ.mythContext}
             </span>
-            <h4 className="text-base sm:text-lg font-bold text-white mt-1">
+            <h3 className="text-base sm:text-lg font-bold text-white mt-1">
               {currentQ.question}
-            </h4>
+            </h3>
           </div>
 
           {/* Options */}
@@ -143,7 +143,7 @@ export default function MythQuiz() {
           <div className="inline-flex h-16 w-16 items-center justify-center rounded-3xl bg-teal-500/10 text-teal-400 border border-teal-500/30">
             <Trophy className="h-8 w-8" />
           </div>
-          <h4 className="text-2xl font-bold text-white">Quiz Completed!</h4>
+          <h3 className="text-2xl font-bold text-white">Quiz Completed!</h3>
           <p className="text-sm text-zinc-300 max-w-md mx-auto">
             You scored <strong className="text-teal-400">{score}</strong> out of{' '}
             <strong>{MYTH_QUIZ_QUESTIONS.length}</strong> questions correctly.

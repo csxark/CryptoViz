@@ -7,7 +7,7 @@ import { buildPageMetadata } from '@/lib/seo/site';
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/ibe-pairings/',
-  title: 'Bilinear Pairings & Identity-Based Encryption (IBE) Visualizer - CryptoViz',
+  title: 'Identity-Based Encryption and Bilinear Pairings | CryptoViz',
   description: 'Interactive visualization of bilinear pairing maps e: G1 x G2 -> GT, Miller algorithm double-and-add step trace, and Boneh-Franklin IBE scheme.',
 });
 

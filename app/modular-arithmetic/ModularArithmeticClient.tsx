@@ -188,7 +188,7 @@ export default function ModularArithmeticPage() {
         {activeTab === 'calc' && (
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             <div className="bg-white dark:bg-zinc-900 p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800">
-              <h3 className="text-sm font-semibold text-zinc-500">Addition</h3>
+              <h2 className="text-sm font-semibold text-zinc-500">Addition</h2>
               <p className="mt-3 text-3xl font-bold">{addResult}</p>
               <p className="mt-2 text-xs text-zinc-500">
                 ({numA} + {numB}) mod {currentMod}
@@ -196,7 +196,7 @@ export default function ModularArithmeticPage() {
             </div>
 
             <div className="bg-white dark:bg-zinc-900 p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800">
-              <h3 className="text-sm font-semibold text-zinc-500">Subtraction</h3>
+              <h2 className="text-sm font-semibold text-zinc-500">Subtraction</h2>
               <p className="mt-3 text-3xl font-bold">{subResult}</p>
               <p className="mt-2 text-xs text-zinc-500">
                 ({numA} - {numB}) mod {currentMod}
@@ -204,7 +204,7 @@ export default function ModularArithmeticPage() {
             </div>
 
             <div className="bg-white dark:bg-zinc-900 p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800">
-              <h3 className="text-sm font-semibold text-zinc-500">Multiplication</h3>
+              <h2 className="text-sm font-semibold text-zinc-500">Multiplication</h2>
               <p className="mt-3 text-3xl font-bold">{mulResult}</p>
               <p className="mt-2 text-xs text-zinc-500">
                 ({numA} × {numB}) mod {currentMod}
@@ -212,7 +212,7 @@ export default function ModularArithmeticPage() {
             </div>
 
             <div className="bg-white dark:bg-zinc-900 p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800">
-              <h3 className="text-sm font-semibold text-zinc-500">Exponentiation</h3>
+              <h2 className="text-sm font-semibold text-zinc-500">Exponentiation</h2>
               <p className="mt-3 text-3xl font-bold">{powResult}</p>
               <p className="mt-2 text-xs text-zinc-500">
                 ({numA}<sup>{exponent}</sup>) mod {currentMod}
@@ -224,7 +224,7 @@ export default function ModularArithmeticPage() {
         {/* Tab Content: Multiplication Table Matrix */}
         {activeTab === 'tables' && (
           <div className="bg-white dark:bg-zinc-900 p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-x-auto">
-            <h3 className="text-lg font-bold mb-4">Multiplication Table modulo {currentMod}</h3>
+            <h2 className="text-lg font-bold mb-4">Multiplication Table modulo {currentMod}</h2>
             <table className="w-full text-center border-collapse">
               <thead>
                 <tr>
@@ -264,7 +264,7 @@ export default function ModularArithmeticPage() {
         {/* Tab Content: Modular Inverse */}
         {activeTab === 'inverse' && (
           <div className="bg-white dark:bg-zinc-900 p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 space-y-4">
-            <h3 className="text-lg font-bold">Multiplicative Inverse of $a$ modulo $m$</h3>
+            <h2 className="text-lg font-bold">Multiplicative Inverse of $a$ modulo $m$</h2>
             <p className="text-sm text-zinc-600 dark:text-zinc-400">
               The modular inverse of $a$ modulo $m$ is an integer $x$ such that $(a \times x) \equiv 1 \pmod m$. It exists if and only if $\gcd(a, m) = 1$.
             </p>

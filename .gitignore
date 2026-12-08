@@ -12,6 +12,8 @@
 
 # testing
 /coverage
+/playwright-report/
+/test-results/
 
 # next.js
 /.next/
@@ -46,3 +48,5 @@ tscconfig.txt
 issues-audit.txt
 
 /.agents
+/.vscode
+/.kairo/

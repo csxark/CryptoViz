@@ -34,7 +34,7 @@ export default function HmacVisualizer({ currentStep, result }: HmacVisualizerPr
   }
 
   return (
-    <div className="flex flex-col gap-6 rounded-xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/40">
+    <div data-testid="hmac-execution-pipeline" className="flex flex-col gap-6 rounded-xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/40">
       <div className="flex items-center justify-between border-b border-zinc-100 pb-3 dark:border-zinc-800">
         <div>
           <h3 className="text-base font-bold text-zinc-900 dark:text-white flex items-center gap-2">
@@ -54,9 +54,9 @@ export default function HmacVisualizer({ currentStep, result }: HmacVisualizerPr
             
             {/* Stage 1: Key Prep */}
             <div className="flex flex-col items-center gap-2">
-              <div className="flex items-center gap-4 w-full justify-center">
+              <div className="flex items-center gap-3 w-full justify-center">
                 {/* Secret Key Input */}
-                <div className={`flex flex-col items-center justify-center p-2 rounded-lg border w-24 h-16 transition-all ${
+                <div className={`flex flex-col items-center justify-center p-2 rounded-lg border w-24 min-h-20 text-center leading-tight transition-all ${
                   isHighlighted([0])
                     ? 'border-teal-500 bg-teal-500/10 text-teal-700 dark:text-teal-400 shadow-md ring-1 ring-teal-400'
                     : 'border-zinc-200 bg-white text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950'
@@ -68,19 +68,19 @@ export default function HmacVisualizer({ currentStep, result }: HmacVisualizerPr
                 <ArrowRight className="h-4 w-4 text-zinc-300 dark:text-zinc-700" />
 
                 {/* Key Prep Function */}
-                <div className={`flex flex-col items-center justify-center p-2 rounded-lg border w-28 h-16 text-center transition-all ${
+                <div className={`flex flex-col items-center justify-center p-2 rounded-lg border w-32 min-h-20 text-center leading-tight transition-all ${
                   isHighlighted([0])
                     ? 'border-teal-500 bg-teal-500/10 text-teal-700 dark:text-teal-400 shadow-md ring-1 ring-teal-400'
                     : 'border-zinc-200 bg-white text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950'
                 }`}>
-                  <span className="font-semibold block">Key Preparation</span>
-                  <span className="opacity-60 mt-0.5">Pad or Hash</span>
+                  <span className="font-semibold block whitespace-normal">Key Preparation</span>
+                  <span className="opacity-60 mt-1 block whitespace-normal">Pad or Hash</span>
                 </div>
 
                 <ArrowRight className="h-4 w-4 text-zinc-300 dark:text-zinc-700" />
 
                 {/* Prepared Key */}
-                <div className={`flex flex-col items-center justify-center p-2 rounded-lg border w-24 h-16 transition-all ${
+                <div className={`flex flex-col items-center justify-center p-2 rounded-lg border w-24 min-h-20 text-center leading-tight transition-all ${
                   isHighlighted([0, 1, 3])
                     ? 'border-teal-500 bg-teal-500/10 text-teal-700 dark:text-teal-400 shadow-md ring-1 ring-teal-400'
                     : 'border-zinc-200 bg-white text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950'

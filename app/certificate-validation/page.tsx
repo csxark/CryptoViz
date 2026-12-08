@@ -4,7 +4,7 @@ import { buildPageMetadata } from '@/lib/seo/site';
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/certificate-validation/",
-  title: "X.509 Certificate Chain & PKI Validation Visualizer | CryptoViz",
+  title: "X.509 Certificate Chain Validation | CryptoViz",
   description: "Explore how X.509 digital certificates are chained, verified by digital signatures, checked for revocation, and anchored to a trusted Certificate Authority.",
 });
 

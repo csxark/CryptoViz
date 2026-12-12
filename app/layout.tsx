@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { LanguageProvider } from "@/lib/i18n/context";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next"
+import { GoogleTagScripts } from "@/components/analytics/GoogleTagScripts";
 import "./globals.css";
 import ServiceWorkerIntegrity from "@/components/offline/ServiceWorkerIntegrity";
 
@@ -83,6 +84,7 @@ export default function RootLayout({
         "@id": `${SITE_URL}/#website`,
         "url": `${SITE_URL}/`,
         "name": SITE_NAME,
+        "inLanguage": "en",
         "publisher": { "@id": `${SITE_URL}/#organization` },
       },
       {
@@ -148,6 +150,7 @@ export default function RootLayout({
         </LanguageProvider>
         <Analytics />
         <SpeedInsights />
+        <GoogleTagScripts />
       </body>
     </html>
   );

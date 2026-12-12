@@ -43,8 +43,8 @@ describe('Centralized Enforced Security Headers (#1331)', () => {
     const scriptSrc = directives.find((d: string) => d.startsWith('script-src '))
     const scriptSrcElem = directives.find((d: string) => d.startsWith('script-src-elem '))
 
-    expect(scriptSrc).toBe("script-src 'self' 'unsafe-inline'")
-    expect(scriptSrcElem).toBe("script-src-elem 'self' 'unsafe-inline'")
+    expect(scriptSrc).toBe("script-src 'self' 'unsafe-inline' https://www.googletagmanager.com")
+    expect(scriptSrcElem).toBe("script-src-elem 'self' 'unsafe-inline' https://www.googletagmanager.com")
     expect(cspHeader).not.toContain("'unsafe-eval'")
   })
 
@@ -89,6 +89,6 @@ describe('Centralized Enforced Security Headers (#1331)', () => {
 
     expect(connectSrc).toBeDefined()
     expect(connectSrc).not.toContain('*')
-    expect(connectSrc).toBe("connect-src 'self' https://api.github.com https://vercel-insights.com https://va.vercel-scripts.com https://supabase.co")
+    expect(connectSrc).toBe("connect-src 'self' https://api.github.com https://vercel-insights.com https://va.vercel-scripts.com https://supabase.co https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com")
   })
 })

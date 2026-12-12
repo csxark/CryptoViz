@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Centralized Single Enforced Security Headers and Content Security Policy (CSP) Module.
  * Primary source of truth for CryptoViz security policy (#1331).
  */
@@ -34,8 +34,8 @@ export const PRODUCTION_CSP_DIRECTIVES: CspDirectives = {
   // for RSC flight payloads and Suspense streaming ($RC) without a nonce server.
   // `script-src-elem` overrides `script-src` for <script> elements in CSP Level 3;
   // both require 'self' + 'unsafe-inline' while prohibiting 'unsafe-eval' and wildcards.
-  'script-src': ["'self'", "'unsafe-inline'"],
-  'script-src-elem': ["'self'", "'unsafe-inline'"],
+  'script-src': ["'self'", "'unsafe-inline'", 'https://www.googletagmanager.com'],
+  'script-src-elem': ["'self'", "'unsafe-inline'", 'https://www.googletagmanager.com'],
   'style-src': ["'self'", "'unsafe-inline'"],
   'img-src': [
     "'self'",
@@ -44,6 +44,8 @@ export const PRODUCTION_CSP_DIRECTIVES: CspDirectives = {
     'https://avatars.githubusercontent.com',
     'https://github.githubassets.com',
     'https://images.unsplash.com',
+    'https://www.googletagmanager.com',
+    'https://www.google-analytics.com',
   ],
   'font-src': ["'self'", 'data:'],
   'connect-src': [
@@ -52,6 +54,10 @@ export const PRODUCTION_CSP_DIRECTIVES: CspDirectives = {
     'https://vercel-insights.com',
     'https://va.vercel-scripts.com',
     'https://supabase.co',
+    'https://www.googletagmanager.com',
+    'https://www.google-analytics.com',
+    'https://analytics.google.com',
+    'https://region1.google-analytics.com',
   ],
   'worker-src': ["'self'", 'blob:'],
   'frame-src': ["'self'", 'https://www.youtube-nocookie.com'],

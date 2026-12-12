@@ -54,6 +54,47 @@ function extractAttr(html, regex) {
   return match ? match[1] : null;
 }
 
+function resolveExportedTarget(url) {
+  let pathname;
+
+  try {
+    pathname = decodeURIComponent(url.pathname);
+  } catch {
+    return null;
+  }
+
+  if (!pathname.startsWith('/')) {
+    return null;
+  }
+
+  const outputRoot = path.resolve(OUT_DIR);
+  const resolvedPath = path.resolve(outputRoot, `.${pathname}`);
+
+  if (
+    resolvedPath !== outputRoot &&
+    !resolvedPath.startsWith(`${outputRoot}${path.sep}`)
+  ) {
+    return null;
+  }
+
+  const candidates = pathname.endsWith('/')
+    ? [path.join(resolvedPath, 'index.html')]
+    : [
+        resolvedPath,
+        path.join(resolvedPath, 'index.html'),
+      ];
+
+  return (
+    candidates.find((candidate) => {
+      try {
+        return fs.statSync(candidate).isFile();
+      } catch {
+        return false;
+      }
+    }) ?? null
+  );
+}
+
 assert.ok(fs.existsSync(OUT_DIR), `Missing static export directory: ${OUT_DIR}`);
 
 // 1. Verify robots.txt
@@ -62,6 +103,17 @@ assert.ok(fs.existsSync(robotsPath), 'out/robots.txt missing');
 const robots = fs.readFileSync(robotsPath, 'utf8');
 assert.ok(robots.includes(`Sitemap: ${SITE_URL}/sitemap.xml`), 'robots.txt sitemap mismatch');
 assert.ok(!robots.includes('cryptoviz.app'), 'robots.txt references old domain');
+assert.match(
+  robots,
+  /^User-agent:\s*\*$/im,
+  'robots.txt missing wildcard user-agent',
+);
+
+assert.match(
+  robots,
+  /^Allow:\s*\/\s*$/im,
+  'robots.txt must allow public crawling',
+);
 
 // 2. Verify image & icon assets
 const ogBanner = path.join(OUT_DIR, 'assets/og-sharing-banner.png');
@@ -95,11 +147,76 @@ for (const loc of locs) {
   assert.ok(fs.existsSync(htmlTarget), `Sitemap URL missing built HTML: ${htmlTarget}`);
 }
 
+// 3.1. Verify llms.txt
+const llmsPath = path.join(OUT_DIR, 'llms.txt');
+
+assert.ok(fs.existsSync(llmsPath), 'out/llms.txt missing');
+
+const llmsText = fs.readFileSync(llmsPath, 'utf8');
+
+assert.ok(
+  llmsText.trim().startsWith('# CryptoViz'),
+  'llms.txt must start with the CryptoViz heading',
+);
+
+assert.ok(
+  llmsText.length > 250,
+  'llms.txt is unexpectedly small',
+);
+
+const sitemapLocSet = new Set(locs);
+
+const llmsUrls = [
+  ...llmsText.matchAll(/https:\/\/www\.cryptovizapp\.xyz\/[^\s)]*/g),
+].map(([url]) => url.replace(/[.,;]+$/, ''));
+
+assert.ok(
+  llmsUrls.length >= 10,
+  `Expected at least 10 curated URLs in llms.txt, found ${llmsUrls.length}`,
+);
+
+assert.equal(
+  new Set(llmsUrls).size,
+  llmsUrls.length,
+  'Duplicate URLs found in llms.txt',
+);
+
+assert.ok(
+  llmsUrls.includes(`${SITE_URL}/`),
+  'llms.txt must reference the homepage',
+);
+
+for (const link of llmsUrls) {
+  const parsedUrl = new URL(link);
+
+  assert.equal(
+    parsedUrl.origin,
+    SITE_URL,
+    `Non-canonical URL found in llms.txt: ${link}`,
+  );
+
+  assert.ok(
+    parsedUrl.pathname.endsWith('/'),
+    `llms.txt URL missing trailing slash: ${link}`,
+  );
+
+  assert.ok(
+    sitemapLocSet.has(parsedUrl.href),
+    `llms.txt references a URL missing from sitemap.xml: ${link}`,
+  );
+}
+
 // 4. Verify all exported HTML pages
 const htmlFiles = walkHtml(OUT_DIR);
 const seenIndexableTitles = new Map();
 const seenIndexableDescriptions = new Map();
 const indexableChecked = [];
+
+let jsonLdBlocksChecked = 0;
+let internalLinksChecked = 0;
+
+const CANONICAL_HOSTNAME = new URL(SITE_URL).hostname.toLowerCase();
+const APEX_HOSTNAME = CANONICAL_HOSTNAME.replace(/^www\./, '');
 
 for (const file of htmlFiles) {
   const route = routeFromHtml(file);
@@ -109,6 +226,122 @@ for (const file of htmlFiles) {
 
   const html = fs.readFileSync(file, 'utf8');
   assert.ok(!html.includes('https://cryptoviz.app'), `Old domain leaked in ${route}`);
+
+  // 4.1. Validate every JSON-LD block
+  const jsonLdBlocks = [
+    ...html.matchAll(
+      /<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi,
+    ),
+  ];
+
+  const parsedJsonLd = [];
+
+  for (const [, jsonText] of jsonLdBlocks) {
+    try {
+      parsedJsonLd.push(JSON.parse(jsonText));
+    } catch (error) {
+      throw new Error(
+        `Invalid JSON-LD in ${route}: ${error instanceof Error ? error.message : String(error)}`,
+      );
+    }
+
+    jsonLdBlocksChecked += 1;
+  }
+
+  // The homepage must retain the existing core structured-data types.
+  if (route === '/') {
+    const nodes = parsedJsonLd.flatMap((item) =>
+      Array.isArray(item['@graph'])
+        ? item['@graph']
+        : [item],
+    );
+
+    const schemaTypes = new Set(
+      nodes.flatMap((node) =>
+        Array.isArray(node['@type'])
+          ? node['@type']
+          : [node['@type']],
+      ),
+    );
+
+    for (const requiredType of [
+      'Organization',
+      'WebSite',
+      'SoftwareApplication',
+    ]) {
+      assert.ok(
+        schemaTypes.has(requiredType),
+        `Homepage JSON-LD missing ${requiredType} schema`,
+      );
+    }
+  }
+
+  // 4.2. Validate same-site internal links across exported HTML.
+  const anchors = [
+    ...html.matchAll(
+      /<a\b[^>]*\bhref=(?:"([^"]*)"|'([^']*)')[^>]*>/gi,
+    ),
+  ];
+
+  for (const anchor of anchors) {
+    const rawHref = (anchor[1] ?? anchor[2] ?? '')
+      .replace(/&amp;/g, '&')
+      .trim();
+
+    if (
+      !rawHref ||
+      rawHref.startsWith('#') ||
+      /^(?:mailto:|tel:|javascript:|data:)/i.test(rawHref)
+    ) {
+      continue;
+    }
+
+    let targetUrl;
+
+    try {
+      targetUrl = new URL(rawHref, `${SITE_URL}${route}`);
+    } catch {
+      throw new Error(`Malformed link in ${route}: ${rawHref}`);
+    }
+
+    if (
+      targetUrl.protocol !== 'http:' &&
+      targetUrl.protocol !== 'https:'
+    ) {
+      continue;
+    }
+
+    const targetHostname = targetUrl.hostname.toLowerCase();
+
+    // Ignore external websites.
+    if (
+      targetHostname !== CANONICAL_HOSTNAME &&
+      targetHostname !== APEX_HOSTNAME
+    ) {
+      continue;
+    }
+
+    assert.equal(
+      targetHostname,
+      CANONICAL_HOSTNAME,
+      `Internal link uses non-canonical hostname in ${route}: ${rawHref}`,
+    );
+
+    assert.equal(
+      targetUrl.protocol,
+      'https:',
+      `Internal link must use HTTPS in ${route}: ${rawHref}`,
+    );
+
+    const targetFile = resolveExportedTarget(targetUrl);
+
+    assert.ok(
+      targetFile,
+      `Broken internal link in ${route}: ${rawHref} -> ${targetUrl.pathname}`,
+    );
+
+    internalLinksChecked += 1;
+  }
 
   const title = extractAttr(html, /<title>([^<]+)<\/title>/);
   const desc = extractAttr(html, /<meta\s+name="description"\s+content="([^"]*)"/);
@@ -189,6 +422,16 @@ for (const route of ['/benchmark/', '/compare/', '/challenge/']) {
   assert.ok(links.length >= 15, `Too few crawlable links (${links.length}) in ${route}`);
 }
 
+assert.ok(
+  jsonLdBlocksChecked > 0,
+  'No valid JSON-LD blocks were found in exported HTML',
+);
+
+assert.ok(
+  internalLinksChecked > 0,
+  'No same-site internal links were checked',
+);
+
 assert.equal(
   locs.length,
   indexableChecked.length,
@@ -196,5 +439,5 @@ assert.equal(
 );
 
 console.log(
-  `✅ SEO static export verification passed across ${indexableChecked.length} unique indexable HTML routes, ${locs.length} sitemap URLs, and 0 errors.`,
+  `✅ SEO static export verification passed: ${indexableChecked.length} unique indexable HTML routes, ${locs.length} sitemap URLs, ${llmsUrls.length} llms.txt URLs, ${internalLinksChecked} internal links, ${jsonLdBlocksChecked} valid JSON-LD blocks, and 0 errors.`,
 );

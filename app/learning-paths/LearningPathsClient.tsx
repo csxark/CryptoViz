@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { BookOpen, Search, Sparkles, Award, Network, LayoutList } from 'lucide-react'
 import { LEARNING_PATHS } from '@/lib/learning-paths/data'
 import { useLearningPath } from '@/hooks/useLearningPath'
@@ -64,6 +65,15 @@ export default function LearningPathsPage() {
             <p className="text-base sm:text-lg text-slate-400 max-w-3xl leading-relaxed">
               Step-by-step cryptographic paths designed for all experience levels. Explore concepts, test your knowledge with interactive quizzes, and launch live visualizers.
             </p>
+
+            <div>
+              <Link
+                href="/visualizer/"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-400 underline decoration-cyan-500/40 underline-offset-4 transition-colors hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              >
+                Explore interactive cryptography visualizers →
+              </Link>
+            </div>
           </div>
 
           {/* View Switcher Toggle */}

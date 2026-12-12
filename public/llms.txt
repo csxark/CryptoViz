@@ -1,0 +1,38 @@
+
+# CryptoViz
+
+> CryptoViz is an interactive cryptography learning platform for students, developers, and security enthusiasts. Explore encryption, hashing, key exchange, cryptographic algorithms, protocols, and security concepts through browser-based visualizations and educational tools.
+
+CryptoViz is a cryptography education and visualization platform, not a cryptocurrency market-data dashboard.
+
+## Start Here
+
+- [Homepage](https://www.cryptovizapp.xyz/): Platform overview and learning entry points.
+- [Visualizers](https://www.cryptovizapp.xyz/visualizer/): Interactive cipher and cryptographic algorithm demonstrations.
+- [Learning Paths](https://www.cryptovizapp.xyz/learning-paths/): Structured cryptography education.
+- [Glossary](https://www.cryptovizapp.xyz/glossary/): Cryptography definitions and terminology.
+- [Timeline](https://www.cryptovizapp.xyz/timeline/): Historical evolution of cryptography.
+
+## Interactive Cryptography Tools
+
+- [Algorithm Comparison](https://www.cryptovizapp.xyz/compare/): Compare cryptographic algorithms.
+- [Algorithm Advisor](https://www.cryptovizapp.xyz/advisor/): Explore algorithm choices by use case.
+- [Performance Benchmark](https://www.cryptovizapp.xyz/benchmark/): Browser-based algorithm benchmarking.
+- [Attack Simulators](https://www.cryptovizapp.xyz/attacks/): Educational cryptographic attack simulations.
+- [Protocol Explorer](https://www.cryptovizapp.xyz/protocols/): Explore modern cryptographic protocols.
+- [Compatibility Matrix](https://www.cryptovizapp.xyz/matrix/): Compare cryptographic algorithm properties.
+
+## Documentation and Research
+
+- [Documentation](https://www.cryptovizapp.xyz/docs/): Technical documentation and educational guides.
+- [Case Studies](https://www.cryptovizapp.xyz/case-studies/): Real-world cryptographic failures and security incidents.
+- [Resources](https://www.cryptovizapp.xyz/resources/): Books, academic papers, RFCs, and security standards.
+- [Architecture Guide](https://www.cryptovizapp.xyz/docs/architecture/): Application and cryptographic execution architecture.
+- [Visualization Development Guide](https://www.cryptovizapp.xyz/docs/visualization-development-guide/): Educational visualization development practices.
+
+## Individual Visualizers
+
+- [Caesar Cipher](https://www.cryptovizapp.xyz/visualizer/caesar/)
+- [AES](https://www.cryptovizapp.xyz/visualizer/aes/)
+- [RSA](https://www.cryptovizapp.xyz/visualizer/rsa/)
+- [TLS 1.3 Handshake](https://www.cryptovizapp.xyz/visualizer/tls13-handshake/)

@@ -90,8 +90,10 @@ export default function GlobalSearch() {
   if (!isOpen) {
     return (
       <button
+        type="button"
         onClick={() => setIsOpen(true)}
-        className="flex items-center gap-2 px-3 py-2 rounded-lg border border-zinc-200 bg-white text-sm text-zinc-600 hover:border-zinc-300 hover:bg-zinc-50 transition-colors dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-600 dark:hover:bg-zinc-800"
+        aria-label="Search"
+        className="flex h-9 w-9 items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-white text-sm text-zinc-600 transition-colors hover:border-zinc-300 hover:bg-zinc-50 sm:h-10 sm:w-auto sm:px-3 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-600 dark:hover:bg-zinc-800"
       >
         <Search className="w-4 h-4" />
         <span className="hidden sm:inline">Search</span>
@@ -103,7 +105,7 @@ export default function GlobalSearch() {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-24 sm:pt-32 px-4">
+    <div className="fixed inset-0 z-50 flex items-start justify-center px-3 pt-16 sm:px-4 sm:pt-32">
       {/* Backdrop */}
       <div
         className="fixed inset-0 bg-black/50 backdrop-blur-sm"
@@ -125,9 +127,11 @@ export default function GlobalSearch() {
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Search documentation, glossary, resources, and visualizers..."
-            className="flex-1 bg-transparent outline-none text-zinc-900 dark:text-white placeholder:text-zinc-400"
+            className="min-w-0 flex-1 bg-transparent text-sm text-zinc-900 outline-none placeholder:text-zinc-400 sm:text-base dark:text-white"
           />
           <button
+            type="button"
+            aria-label="Close search"
             onClick={() => setIsOpen(false)}
             className="p-1 rounded hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
           >

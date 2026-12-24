@@ -50,6 +50,28 @@ const KEYLESS_CIPHERS = [
   "bloom-filter",
 ] as const;
 
+function getErrorFixHint(message: string): string {
+  if (/key is required|missing key|empty key/i.test(message)) {
+    return "Enter a valid key in the Cryptographic Key / Shift field, then run the computation again.";
+  }
+  if (/invert|determinant|coprime|gcd/i.test(message)) {
+    return "Choose a key whose value or matrix is invertible under the cipher's modulus (try a different keyword or shift).";
+  }
+  if (/key length|4-letter|must be \d+|\bbits?\b|\bbytes?\b/i.test(message)) {
+    return "Adjust your key length or format to match the cipher's requirements shown in the key field.";
+  }
+  if (/hex/i.test(message)) {
+    return "Check that hexadecimal values contain only 0–9 and A–F characters with even length, or turn off Hex Input for plain text.";
+  }
+  if (/plaintext|input.*required|empty input|message.*required/i.test(message)) {
+    return "Enter text in the Plaintext / Input Message field before running the computation.";
+  }
+  if (/decrypt|padding|auth|tag|ciphertext|base64/i.test(message)) {
+    return "Verify that the ciphertext matches the key, mode, padding, and input format used during encryption.";
+  }
+  return "Review your input message, key, and options, then run the computation again.";
+}
+
 export default function CipherLayout({ cipher }: CipherLayoutProps) {
   const [input, setInput] = useState(cipher.defaultInput);
   const [key, setKey] = useState(cipher.defaultKey);
@@ -148,6 +170,9 @@ export default function CipherLayout({ cipher }: CipherLayoutProps) {
     }
   }, []);
 
+  const activeError = error || workerError;
+  const errorFixHint = activeError ? getErrorFixHint(activeError) : null;
+
   const provenance = resolveProvenance(
     result?.metadata?.provenance ??
       (cipher.id === "dh" || (cipher.id === "rsa" && demoMode)
@@ -191,6 +216,22 @@ export default function CipherLayout({ cipher }: CipherLayoutProps) {
         </div>
       ) : null}
 
+      {activeError && (
+        <div
+          role="alert"
+          aria-live="polite"
+          className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800 dark:border-red-900/60 dark:bg-red-950/30 dark:text-red-300"
+        >
+          <p className="font-semibold">Execution Error</p>
+          <p className="mt-1">{activeError}</p>
+          {errorFixHint && (
+            <p className="mt-1.5 text-xs text-red-700 dark:text-red-300/90">
+              How to fix: {errorFixHint}
+            </p>
+          )}
+        </div>
+      )}
+
       <div className="grid grid-cols-1 items-start gap-5 md:gap-6 lg:grid-cols-12 lg:gap-8">
         <div className="flex flex-col gap-6 lg:col-span-5">
           <CipherInputPanel
@@ -222,18 +263,6 @@ export default function CipherLayout({ cipher }: CipherLayoutProps) {
             onPaddingChange={setPadding}
             onRun={() => void run()}
           />
-          {(error || workerError) && (
-            <div
-              role="alert"
-              aria-live="polite"
-              className="rounded-xl border border-red-100 bg-red-50 p-4 text-xs text-red-700 dark:border-red-950/40 dark:bg-red-950/10 dark:text-red-400"
-            >
-              <strong>Execution Error</strong>
-              <p className="mt-1">
-                {error || workerError || "Unknown error"}
-              </p>
-            </div>
-          )}
         </div>
 
         <div className="flex flex-col gap-6 lg:col-span-7">
@@ -270,7 +299,11 @@ export default function CipherLayout({ cipher }: CipherLayoutProps) {
           {activeTab === "result" && (
             <>
               <section
-                className="rounded-xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/40"
+                className={`rounded-xl border p-5 shadow-sm ${
+                  !loading && activeError
+                    ? "border-red-200 bg-red-50/60 dark:border-red-900/60 dark:bg-red-950/20"
+                    : "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/40"
+                }`}
                 aria-label="Cipher result"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -279,9 +312,24 @@ export default function CipherLayout({ cipher }: CipherLayoutProps) {
                   </span>
                   <DataProvenanceBadge provenance={provenance} />
                 </div>
-                <div className="mt-2 min-h-[48px] overflow-x-auto rounded-lg bg-zinc-50 p-3 font-mono text-sm break-all dark:bg-zinc-950/40">
+                <div
+                  className={`mt-2 min-h-[48px] overflow-x-auto rounded-lg p-3 text-sm break-all ${
+                    !loading && activeError
+                      ? "border border-red-200 bg-white/80 font-sans text-red-800 dark:border-red-900/50 dark:bg-zinc-950/50 dark:text-red-300"
+                      : "bg-zinc-50 font-mono dark:bg-zinc-950/40"
+                  }`}
+                >
                   {loading ? (
                     "Computing..."
+                  ) : activeError ? (
+                    <div className="space-y-1">
+                      <p className="font-semibold">{activeError}</p>
+                      {errorFixHint && (
+                        <p className="text-xs text-red-700 dark:text-red-300/90">
+                          How to fix: {errorFixHint}
+                        </p>
+                      )}
+                    </div>
                   ) : result ? (
                     result.output
                   ) : (
@@ -289,26 +337,6 @@ export default function CipherLayout({ cipher }: CipherLayoutProps) {
                   )}
                 </div>
               </section>
-
-              <TraceTransferControls
-                cipherId={cipher.id}
-                direction={direction}
-                input={input}
-                cipherKey={key}
-                options={options}
-                result={result}
-                onImport={handleTraceImport}
-              />
-
-              <CipherVisualizerHost
-                cipherId={cipher.id}
-                result={result}
-                currentStep={currentStep}
-                input={input}
-                cipherKey={key}
-                options={options}
-                onStepChange={handleStepChange}
-              />
 
               {result?.steps?.length ? (
                 <section aria-label="Step-by-step trace" className="flex flex-col gap-4">
@@ -332,12 +360,13 @@ export default function CipherLayout({ cipher }: CipherLayoutProps) {
                   </div>
 
                   <StepAnimator
-steps={result.steps}
-stepMetadata={
-  "stepMetadata" in result
-    ? result.stepMetadata as any
-    : undefined
-}                    currentStep={currentStep}
+                    steps={result.steps}
+                    stepMetadata={
+                      "stepMetadata" in result
+                        ? (result.stepMetadata as any)
+                        : undefined
+                    }
+                    currentStep={currentStep}
                     onStepChange={handleStepChange}
                     speed={animationSpeed}
                     onSpeedChange={setAnimationSpeed}
@@ -345,6 +374,16 @@ stepMetadata={
                   />
                 </section>
               ) : null}
+
+              <CipherVisualizerHost
+                cipherId={cipher.id}
+                result={result}
+                currentStep={currentStep}
+                input={input}
+                cipherKey={key}
+                options={options}
+                onStepChange={handleStepChange}
+              />
             </>
           )}
 
@@ -361,7 +400,34 @@ stepMetadata={
           )}
         </div>
       </div>
+
       <WhereIsThisUsed cipherId={cipher.id} />
+
+      <section
+        aria-labelledby="trace-transfer-heading"
+        className="mt-4 space-y-3 border-t border-zinc-200 pt-6 dark:border-zinc-800"
+      >
+        <div>
+          <h2
+            id="trace-transfer-heading"
+            className="text-sm font-semibold text-zinc-900 dark:text-zinc-100"
+          >
+            Trace Export &amp; Import
+          </h2>
+          <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+            Optional tool for saving or replaying a computation trace locally.
+          </p>
+        </div>
+        <TraceTransferControls
+          cipherId={cipher.id}
+          direction={direction}
+          input={input}
+          cipherKey={key}
+          options={options}
+          result={result}
+          onImport={handleTraceImport}
+        />
+      </section>
     </div>
   );
 }

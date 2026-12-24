@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import React from 'react';
+import AttackPlaygroundLayout from '@/components/attacks/AttackPlaygroundLayout';
 
 export const metadata: Metadata = {
   title: "Cryptographic Attack Simulators & Cryptanalysis Lab | CryptoViz",
@@ -7,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function AttacksLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return <AttackPlaygroundLayout>{children}</AttackPlaygroundLayout>;
 }

@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import BruteForceSimulator from "../../../components/attacks/BruteForceSimulator";
-import Navbar from "../../../components/layout/Navbar";
-import Footer from "../../../components/layout/footer";
 import { buildPageMetadata } from '@/lib/seo/site';
 
 export const metadata: Metadata = buildPageMetadata({
@@ -12,12 +10,8 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function BruteForcePage() {
   return (
-    <div className="flex min-h-screen flex-col bg-slate-950">
-      <Navbar />
-      <div className="flex-1">
-        <BruteForceSimulator />
-      </div>
-      <Footer />
+    <div className="bg-slate-950">
+      <BruteForceSimulator />
     </div>
   );
 }

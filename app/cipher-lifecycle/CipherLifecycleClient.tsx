@@ -199,6 +199,7 @@ CIPHER LIFECYCLE & SECURITY STATUS            </div>
                   <div className="mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-800/60 flex items-center justify-end">
                     <Link
                       href={`/visualizer/${cipher.id}/`}
+                      prefetch={false}
                       className="inline-flex items-center gap-1 text-xs font-bold text-teal-600 dark:text-teal-400 hover:underline"
                     >
                       Open Visualizer

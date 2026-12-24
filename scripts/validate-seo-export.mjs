@@ -20,13 +20,13 @@ const titleAuditPaths = new Set([
 const descriptionAuditPaths = new Set([
   '/advisor/', '/attacks/', '/bloom-filter/', '/cipher-identifier/', '/cipher-sandbox/',
   '/collections/', '/cryptanalysis/sbox/', '/emv/', '/fpe-playground/', '/modes/',
-  '/modular-arithmetic/', '/pipeline/', '/rainbow-table/', '/sbox/', '/timeline/',
+  '/modular-arithmetic/', '/rainbow-table/', '/sbox/', '/timeline/',
 ]);
 const headingAuditPaths = new Set([
   '/', '/attacks/', '/benchmark/', '/drbg-visualizer/', '/ecc-playground/', '/emv/',
   '/encoding-errors/', '/finite-field/', '/fpe-playground/', '/hash-collision/',
   '/homomorphic/', '/learning-paths/', '/modular-arithmetic/', '/myth-busters/',
-  '/pipeline/', '/resources/', '/timeline/',
+  '/resources/', '/timeline/',
 ]);
 const titleOwners = new Map();
 const failures = [];

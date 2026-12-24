@@ -41,7 +41,8 @@ export default function LanguageSelector() {
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="flex h-9 items-center gap-1.5 rounded-lg border border-zinc-200 bg-white/50 px-2.5 text-xs font-medium text-zinc-700 transition-all duration-200 hover:bg-zinc-100 hover:text-zinc-900 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-1 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
+        aria-label="Select language"
+        className="flex h-9 items-center gap-1 rounded-xl border border-zinc-200 bg-white/50 px-2 text-xs font-medium text-zinc-700 transition-all duration-200 hover:bg-zinc-100 hover:text-zinc-900 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-1 sm:h-10 sm:gap-1.5 sm:px-2.5 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
         aria-haspopup="listbox"
         aria-expanded={isOpen}
       >

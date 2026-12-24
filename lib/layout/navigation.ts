@@ -25,7 +25,7 @@ export const NAVIGATION_CONFIG: NavigationCategory[] = [
       { name: 'Learning Paths', href: '/learning-paths' },
       {
         name: 'Cipher Lifecycle',
-        href: '/cipher-lifecycle',
+        href: '/cipher-lifecycle/',
         translationKey: 'nav.lifecycle',
       },
       { name: 'Docs & Guides', href: '/docs' },
@@ -69,7 +69,6 @@ export const NAVIGATION_CONFIG: NavigationCategory[] = [
         translationKey: 'nav.cipherSandbox',
       },
       { name: 'Attack Simulators', href: '/attacks' },
-      { name: 'Cipher Pipeline', href: '/pipeline' },
       { name: 'OpenPGP Explorer', href: '/openpgp' },
       {
         name: 'Challenge',
@@ -151,21 +150,6 @@ export const NAVIGATION_CONFIG: NavigationCategory[] = [
         name: 'Resources',
         href: '/resources',
         translationKey: 'nav.resources',
-      },
-      {
-        name: 'Integration Tests',
-        href: '/tests/integration',
-        devOnly: true,
-      },
-      {
-        name: 'Snapshot Tests',
-        href: '/tests/snapshots',
-        devOnly: true,
-      },
-      {
-        name: 'Worker Tests',
-        href: '/tests/worker',
-        devOnly: true,
       },
       {
         name: 'Benchmark History',

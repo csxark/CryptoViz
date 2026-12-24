@@ -34,7 +34,6 @@ const INDEXABLE_STATIC_ROUTES: StaticSitemapEntry[] = [
   { path: '/matrix/', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/reference/', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/resources/', changeFrequency: 'monthly', priority: 0.8 },
-  { path: '/pipeline/', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/cipher-sandbox/', changeFrequency: 'monthly', priority: 0.8 },
 
   // Educational & conceptual visualizers

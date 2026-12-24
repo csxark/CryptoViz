@@ -21,12 +21,12 @@ export default function WorkspaceHeader({ activeCipherId }: WorkspaceHeaderProps
   const challengeHref = activeCipherId ? `/challenge?cipher=${activeCipherId}` : '/challenge'
 
   return (
-    <header className="border-b border-zinc-200 bg-white/50 p-4 dark:border-zinc-800 dark:bg-zinc-900/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4 sticky top-[88px] z-40 backdrop-blur-md">
-      <div>
-        <p className="text-sm font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+    <header className="flex flex-col justify-between gap-3 border-b border-zinc-200 bg-white/95 px-3 py-3 backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-950/95 sm:px-4 sm:py-4 md:sticky md:top-16 md:z-20 lg:flex-row lg:items-center">
+      <div className="min-w-0">
+        <p className="text-xs font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400 sm:text-sm">
           Workspace
         </p>
-        <h2 className="text-xl font-bold text-zinc-900 dark:text-white">
+        <h2 className="truncate text-lg font-bold text-zinc-900 dark:text-white sm:text-xl">
           {cipher ? cipher.name : 'Crypto Workspace'}
         </h2>
       </div>
@@ -34,8 +34,8 @@ export default function WorkspaceHeader({ activeCipherId }: WorkspaceHeaderProps
       <div className="flex flex-wrap items-center gap-2">
         <Link
           href={compareHref}
-          className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors border ${
-            pathname.startsWith('/compare')
+          className={`whitespace-nowrap rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors sm:px-3 sm:text-sm ${
+            pathname?.startsWith('/compare')
               ? 'bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-900/50'
               : 'bg-white text-zinc-700 border-zinc-200 hover:bg-zinc-50 dark:bg-zinc-900 dark:text-zinc-300 dark:border-zinc-800 dark:hover:bg-zinc-800'
           }`}
@@ -44,8 +44,8 @@ export default function WorkspaceHeader({ activeCipherId }: WorkspaceHeaderProps
         </Link>
         <Link
           href={benchmarkHref}
-          className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors border ${
-            pathname.startsWith('/benchmark')
+          className={`whitespace-nowrap rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors sm:px-3 sm:text-sm ${
+            pathname?.startsWith('/benchmark')
               ? 'bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-900/50'
               : 'bg-white text-zinc-700 border-zinc-200 hover:bg-zinc-50 dark:bg-zinc-900 dark:text-zinc-300 dark:border-zinc-800 dark:hover:bg-zinc-800'
           }`}
@@ -54,8 +54,8 @@ export default function WorkspaceHeader({ activeCipherId }: WorkspaceHeaderProps
         </Link>
         <Link
           href={challengeHref}
-          className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors border ${
-            pathname.startsWith('/challenge')
+          className={`whitespace-nowrap rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors sm:px-3 sm:text-sm ${
+            pathname?.startsWith('/challenge')
               ? 'bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-900/50'
               : 'bg-white text-zinc-700 border-zinc-200 hover:bg-zinc-50 dark:bg-zinc-900 dark:text-zinc-300 dark:border-zinc-800 dark:hover:bg-zinc-800'
           }`}

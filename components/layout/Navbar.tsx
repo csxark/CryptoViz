@@ -98,16 +98,16 @@ export default function Navbar() {
       role="navigation"
       aria-label="Main navigation"
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:px-6 lg:px-8">
         {/* Logo */}
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 shrink-0 items-center">
           <Link
             href="/"
-            className="group flex items-center gap-3 transition-transform duration-300 hover:scale-[1.02] active:scale-95"
+            className="group flex items-center gap-2 transition-transform duration-300 hover:scale-[1.02] active:scale-95 sm:gap-3"
           >
-            <div className="relative flex h-10 w-10 items-center justify-center rounded-2xl bg-teal-500/10 transition-colors duration-300 group-hover:bg-teal-500/20">
+            <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-500/10 transition-colors duration-300 group-hover:bg-teal-500/20 sm:h-10 sm:w-10 sm:rounded-2xl">
               <svg
-                className="h-6 w-6 text-teal-600 transition-transform duration-300 group-hover:rotate-12 dark:text-teal-400"
+                className="h-5 w-5 text-teal-600 transition-transform duration-300 group-hover:rotate-12 sm:h-6 sm:w-6 dark:text-teal-400"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2.2"
@@ -121,10 +121,10 @@ export default function Navbar() {
                 />
               </svg>
 
-              <div className="absolute inset-0 rounded-2xl bg-teal-500/20 blur-md opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+              <div className="absolute inset-0 rounded-xl bg-teal-500/20 blur-md opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:rounded-2xl" />
             </div>
 
-            <span className="font-sans text-xl font-bold tracking-tight text-zinc-900 dark:text-white">
+            <span className="whitespace-nowrap font-sans text-lg font-bold tracking-tight text-zinc-900 sm:text-xl dark:text-white">
               Crypto
               <span className="text-teal-600 dark:text-teal-400">
                 Viz
@@ -276,7 +276,7 @@ export default function Navbar() {
         </div>
 
         {/* Right Side */}
-        <div className="flex shrink-0 items-center gap-2 sm:gap-4">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
           <GlobalSearch />
 
           <LanguageSelector />
@@ -286,11 +286,11 @@ export default function Navbar() {
             aria-label="Toggle theme"
             className="
               flex
-              h-10
-              w-10
+              h-9
+              w-9
               items-center
               justify-center
-              rounded-2xl
+              rounded-xl
               border
               border-zinc-200
               bg-white
@@ -300,8 +300,8 @@ export default function Navbar() {
               hover:-translate-y-0.5
               hover:shadow-lg
               hover:shadow-teal-500/20
-              sm:h-12
-              sm:w-12
+              sm:h-10
+              sm:w-10
               dark:border-zinc-800
               dark:bg-zinc-900
             "
@@ -347,11 +347,11 @@ export default function Navbar() {
             aria-controls="mobile-menu"
             className="
               flex
-              h-10
-              w-10
+              h-9
+              w-9
               items-center
               justify-center
-              rounded-2xl
+              rounded-xl
               border
               border-zinc-200
               bg-white
@@ -361,8 +361,8 @@ export default function Navbar() {
               hover:-translate-y-0.5
               hover:shadow-lg
               hover:shadow-teal-500/20
-              sm:h-12
-              sm:w-12
+              sm:h-10
+              sm:w-10
               lg:hidden
               dark:border-zinc-800
               dark:bg-zinc-900
@@ -400,6 +400,9 @@ export default function Navbar() {
         <div
           id="mobile-menu"
           className="
+            max-h-[calc(100dvh-4rem)]
+            overflow-y-auto
+            overscroll-contain
             border-t
             border-zinc-200
             bg-white/95
@@ -409,7 +412,7 @@ export default function Navbar() {
             dark:bg-zinc-950/95
           "
         >
-          <div className="mx-auto flex max-w-7xl flex-col gap-2 px-6 py-6">
+          <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 sm:px-6 sm:py-6">
             {isDevelopment &&
               developerLinks.length > 0 && (
                 <div className="py-2">

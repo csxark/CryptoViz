@@ -385,7 +385,7 @@ export default function SubstitutionBreaker() {
       </section>
 
       {/* Sample Ciphertexts */}
-      <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm">
+      <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
         <h2 className="text-sm font-bold uppercase tracking-wider text-zinc-500">
           Quick Examples — Click to Load
         </h2>
@@ -414,7 +414,7 @@ export default function SubstitutionBreaker() {
         {/* Left Column: Input & Controls */}
         <div className="space-y-6">
           {/* Input Section */}
-          <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm">
+          <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
             <h2 className="text-2xl font-bold text-white">
               Ciphertext Input
             </h2>
@@ -485,7 +485,7 @@ export default function SubstitutionBreaker() {
           </section>
 
           {/* Algorithm Settings */}
-          <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm">
+          <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
             <h2 className="text-2xl font-bold text-white">
               Algorithm Settings
             </h2>
@@ -530,7 +530,7 @@ export default function SubstitutionBreaker() {
 
           {/* Convergence Chart */}
           {result && convergenceHistory.length > 1 && (
-            <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm">
+            <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
               <h2 className="text-2xl font-bold text-white">
                 Convergence History
               </h2>
@@ -571,7 +571,7 @@ export default function SubstitutionBreaker() {
         <div className="space-y-6">
           {/* Key Mapping */}
           {result && (
-            <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm">
+            <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
               <div className="flex items-center justify-between">
                 <h2 className="text-2xl font-bold text-white">
                   Decrypted Key Mapping
@@ -612,7 +612,7 @@ export default function SubstitutionBreaker() {
 
           {/* Full Decrypted Text */}
           {result && (
-            <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm">
+            <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
               <div className="flex items-center justify-between">
                 <h2 className="text-2xl font-bold text-white">
                   Best Decryption
@@ -645,7 +645,7 @@ export default function SubstitutionBreaker() {
 
           {/* All Candidates */}
           {result && result.candidates.length > 0 && (
-            <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm">
+            <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
               <h2 className="text-2xl font-bold text-white">
                 All Candidates ({result.candidates.length})
               </h2>
@@ -666,7 +666,7 @@ export default function SubstitutionBreaker() {
           )}
 
           {/* Educational Content */}
-          <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm">
+          <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
             <h2 className="text-2xl font-bold text-white">
               How Substitution Ciphers Work
             </h2>

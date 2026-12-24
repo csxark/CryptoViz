@@ -35,7 +35,7 @@ export default function AttackPlaygroundLayout({ children }: AttackPlaygroundLay
 
         <div className="w-full min-w-0 flex-1 min-h-[calc(100vh-4rem)] md:border-l md:border-slate-200 md:dark:border-slate-800/80">
           {activeAttack && (
-            <header className="flex flex-col justify-between gap-3 border-b border-slate-200 bg-white/95 px-4 py-3 backdrop-blur-md dark:border-slate-800/80 dark:bg-[#060816]/95 sm:px-6 md:sticky md:top-16 md:z-20 lg:flex-row lg:items-center">
+            <header className="flex flex-col justify-between gap-3 border-b border-slate-200 bg-white/95 px-4 py-3 dark:border-slate-800/80 dark:bg-[#060816]/95 sm:px-6 md:sticky md:top-16 md:z-20 lg:flex-row lg:items-center">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">

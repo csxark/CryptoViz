@@ -446,7 +446,7 @@ export default function MorseCodeVisualizer() {
       </section>
 
       {/* Sample Messages */}
-      <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm">
+      <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
         <h2 className="text-sm font-bold uppercase tracking-wider text-zinc-500">
           Quick Examples
         </h2>
@@ -475,7 +475,7 @@ export default function MorseCodeVisualizer() {
         {/* Left Column: Input & Controls */}
         <div className="space-y-6">
           {/* Mode Toggle & Input */}
-          <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm">
+          <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
             {/* Mode Toggle */}
             <div className="flex items-center gap-2 mb-4">
               <button
@@ -593,7 +593,7 @@ export default function MorseCodeVisualizer() {
           </section>
 
           {/* Timing Visual */}
-          <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm">
+          <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
             <h2 className="text-lg font-bold text-white">
               Farnsworth Timing
             </h2>
@@ -606,7 +606,7 @@ export default function MorseCodeVisualizer() {
           </section>
 
           {/* Reference Table */}
-          <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm">
+          <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
             <h2 className="text-lg font-bold text-white">
               Morse Code Reference
             </h2>
@@ -620,7 +620,7 @@ export default function MorseCodeVisualizer() {
         <div className="space-y-6">
           {/* Output */}
           {result && (
-            <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm">
+            <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
               <div className="flex items-center justify-between">
                 <h2 className="text-2xl font-bold text-white">
                   {mode === "encode" ? "Morse Code Output" : "Decoded Text"}
@@ -653,7 +653,7 @@ export default function MorseCodeVisualizer() {
 
           {/* Waveform */}
           {waveform && mode === "encode" && (
-            <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm">
+            <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
               <div className="flex items-center justify-between">
                 <h2 className="text-2xl font-bold text-white">
                   Signal Waveform
@@ -674,7 +674,7 @@ export default function MorseCodeVisualizer() {
 
           {/* Character Breakdown */}
           {result && (
-            <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm">
+            <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
               <h2 className="text-2xl font-bold text-white">
                 Character Breakdown
               </h2>
@@ -685,7 +685,7 @@ export default function MorseCodeVisualizer() {
           )}
 
           {/* Educational Content */}
-          <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm">
+          <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
             <h2 className="text-2xl font-bold text-white">
               About Morse Code
             </h2>

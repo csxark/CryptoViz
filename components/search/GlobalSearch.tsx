@@ -1,24 +1,61 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import Link from 'next/link'
 import { Search, X, FileText, Book, Video, Zap } from 'lucide-react'
-import { searchGlobal, groupResultsByCategory, getCategoryLabel, type SearchResult, type SearchResultCategory } from '../../lib/search/searchIndex'
+import type { SearchResult, SearchResultCategory } from '../../lib/search/searchIndex'
+
+type SearchIndexModule = typeof import('../../lib/search/searchIndex')
+
+const CATEGORY_LABELS: Record<SearchResultCategory, string> = {
+  visualizers: 'Visualizers',
+  documentation: 'Documentation',
+  glossary: 'Glossary',
+  resources: 'Resources',
+}
+
+function groupByCategory(results: SearchResult[]): Record<SearchResultCategory, SearchResult[]> {
+  const grouped: Record<SearchResultCategory, SearchResult[]> = {
+    visualizers: [],
+    documentation: [],
+    glossary: [],
+    resources: [],
+  }
+  for (const result of results) {
+    grouped[result.category].push(result)
+  }
+  return grouped
+}
+
+let searchModulePromise: Promise<SearchIndexModule> | null = null
+function loadSearchModule(): Promise<SearchIndexModule> {
+  if (!searchModulePromise) {
+    searchModulePromise = import('../../lib/search/searchIndex')
+  }
+  return searchModulePromise
+}
 
 export default function GlobalSearch() {
   const [isOpen, setIsOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [results, setResults] = useState<SearchResult[]>([])
+  const [searchMod, setSearchMod] = useState<SearchIndexModule | null>(null)
   const [selectedIndex, setSelectedIndex] = useState(0)
   const searchRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+
+  const ensureSearchLoaded = useCallback(() => {
+    if (searchMod) return
+    void loadSearchModule().then((mod) => setSearchMod(mod))
+  }, [searchMod])
 
   // Keyboard shortcut to open search
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
         e.preventDefault()
-        setIsOpen(!isOpen)
+        ensureSearchLoaded()
+        setIsOpen((prev) => !prev)
       }
       if (e.key === 'Escape' && isOpen) {
         setIsOpen(false)
@@ -27,14 +64,15 @@ export default function GlobalSearch() {
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isOpen])
+  }, [isOpen, ensureSearchLoaded])
 
-  // Focus input when modal opens
+  // Focus input and ensure search index is loaded when modal opens
   useEffect(() => {
-    if (isOpen && inputRef.current) {
-      inputRef.current.focus()
+    if (isOpen) {
+      ensureSearchLoaded()
+      inputRef.current?.focus()
     }
-  }, [isOpen])
+  }, [isOpen, ensureSearchLoaded])
 
   // Close on click outside
   useEffect(() => {
@@ -50,16 +88,16 @@ export default function GlobalSearch() {
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [isOpen])
 
-  // Search function
+  // Search function (runs against cached lazily loaded index)
   useEffect(() => {
-    if (query.trim()) {
-      const searchResults = searchGlobal(query)
+    if (query.trim() && searchMod) {
+      const searchResults = searchMod.searchGlobal(query)
       setResults(searchResults)
       setSelectedIndex(0)
-    } else {
+    } else if (!query.trim()) {
       setResults([])
     }
-  }, [query])
+  }, [query, searchMod])
 
   // Keyboard navigation
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -85,13 +123,18 @@ export default function GlobalSearch() {
     return icons[category]
   }
 
-  const groupedResults = groupResultsByCategory(results)
+  const groupedResults = groupByCategory(results)
 
   if (!isOpen) {
     return (
       <button
         type="button"
-        onClick={() => setIsOpen(true)}
+        onClick={() => {
+          ensureSearchLoaded()
+          setIsOpen(true)
+        }}
+        onMouseEnter={ensureSearchLoaded}
+        onFocus={ensureSearchLoaded}
         aria-label="Search"
         className="flex h-9 w-9 items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-white text-sm text-zinc-600 transition-colors hover:border-zinc-300 hover:bg-zinc-50 sm:h-10 sm:w-auto sm:px-3 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-600 dark:hover:bg-zinc-800"
       >
@@ -147,6 +190,10 @@ export default function GlobalSearch() {
               <p className="text-lg font-medium">Start typing to search</p>
               <p className="text-sm mt-1">Use keyboard navigation with arrow keys</p>
             </div>
+          ) : !searchMod ? (
+            <div className="p-8 text-center text-zinc-500 dark:text-zinc-400">
+              <p className="text-sm">Loading search index…</p>
+            </div>
           ) : results.length === 0 ? (
             <div className="p-8 text-center text-zinc-500 dark:text-zinc-400">
               <p className="text-lg font-medium">No results found</p>
@@ -160,7 +207,7 @@ export default function GlobalSearch() {
                   <div key={category} className="mb-4">
                     <div className="flex items-center gap-2 px-3 py-2 text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
                       {getCategoryIcon(category as SearchResultCategory)}
-                      {getCategoryLabel(category as SearchResultCategory)}
+                      {CATEGORY_LABELS[category as SearchResultCategory]}
                       <span className="text-zinc-400">({categoryResults.length})</span>
                     </div>
                     {categoryResults.map((result, idx) => {

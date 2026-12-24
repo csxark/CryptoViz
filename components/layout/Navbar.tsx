@@ -94,7 +94,7 @@ export default function Navbar() {
 
   return (
     <nav
-      className="sticky top-0 z-50 border-b border-zinc-200/20 bg-white/70 backdrop-blur-2xl dark:border-zinc-800/60 dark:bg-zinc-950/70"
+      className="sticky top-0 z-50 border-b border-zinc-200/40 bg-white/90 backdrop-blur-sm dark:border-zinc-800/70 dark:bg-zinc-950/90"
       role="navigation"
       aria-label="Main navigation"
     >
@@ -246,7 +246,7 @@ export default function Navbar() {
                     </span>
 
                     <div className="invisible absolute left-1/2 top-full mt-4 w-56 -translate-x-1/2 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100">
-                      <div className="flex flex-col gap-1 rounded-xl border border-zinc-200/50 bg-white/95 p-2 shadow-xl backdrop-blur-xl dark:border-zinc-800/50 dark:bg-zinc-950/95">
+                      <div className="flex flex-col gap-1 rounded-xl border border-zinc-200/70 bg-white/95 p-2 shadow-xl dark:border-zinc-800/70 dark:bg-zinc-950/95">
                         {category.items?.map((item) => {
                           const isItemActive =
                             pathname?.startsWith(item.href) &&
@@ -406,7 +406,6 @@ export default function Navbar() {
             border-t
             border-zinc-200
             bg-white/95
-            backdrop-blur-xl
             lg:hidden
             dark:border-zinc-800
             dark:bg-zinc-950/95

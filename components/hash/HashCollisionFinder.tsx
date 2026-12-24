@@ -268,7 +268,7 @@ export default function HashCollisionFinder() {
         {/* Left Column: Controls */}
         <div className="space-y-6">
           {/* Configuration */}
-          <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm">
+          <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
             <h2 className="text-2xl font-bold text-white">Configuration</h2>
 
             {/* Algorithm Selection */}
@@ -383,7 +383,7 @@ export default function HashCollisionFinder() {
           </section>
 
           {/* Live Statistics */}
-          <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm">
+          <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
             <h2 className="text-lg font-bold text-white">
               Birthday Attack Statistics
             </h2>
@@ -398,7 +398,7 @@ export default function HashCollisionFinder() {
           </section>
 
           {/* Known Collisions */}
-          <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm">
+          <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
             <h2 className="text-lg font-bold text-white">
               Historical Hash Collisions
             </h2>
@@ -448,7 +448,7 @@ export default function HashCollisionFinder() {
         <div className="space-y-6">
           {/* Collision Result */}
           {result && result.found && (
-            <section className="rounded-3xl border border-emerald-500/20 bg-emerald-500/5 p-6 shadow-xl backdrop-blur-sm">
+            <section className="rounded-3xl border border-emerald-500/20 bg-emerald-500/5 p-6 shadow-xl">
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500">
                   <Check size={20} className="text-white" />
@@ -501,7 +501,7 @@ export default function HashCollisionFinder() {
 
           {/* No Collision Found */}
           {result && !result.found && (
-            <section className="rounded-3xl border border-amber-500/20 bg-amber-500/5 p-6 shadow-xl backdrop-blur-sm">
+            <section className="rounded-3xl border border-amber-500/20 bg-amber-500/5 p-6 shadow-xl">
               <div className="flex items-center gap-3">
                 <AlertTriangle size={20} className="text-amber-400" />
                 <div>
@@ -519,7 +519,7 @@ export default function HashCollisionFinder() {
 
           {/* Hash Table */}
           {result && result.history.length > 0 && (
-            <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm">
+            <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
               <div className="flex items-center justify-between">
                 <h2 className="text-2xl font-bold text-white">
                   Hash Attempts
@@ -535,7 +535,7 @@ export default function HashCollisionFinder() {
           )}
 
           {/* Educational Content */}
-          <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm">
+          <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
             <h2 className="text-2xl font-bold text-white">
               Understanding Hash Collisions
             </h2>
@@ -557,7 +557,7 @@ export default function HashCollisionFinder() {
           </section>
 
           {/* Why This Matters */}
-          <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm">
+          <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
             <h2 className="text-2xl font-bold text-white">
               Why Collision Resistance Matters
             </h2>

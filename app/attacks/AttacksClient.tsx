@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import {
   Activity,
   ArrowRight,
@@ -12,14 +13,39 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import PracticePageTemplate from '@/components/layout/PracticePageTemplate';
-import { AutomatedCryptanalysisWorkbench } from '@/components/attacks/AutomatedCryptanalysisWorkbench';
-import SideChannelWaveformLab from '@/components/attacks/SideChannelWaveformLab';
 import {
   ATTACK_CATEGORIES,
   ATTACK_COLLECTION,
   type AttackDemoItem,
   type AttackRiskLevel,
 } from '@/lib/attacks/registry';
+
+const AutomatedCryptanalysisWorkbench = dynamic(
+  () =>
+    import('@/components/attacks/AutomatedCryptanalysisWorkbench').then(
+      (mod) => mod.AutomatedCryptanalysisWorkbench,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="rounded-3xl border border-slate-200 bg-slate-50 p-10 text-center text-sm text-slate-600 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-400">
+        Loading Automated Cryptanalysis Solver…
+      </div>
+    ),
+  },
+);
+
+const SideChannelWaveformLab = dynamic(
+  () => import('@/components/attacks/SideChannelWaveformLab'),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="rounded-3xl border border-slate-200 bg-slate-50 p-10 text-center text-sm text-slate-600 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-400">
+        Loading Side-Channel Waveform Lab…
+      </div>
+    ),
+  },
+);
 
 const RISK_BADGE_CLASS: Record<AttackRiskLevel, string> = {
   Critical: 'border border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-400',

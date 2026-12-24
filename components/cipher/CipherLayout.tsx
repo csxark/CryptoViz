@@ -5,9 +5,7 @@ import dynamic from "next/dynamic";
 import type { CipherDefinition } from "@/lib/cipher/registry";
 import type { CipherResult, CipherOptions } from "@/lib/cipher/types";
 import type { AnimationSpeed } from "./StepAnimator";
-import ConversionHistory from "./ConversionHistory";
 import WhereIsThisUsed from "./WhereIsThisUsed";
-import TraceTransferControls from "./TraceTransferControls";
 import CipherLifecycleBadge from "./CipherLifecycleBadge";
 import DataProvenanceBadge from "../ui/DataProvenanceBadge";
 import CipherInputPanel from "./CipherInputPanel";
@@ -34,6 +32,8 @@ import {
 
 const StepAnimator = dynamic(() => import("./StepAnimator"), { ssr: false });
 const UniversalCipherDebugger = dynamic(() => import("./UniversalCipherDebugger"), { ssr: false });
+const ConversionHistory = dynamic(() => import("./ConversionHistory"), { ssr: false });
+const TraceTransferControls = dynamic(() => import("./TraceTransferControls"), { ssr: false });
 
 interface CipherLayoutProps {
   cipher: CipherDefinition;

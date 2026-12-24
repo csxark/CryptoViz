@@ -22,8 +22,14 @@ function clearRecentlyViewedCipherIds() {
   }
 }
 
+interface RecentCipherSummary {
+  id: string
+  name: string
+  category: CipherDefinition['category']
+}
+
 interface RecentlyViewedCiphersProps {
-  ciphers: CipherDefinition[]
+  ciphers: RecentCipherSummary[]
 }
 
 export default function RecentlyViewedCiphers({ ciphers }: RecentlyViewedCiphersProps) {
@@ -44,7 +50,7 @@ export default function RecentlyViewedCiphers({ ciphers }: RecentlyViewedCiphers
     const cipherMap = new Map(ciphers.map((cipher) => [cipher.id, cipher]))
     return recentIds
       .map((id) => cipherMap.get(id))
-      .filter((cipher): cipher is CipherDefinition => Boolean(cipher))
+      .filter((cipher): cipher is RecentCipherSummary => Boolean(cipher))
   }, [ciphers, recentIds])
 
   if (!hasLoaded || recentlyViewed.length === 0) return null

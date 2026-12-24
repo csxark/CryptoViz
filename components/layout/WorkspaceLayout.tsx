@@ -1,6 +1,6 @@
 'use client'
 
-import React from 'react'
+import React, { useMemo } from 'react'
 import Navbar from './Navbar'
 import Sidebar from './Sidebar'
 import WorkspaceHeader from './WorkspaceHeader'
@@ -12,15 +12,15 @@ interface WorkspaceLayoutProps {
 }
 
 export default function WorkspaceLayout({ children, activeCipherId }: WorkspaceLayoutProps) {
-  const sidebarCiphers = CIPHER_REGISTRY.map((item) => ({
-    id: item.id,
-    name: item.name,
-    category: item.category,
-    description: item.description,
-    defaultKey: item.defaultKey,
-    defaultInput: item.defaultInput,
-    securityStatus: item.securityStatus
-  }))
+  const sidebarCiphers = useMemo(
+    () =>
+      CIPHER_REGISTRY.map(({ id, name, category }) => ({
+        id,
+        name,
+        category,
+      })),
+    [],
+  )
 
   return (
     <div className="min-h-screen bg-zinc-50 font-sans transition-colors duration-300 dark:bg-zinc-950">

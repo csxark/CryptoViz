@@ -133,15 +133,20 @@ export default function Home() {
       
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-white dark:bg-[#09090B]">
-        {/* Unified Design System Vector Ambient Underlay */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute left-1/2 top-1/2 h-[800px] w-[800px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#00C2AE]/5 blur-[200px]" />
-          <div className="absolute -left-40 top-10 h-[450px] w-[450px] rounded-full bg-[#008A7C]/3 blur-[150px]" />
+        {/* Unified Design System Vector Ambient Underlay (radial gradients avoid expensive GPU blur passes) */}
+        <div
+          className="pointer-events-none absolute inset-0 overflow-hidden"
+          aria-hidden="true"
+        >
+          <div className="absolute inset-0 bg-[radial-gradient(460px_circle_at_50%_50%,rgba(0,194,174,0.08),transparent_70%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(360px_circle_at_10%_30%,rgba(0,138,124,0.06),transparent_70%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(420px_circle_at_92%_28%,rgba(0,138,124,0.10),transparent_70%)]" />
         </div>
  
         {/* Architecture Grid Mesh */}
         <div
           className="absolute inset-0 opacity-[0.03] pointer-events-none"
+          aria-hidden="true"
           style={{
             backgroundImage: `
               linear-gradient(#2A2A31 1px, transparent 1px),
@@ -149,18 +154,14 @@ export default function Home() {
             `,
             backgroundSize: "60px 60px",
             backgroundPosition: "center center",
-            animation: "gridMove 20s linear infinite",
           }}
         />
  
-        {/* Floating Particles & Ambient Glow */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute left-1/2 top-1/2 h-[800px] w-[800px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#00C2AE]/5 blur-[150px] animate-pulse duration-[6000ms]" />
-          <div className="absolute right-[-10%] top-[10%] h-[500px] w-[500px] rounded-full bg-[#008A7C]/10 blur-[180px]" />
- 
-          <div className="absolute left-10 top-24 h-1.5 w-1.5 rounded-full bg-[#00C2AE] animate-ping opacity-60" />
-          <div className="absolute left-72 top-40 h-1 w-1 rounded-full bg-[#14D8C2] animate-pulse opacity-40" />
-          <div className="absolute right-40 top-32 h-2 w-2 rounded-full bg-[#008A7C] animate-pulse opacity-50" />
+        {/* Subtle Floating Accent Dots */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <div className="absolute left-10 top-24 h-1.5 w-1.5 rounded-full bg-[#00C2AE] opacity-60" />
+          <div className="absolute left-72 top-40 h-1 w-1 rounded-full bg-[#14D8C2] opacity-40" />
+          <div className="absolute right-40 top-32 h-2 w-2 rounded-full bg-[#008A7C] opacity-50" />
         </div>
  
         <div className="mx-auto max-w-[1400px] px-6 pb-20 lg:px-8 relative z-10">

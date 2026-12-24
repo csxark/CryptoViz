@@ -325,7 +325,7 @@ export default function CipherIdentifier() {
       </section>
 
       {/* Sample Texts */}
-      <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm">
+      <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
         <h2 className="text-sm font-bold uppercase tracking-wider text-zinc-500">
           Quick Examples — Click to Analyze
         </h2>
@@ -354,7 +354,7 @@ export default function CipherIdentifier() {
         {/* Left Column: Input & Stats */}
         <div className="space-y-6">
           {/* Input Section */}
-          <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm">
+          <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
             <h2 className="text-2xl font-bold text-white">
               Input Ciphertext
             </h2>
@@ -390,7 +390,7 @@ export default function CipherIdentifier() {
 
           {/* Statistical Metrics */}
           {report && (
-            <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm">
+            <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
               <h2 className="text-2xl font-bold text-white">
                 Statistical Metrics
               </h2>
@@ -466,7 +466,7 @@ export default function CipherIdentifier() {
 
           {/* Frequency Distribution */}
           {report && report.analysis.frequencies.length > 0 && (
-            <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm">
+            <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
               <div className="flex items-center justify-between">
                 <h2 className="text-2xl font-bold text-white">
                   Letter Frequency Distribution
@@ -539,7 +539,7 @@ export default function CipherIdentifier() {
         <div className="space-y-6">
           {/* Identification Results */}
           {report && (
-            <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm">
+            <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
               <div className="flex items-center justify-between">
                 <h2 className="text-2xl font-bold text-white">
                   Identification Results
@@ -575,7 +575,7 @@ export default function CipherIdentifier() {
 
           {/* Educational Insights */}
           {report && report.candidates.length > 0 && (
-            <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm">
+            <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
               <h2 className="text-2xl font-bold text-white">
                 Understanding the Metrics
               </h2>
@@ -632,7 +632,7 @@ export default function CipherIdentifier() {
           )}
 
           {/* How-To Section */}
-          <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm">
+          <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
             <h2 className="text-2xl font-bold text-white">
               Cryptanalysis Workflow
             </h2>
@@ -676,7 +676,7 @@ export default function CipherIdentifier() {
           </section>
 
           {/* Limitations */}
-          <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm">
+          <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
             <div className="flex items-center gap-2">
               <Info size={16} className="text-amber-400" />
               <h2 className="text-lg font-bold text-white">Limitations</h2>

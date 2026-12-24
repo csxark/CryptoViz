@@ -1,15 +1,21 @@
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import { notFound } from "next/navigation";
 import { buildCipherMetadata } from "@/lib/seo/site";
 import WorkspaceLayout from "../../../components/layout/WorkspaceLayout";
 import CipherLayout from "../../../components/cipher/CipherLayout";
-import GcmTamperDemo from "../../../components/cipher/GcmTamperDemo";
-import FrodoKemVisualizer from "../../../components/cipher/FrodoKemVisualizer";
 import WorkerErrorBoundary from "../../../components/error/WorkerErrorBoundary";
 import RecentCipherTracker from "../../../components/cipher/RecentCipherTracker";
 import LearningProgressionFooter from "../../../components/learning/LearningProgressionFooter";
 import EducationalContent from "../../../components/seo/EducationalContent";
 import { CIPHER_REGISTRY } from "../../../lib/cipher/registry";
+
+const GcmTamperDemo = dynamic(
+  () => import("../../../components/cipher/GcmTamperDemo"),
+);
+const FrodoKemVisualizer = dynamic(
+  () => import("../../../components/cipher/FrodoKemVisualizer"),
+);
 
 // Generate static routes for all ciphers for 'output: export' static build
 export async function generateStaticParams() {
@@ -52,12 +58,6 @@ export default async function VisualizerPage({
   if (!cipher) {
     notFound();
   }
-
-  const sidebarCiphers = CIPHER_REGISTRY.map((item) => ({
-    id: item.id,
-    name: item.name,
-    category: item.category,
-  }));
 
   return (
     <>

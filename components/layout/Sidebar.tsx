@@ -195,7 +195,7 @@ export default function Sidebar({ ciphers, activeCipherId }: SidebarProps) {
   return (
     <>
       {/* Mobile / Small-Screen Compact Cipher Switcher Bar */}
-      <div className="sticky top-16 z-30 flex w-full items-center justify-between gap-2 border-b border-zinc-200 bg-white/95 px-3 py-2 backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-950/95 md:hidden">
+      <div className="sticky top-16 z-30 flex w-full items-center justify-between gap-2 border-b border-zinc-200 bg-white/95 px-3 py-2 dark:border-zinc-800 dark:bg-zinc-950/95 md:hidden">
         <button
           ref={triggerRef}
           type="button"
@@ -287,7 +287,7 @@ export default function Sidebar({ ciphers, activeCipherId }: SidebarProps) {
         className="hidden shrink-0 border-r border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950 md:sticky md:top-16 md:block md:max-h-[calc(100vh-4rem)] md:w-64 md:overflow-y-auto"
         aria-label="Cipher categories"
       >
-        <div className="sticky top-0 z-10 border-b border-zinc-200 bg-zinc-50/95 p-3 backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-950/95">
+        <div className="sticky top-0 z-10 border-b border-zinc-200 bg-zinc-50/95 p-3 dark:border-zinc-800 dark:bg-zinc-950/95">
           <div className="relative">
             <Search
               className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400"

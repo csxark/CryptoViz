@@ -264,7 +264,7 @@ export default function EncodingToolkit() {
       </section>
 
       {/* Format Quick Info */}
-      <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm">
+      <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
         <h2 className="text-sm font-bold uppercase tracking-wider text-zinc-500 mb-3">
           Available Formats
         </h2>
@@ -304,7 +304,7 @@ export default function EncodingToolkit() {
         {/* Left Column: Input & Controls */}
         <div className="space-y-6">
           {/* Mode & Format Selection */}
-          <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm">
+          <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
             {/* Mode Toggle */}
             <div className="flex items-center gap-2 mb-4">
               <button
@@ -370,7 +370,7 @@ export default function EncodingToolkit() {
 
           {/* Format Details */}
           {formatInfo && (
-            <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm">
+            <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
               <div className="flex items-center gap-2 mb-3">
                 <Info size={14} className="text-teal-400" />
                 <h2 className="text-lg font-bold text-white">
@@ -432,7 +432,7 @@ export default function EncodingToolkit() {
         <div className="space-y-6">
           {/* Output */}
           {result && (
-            <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm">
+            <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
               <div className="flex items-center justify-between">
                 <h2 className="text-2xl font-bold text-white">
                   {result.success
@@ -482,13 +482,13 @@ export default function EncodingToolkit() {
 
           {/* Step-by-Step */}
           {result && result.success && result.steps.length > 0 && (
-            <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm">
+            <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
               <StepsVisualization result={result} />
             </section>
           )}
 
           {/* Quick Reference */}
-          <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl backdrop-blur-sm">
+          <section className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 shadow-xl">
             <h2 className="text-lg font-bold text-white">
               Quick Reference
             </h2>

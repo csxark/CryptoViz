@@ -21,7 +21,7 @@ export default function WorkspaceHeader({ activeCipherId }: WorkspaceHeaderProps
   const challengeHref = activeCipherId ? `/challenge?cipher=${activeCipherId}` : '/challenge'
 
   return (
-    <header className="flex flex-col justify-between gap-3 border-b border-zinc-200 bg-white/95 px-3 py-3 backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-950/95 sm:px-4 sm:py-4 md:sticky md:top-16 md:z-20 lg:flex-row lg:items-center">
+    <header className="flex flex-col justify-between gap-3 border-b border-zinc-200 bg-white/95 px-3 py-3 dark:border-zinc-800 dark:bg-zinc-950/95 sm:px-4 sm:py-4 md:sticky md:top-16 md:z-20 lg:flex-row lg:items-center">
       <div className="min-w-0">
         <p className="text-xs font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400 sm:text-sm">
           Workspace

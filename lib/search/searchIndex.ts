@@ -85,14 +85,20 @@ function indexResources(): SearchResult[] {
   }))
 }
 
-// Build complete search index
+let cachedSearchIndex: SearchIndex | null = null
+
+// Build complete search index (cached at module level so keystrokes never rebuild it)
 export function buildSearchIndex(): SearchIndex {
-  return {
+  if (cachedSearchIndex) {
+    return cachedSearchIndex
+  }
+  cachedSearchIndex = {
     visualizers: indexVisualizers(),
     documentation: indexDocumentation(),
     glossary: indexGlossary(),
     resources: indexResources(),
   }
+  return cachedSearchIndex
 }
 
 // Search function with fuzzy matching

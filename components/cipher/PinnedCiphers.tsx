@@ -10,8 +10,14 @@ import {
 } from '../../lib/utils/favoriteCiphers'
 import FavoriteCipherButton from './FavoriteCipherButton'
 
+interface PinnedCipherSummary {
+  id: string
+  name: string
+  category: CipherDefinition['category']
+}
+
 interface PinnedCiphersProps {
-  ciphers: CipherDefinition[]
+  ciphers: PinnedCipherSummary[]
   compact?: boolean
 }
 
@@ -44,7 +50,7 @@ export default function PinnedCiphers({
     const cipherMap = new Map(ciphers.map((cipher) => [cipher.id, cipher]))
     return favoriteIds
       .map((id) => cipherMap.get(id))
-      .filter((cipher): cipher is CipherDefinition => Boolean(cipher))
+      .filter((cipher): cipher is PinnedCipherSummary => Boolean(cipher))
   }, [ciphers, favoriteIds])
 
   if (!hasLoaded || pinned.length === 0) return null

@@ -177,7 +177,7 @@ export default function AttackPlaygroundSidebar() {
   return (
     <>
       {/* Mobile compact switcher bar */}
-      <div className="sticky top-16 z-30 flex w-full items-center gap-2 border-b border-slate-200 bg-white/95 px-3 py-2 backdrop-blur-md dark:border-slate-800/80 dark:bg-[#060816]/95 md:hidden">
+      <div className="sticky top-16 z-30 flex w-full items-center gap-2 border-b border-slate-200 bg-white/95 px-3 py-2 dark:border-slate-800/80 dark:bg-[#060816]/95 md:hidden">
         <button
           ref={triggerRef}
           type="button"
@@ -272,7 +272,7 @@ export default function AttackPlaygroundSidebar() {
         className="hidden shrink-0 border-r border-slate-200 bg-slate-50/80 dark:border-slate-800/80 dark:bg-[#080c1c] md:sticky md:top-16 md:block md:max-h-[calc(100vh-4rem)] md:w-72 md:overflow-y-auto"
         aria-label="Attack simulator categories"
       >
-        <div className="sticky top-0 z-10 border-b border-slate-200 bg-slate-50/95 p-3 backdrop-blur-sm dark:border-slate-800/80 dark:bg-[#080c1c]/95">
+        <div className="sticky top-0 z-10 border-b border-slate-200 bg-slate-50/95 p-3 dark:border-slate-800/80 dark:bg-[#080c1c]/95">
           <div className="relative">
             <Search
               className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400"

@@ -8,6 +8,12 @@ import type { Metadata } from 'next';
 import { buildPageMetadata } from '@/lib/seo/site';
 
 export default function VisualizerIndex() {
+  const cipherSummaries = CIPHER_REGISTRY.map(({ id, name, category }) => ({
+    id,
+    name,
+    category,
+  }))
+
   return (
     <div className="min-h-screen bg-zinc-50 text-zinc-950 dark:bg-zinc-950 dark:text-zinc-100">
       <Navbar />
@@ -28,8 +34,8 @@ export default function VisualizerIndex() {
           </p>
         </header>
 
-        <PinnedCiphers ciphers={CIPHER_REGISTRY} />
-        <RecentlyViewedCiphers ciphers={CIPHER_REGISTRY} />
+        <PinnedCiphers ciphers={cipherSummaries} />
+        <RecentlyViewedCiphers ciphers={cipherSummaries} />
 
         <VisualizerDiscoveryFlow />
 

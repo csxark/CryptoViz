@@ -38,15 +38,15 @@ export default function HeroIllustration() {
       <div className="absolute right-[-120px] top-32 h-[420px] w-[420px] rounded-full border border-zinc-200/20 dark:border-[#2A2A31]/20 pointer-events-none" />
       <div className="absolute left-[90px] top-[60px] h-[460px] w-[460px] rotate-12 rounded-full border border-teal-500/10 dark:border-[#00C2AE]/5 pointer-events-none" />
 
-      {/* Primary Teal Smooth Gradients */}
-      <div className="absolute h-[600px] w-[600px] rounded-full bg-teal-500/5 dark:bg-[#00C2AE]/4 blur-[140px] pointer-events-none" />
-      <div className="absolute h-[450px] w-[450px] rounded-full bg-teal-600/5 dark:bg-[#008A7C]/3 blur-[120px] pointer-events-none" />
+      {/* Primary Teal Smooth Gradients (radial gradients avoid large blur compositing layers) */}
+      <div className="absolute h-[600px] w-[600px] rounded-full bg-[radial-gradient(circle,rgba(0,194,174,0.08)_0%,transparent_70%)] pointer-events-none" />
+      <div className="absolute h-[450px] w-[450px] rounded-full bg-[radial-gradient(circle,rgba(0,138,124,0.06)_0%,transparent_70%)] pointer-events-none" />
 
       {/* Infinite Area Container */}
       <div className="relative h-full w-full flex items-center justify-center">
 
         {/* Vertical Base Light Ray */}
-        <div className="absolute bottom-[160px] left-1/2 h-[210px] w-[140px] -translate-x-1/2 bg-gradient-to-t from-teal-500/10 via-teal-500/3 dark:from-[#00C2AE]/10 dark:via-[#00C2AE]/3 to-transparent blur-2xl pointer-events-none" />
+        <div className="absolute bottom-[160px] left-1/2 h-[210px] w-[140px] -translate-x-1/2 bg-[radial-gradient(ellipse_at_bottom,rgba(0,194,174,0.14)_0%,transparent_72%)] pointer-events-none" />
 
         {/* Static Background Orbit Rings (Tilted visually using scale/rotate matches) */}
         <div
@@ -79,7 +79,7 @@ export default function HeroIllustration() {
 
         {/* --- 2D Clean-Orbiting Feature Blocks --- */}
         <div 
-          className="absolute h-[520px] w-[520px] pointer-events-none flex items-center justify-center"
+          className="absolute h-[520px] w-[520px] pointer-events-none flex items-center justify-center will-change-transform"
           style={{ animation: 'orbit-container 25s linear infinite' }}
         >
           
@@ -121,10 +121,10 @@ export default function HeroIllustration() {
 
         </div>
 
-        {/* Core Shield Soft Glow Blurs */}
+        {/* Core Shield Soft Glow */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <div className="h-[200px] w-[200px] rounded-full bg-teal-500/10 dark:bg-[#00C2AE]/8 blur-[60px]" />
-          <div className="absolute h-[300px] w-[300px] rounded-full bg-teal-600/5 dark:bg-[#008A7C]/4 blur-[100px]" />
+          <div className="h-[240px] w-[240px] rounded-full bg-[radial-gradient(circle,rgba(0,194,174,0.14)_0%,transparent_70%)]" />
+          <div className="absolute h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,rgba(0,138,124,0.08)_0%,transparent_70%)]" />
         </div>
 
         {/* --- Seamless Floating Central Shield Unit --- */}

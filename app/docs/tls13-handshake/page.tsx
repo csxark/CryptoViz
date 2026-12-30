@@ -4,7 +4,7 @@ import { buildPageMetadata } from '@/lib/seo/site';
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/docs/tls13-handshake/",
-  title: "TLS 1.3 Handshake Documentation — Key Exchange & Key Schedule | CryptoViz",
+  title: "TLS 1.3 Handshake & Key Schedule Guide | CryptoViz",
   description: "Technical guide to the TLS 1.3 (RFC 8446) handshake: ClientHello, ECDHE forward secrecy, HKDF key schedule, certificates, and encrypted application traffic.",
 });
 

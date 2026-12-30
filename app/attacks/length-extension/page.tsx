@@ -5,7 +5,7 @@ import { buildPageMetadata } from '@/lib/seo/site';
 export const metadata: Metadata = buildPageMetadata({
   path: '/attacks/length-extension/',
   title: "SHA-256 Length Extension Attack Simulator — CryptoViz",
-  description: "Watch a length-extension attack forge a valid H(secret || message || extra) MAC without ever learning the secret, exploiting the Merkle–Damgård structure of SHA-256.",
+  description: "Forge a valid H(secret || message || extra) MAC without knowing the secret by exploiting SHA-256's Merkle–Damgård structure interactively.",
 });
 
 export default function LengthExtensionAttackPage() {

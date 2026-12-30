@@ -1,0 +1,399 @@
+{
+  "generatedAt": "2026-12-30T12:46:31.959Z",
+  "siteUrl": "https://www.cryptovizapp.xyz",
+  "robotsValid": true,
+  "summary": {
+    "totalExportedHtml": 364,
+    "sitemapUrls": 354,
+    "llmsTxtUrls": 25,
+    "noindexRoutes": 9,
+    "canonicalMismatches": 0,
+    "ogUrlMismatches": 0,
+    "badH1Routes": 0,
+    "duplicateTitles": 0,
+    "duplicateDescriptions": 0,
+    "titlesOver60": 0,
+    "descriptionsOver160": 0,
+    "invalidJsonLdRoutes": 0,
+    "nonTrailingSlashInternalLinks": 0,
+    "orphanSitemapRoutes": 0,
+    "routesWithBreadcrumbSchema": 218
+  },
+  "issues": {
+    "orphans": [],
+    "nonTrailingSlashLinks": [],
+    "titlesOver60": [],
+    "descriptionsOver160": [],
+    "duplicateTitles": [],
+    "duplicateDescriptions": []
+  },
+  "keyRoutes": [
+    {
+      "route": "/attacks/",
+      "inSitemap": true,
+      "canonicalOk": true,
+      "ogUrlOk": true,
+      "canonical": "https://www.cryptovizapp.xyz/attacks/",
+      "robots": "index, follow",
+      "title": "Interactive Cryptographic Attack Simulators | CryptoViz",
+      "titleLen": 55,
+      "descLen": 151,
+      "h1Count": 1,
+      "bodyWords": 1110,
+      "schemaTypes": [
+        "Organization",
+        "SoftwareApplication",
+        "WebSite"
+      ],
+      "invalidJsonLd": false,
+      "inboundLinks": 364
+    },
+    {
+      "route": "/benchmark/",
+      "inSitemap": true,
+      "canonicalOk": true,
+      "ogUrlOk": true,
+      "canonical": "https://www.cryptovizapp.xyz/benchmark/",
+      "robots": "index, follow",
+      "title": "Cryptography Performance Benchmark | CryptoViz",
+      "titleLen": 46,
+      "descLen": 150,
+      "h1Count": 1,
+      "bodyWords": 6534,
+      "schemaTypes": [
+        "Organization",
+        "SoftwareApplication",
+        "WebSite"
+      ],
+      "invalidJsonLd": false,
+      "inboundLinks": 364
+    },
+    {
+      "route": "/cipher-lifecycle/",
+      "inSitemap": true,
+      "canonicalOk": true,
+      "ogUrlOk": true,
+      "canonical": "https://www.cryptovizapp.xyz/cipher-lifecycle/",
+      "robots": "index, follow",
+      "title": "Cryptographic Security Status and Lifecycle | CryptoViz",
+      "titleLen": 55,
+      "descLen": 156,
+      "h1Count": 1,
+      "bodyWords": 7146,
+      "schemaTypes": [
+        "Organization",
+        "SoftwareApplication",
+        "WebSite"
+      ],
+      "invalidJsonLd": false,
+      "inboundLinks": 364
+    },
+    {
+      "route": "/compare/",
+      "inSitemap": true,
+      "canonicalOk": true,
+      "ogUrlOk": true,
+      "canonical": "https://www.cryptovizapp.xyz/compare/",
+      "robots": "index, follow",
+      "title": "Compare Cryptographic Algorithms Side-by-Side | CryptoViz",
+      "titleLen": 57,
+      "descLen": 153,
+      "h1Count": 1,
+      "bodyWords": 747,
+      "schemaTypes": [
+        "Organization",
+        "SoftwareApplication",
+        "WebSite"
+      ],
+      "invalidJsonLd": false,
+      "inboundLinks": 364
+    },
+    {
+      "route": "/docs/",
+      "inSitemap": true,
+      "canonicalOk": true,
+      "ogUrlOk": true,
+      "canonical": "https://www.cryptovizapp.xyz/docs/",
+      "robots": "index, follow",
+      "title": "Documentation | CryptoViz",
+      "titleLen": 25,
+      "descLen": 138,
+      "h1Count": 1,
+      "bodyWords": 222,
+      "schemaTypes": [
+        "Organization",
+        "SoftwareApplication",
+        "WebSite"
+      ],
+      "invalidJsonLd": false,
+      "inboundLinks": 364
+    },
+    {
+      "route": "/glossary/",
+      "inSitemap": true,
+      "canonicalOk": true,
+      "ogUrlOk": true,
+      "canonical": "https://www.cryptovizapp.xyz/glossary/",
+      "robots": "index, follow",
+      "title": "Cryptography Glossary Explorer | CryptoViz",
+      "titleLen": 42,
+      "descLen": 155,
+      "h1Count": 1,
+      "bodyWords": 429,
+      "schemaTypes": [
+        "Organization",
+        "SoftwareApplication",
+        "WebSite"
+      ],
+      "invalidJsonLd": false,
+      "inboundLinks": 364
+    },
+    {
+      "route": "/",
+      "inSitemap": true,
+      "canonicalOk": true,
+      "ogUrlOk": true,
+      "canonical": "https://www.cryptovizapp.xyz/",
+      "robots": "index, follow",
+      "title": "Interactive Cryptography Learning Platform | CryptoViz",
+      "titleLen": 54,
+      "descLen": 160,
+      "h1Count": 1,
+      "bodyWords": 564,
+      "schemaTypes": [
+        "Organization",
+        "SoftwareApplication",
+        "WebSite"
+      ],
+      "invalidJsonLd": false,
+      "inboundLinks": 364
+    },
+    {
+      "route": "/learning-paths/",
+      "inSitemap": true,
+      "canonicalOk": true,
+      "ogUrlOk": true,
+      "canonical": "https://www.cryptovizapp.xyz/learning-paths/",
+      "robots": "index, follow",
+      "title": "Interactive Cryptography Learning Paths | CryptoViz",
+      "titleLen": 51,
+      "descLen": 157,
+      "h1Count": 1,
+      "bodyWords": 406,
+      "schemaTypes": [
+        "ItemList",
+        "Organization",
+        "SoftwareApplication",
+        "WebSite"
+      ],
+      "invalidJsonLd": false,
+      "inboundLinks": 364
+    },
+    {
+      "route": "/merkle/",
+      "inSitemap": true,
+      "canonicalOk": true,
+      "ogUrlOk": true,
+      "canonical": "https://www.cryptovizapp.xyz/merkle/",
+      "robots": "index, follow",
+      "title": "Merkle Tree &amp; Inclusion Proof Visualizer | CryptoViz",
+      "titleLen": 56,
+      "descLen": 145,
+      "h1Count": 1,
+      "bodyWords": 384,
+      "schemaTypes": [
+        "BreadcrumbList",
+        "Organization",
+        "SoftwareApplication",
+        "WebSite"
+      ],
+      "invalidJsonLd": false,
+      "inboundLinks": 364
+    },
+    {
+      "route": "/protocols/",
+      "inSitemap": true,
+      "canonicalOk": true,
+      "ogUrlOk": true,
+      "canonical": "https://www.cryptovizapp.xyz/protocols/",
+      "robots": "index, follow",
+      "title": "Interactive Protocol Explorer | CryptoViz",
+      "titleLen": 41,
+      "descLen": 146,
+      "h1Count": 1,
+      "bodyWords": 315,
+      "schemaTypes": [
+        "BreadcrumbList",
+        "Organization",
+        "SoftwareApplication",
+        "WebSite"
+      ],
+      "invalidJsonLd": false,
+      "inboundLinks": 61
+    },
+    {
+      "route": "/rainbow-table/",
+      "inSitemap": true,
+      "canonicalOk": true,
+      "ogUrlOk": true,
+      "canonical": "https://www.cryptovizapp.xyz/rainbow-table/",
+      "robots": "index, follow",
+      "title": "Rainbow Table Attack Simulator &amp; Visualizer — CryptoViz",
+      "titleLen": 59,
+      "descLen": 152,
+      "h1Count": 1,
+      "bodyWords": 515,
+      "schemaTypes": [
+        "Organization",
+        "SoftwareApplication",
+        "WebSite"
+      ],
+      "invalidJsonLd": false,
+      "inboundLinks": 364
+    },
+    {
+      "route": "/reference/",
+      "inSitemap": true,
+      "canonicalOk": true,
+      "ogUrlOk": true,
+      "canonical": "https://www.cryptovizapp.xyz/reference/",
+      "robots": "index, follow",
+      "title": "Cryptography Reference Hub &amp; Global Search | CryptoViz",
+      "titleLen": 58,
+      "descLen": 155,
+      "h1Count": 1,
+      "bodyWords": 304,
+      "schemaTypes": [
+        "Organization",
+        "SoftwareApplication",
+        "WebSite"
+      ],
+      "invalidJsonLd": false,
+      "inboundLinks": 364
+    },
+    {
+      "route": "/resources/",
+      "inSitemap": true,
+      "canonicalOk": true,
+      "ogUrlOk": true,
+      "canonical": "https://www.cryptovizapp.xyz/resources/",
+      "robots": "index, follow",
+      "title": "Cryptography Resources: Books, Papers &amp; RFCs | CryptoViz",
+      "titleLen": 60,
+      "descLen": 147,
+      "h1Count": 1,
+      "bodyWords": 1513,
+      "schemaTypes": [
+        "Organization",
+        "SoftwareApplication",
+        "WebSite"
+      ],
+      "invalidJsonLd": false,
+      "inboundLinks": 364
+    },
+    {
+      "route": "/timeline/",
+      "inSitemap": true,
+      "canonicalOk": true,
+      "ogUrlOk": true,
+      "canonical": "https://www.cryptovizapp.xyz/timeline/",
+      "robots": "index, follow",
+      "title": "Cryptography Timeline | CryptoViz",
+      "titleLen": 33,
+      "descLen": 152,
+      "h1Count": 1,
+      "bodyWords": 786,
+      "schemaTypes": [
+        "Organization",
+        "SoftwareApplication",
+        "WebSite"
+      ],
+      "invalidJsonLd": false,
+      "inboundLinks": 364
+    },
+    {
+      "route": "/visualizer/aes/",
+      "inSitemap": true,
+      "canonicalOk": true,
+      "ogUrlOk": true,
+      "canonical": "https://www.cryptovizapp.xyz/visualizer/aes/",
+      "robots": "index, follow",
+      "title": "AES Encryption Visualizer | CryptoViz",
+      "titleLen": 37,
+      "descLen": 143,
+      "h1Count": 1,
+      "bodyWords": 457,
+      "schemaTypes": [
+        "BreadcrumbList",
+        "Organization",
+        "SoftwareApplication",
+        "WebSite"
+      ],
+      "invalidJsonLd": false,
+      "inboundLinks": 228
+    },
+    {
+      "route": "/visualizer/caesar/",
+      "inSitemap": true,
+      "canonicalOk": true,
+      "ogUrlOk": true,
+      "canonical": "https://www.cryptovizapp.xyz/visualizer/caesar/",
+      "robots": "index, follow",
+      "title": "Caesar Cipher Visualizer | CryptoViz",
+      "titleLen": 36,
+      "descLen": 150,
+      "h1Count": 1,
+      "bodyWords": 303,
+      "schemaTypes": [
+        "BreadcrumbList",
+        "Organization",
+        "SoftwareApplication",
+        "WebSite"
+      ],
+      "invalidJsonLd": false,
+      "inboundLinks": 364
+    },
+    {
+      "route": "/visualizer/",
+      "inSitemap": true,
+      "canonicalOk": true,
+      "ogUrlOk": true,
+      "canonical": "https://www.cryptovizapp.xyz/visualizer/",
+      "robots": "index, follow",
+      "title": "Cryptography Visualizers: AES, RSA &amp; Hashing | CryptoViz",
+      "titleLen": 60,
+      "descLen": 153,
+      "h1Count": 1,
+      "bodyWords": 682,
+      "schemaTypes": [
+        "BreadcrumbList",
+        "Organization",
+        "SoftwareApplication",
+        "WebSite"
+      ],
+      "invalidJsonLd": false,
+      "inboundLinks": 364
+    },
+    {
+      "route": "/visualizer/rsa/",
+      "inSitemap": true,
+      "canonicalOk": true,
+      "ogUrlOk": true,
+      "canonical": "https://www.cryptovizapp.xyz/visualizer/rsa/",
+      "robots": "index, follow",
+      "title": "RSA-2048 Algorithm Visualizer | CryptoViz",
+      "titleLen": 41,
+      "descLen": 108,
+      "h1Count": 1,
+      "bodyWords": 434,
+      "schemaTypes": [
+        "BreadcrumbList",
+        "Organization",
+        "SoftwareApplication",
+        "WebSite"
+      ],
+      "invalidJsonLd": false,
+      "inboundLinks": 228
+    }
+  ]
+}

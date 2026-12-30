@@ -6,8 +6,8 @@ import { buildPageMetadata } from '@/lib/seo/site';
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/openpgp/',
-  title: 'OpenPGP Workflow Explorer | Sign → Compress → Encrypt | CryptoViz',
-  description: 'Visualize and analyze the RFC 4880 & RFC 9580 OpenPGP pipeline. Understand how signing, DEFLATE compression, AES session key encryption, and packet trees operate together.',
+  title: 'OpenPGP Explorer: Sign, Compress & Encrypt | CryptoViz',
+  description: 'Inspect the RFC 4880 and RFC 9580 OpenPGP pipeline: signing, DEFLATE compression, AES session-key encryption, and packet trees step by step.',
 });
 
 export default function OpenPGPPage() {

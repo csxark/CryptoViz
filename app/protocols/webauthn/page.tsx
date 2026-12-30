@@ -7,7 +7,7 @@ import { buildPageMetadata } from '@/lib/seo/site';
 export const metadata: Metadata = buildPageMetadata({
   path: '/protocols/webauthn/',
   title: 'WebAuthn & Passkeys Playground | CryptoViz',
-  description: 'Interactive FIDO2/WebAuthn playground. Explore credential registration, biometric/PIN user verification, P-256 ECC public-key generation, and origin-bound phishing protection.',
+  description: 'Interactive FIDO2/WebAuthn playground: credential registration, user verification, P-256 ECC key generation, and origin-bound phishing protection.',
 });
 
 export default function WebAuthnPage() {

@@ -4,7 +4,7 @@ import ThresholdCryptoClient from './ThresholdCryptoClient';
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/threshold-crypto/',
-  title: 'Threshold Cryptography & Distributed Key Generation | CryptoViz',
+  title: 'Threshold Cryptography & DKG Lab | CryptoViz',
   description:
     'Simulate Pedersen Distributed Key Generation (DKG), Lagrange interpolation, and threshold Schnorr multi-party signatures interactively in your browser.',
 });

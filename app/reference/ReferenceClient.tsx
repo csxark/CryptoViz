@@ -64,13 +64,65 @@ const sections = [
   },
   {
     title: "Video Library",
-    href: "/resources/video-library",
+    href: "/resources/video-library/",
     badge: "VIDEOS",
     description:
       "Watch curated cryptography lectures, conference talks and educational videos.",
     related: [
-      { name: "Resources", href: "/resources" },
-      { name: "Documentation", href: "/docs" },
+      { name: "Resources", href: "/resources/" },
+      { name: "Documentation", href: "/docs/" },
+    ],
+  },
+];
+
+const LAB_AND_GUIDE_GROUPS = [
+  {
+    title: "Cryptanalysis & Security Labs",
+    links: [
+      { href: "/audit-sandbox/", label: "Cryptographic Code Audit Sandbox" },
+      { href: "/cipher-identifier/", label: "Cipher Identifier Tool" },
+      { href: "/substitution-breaker/", label: "Substitution Cipher Breaker" },
+      { href: "/security-games/", label: "IND-CPA & Security Games Simulator" },
+      { href: "/interview/", label: "Cryptography Interview Prep" },
+      { href: "/emv/", label: "EMV Payment Chip Cryptography Lab" },
+    ],
+  },
+  {
+    title: "Math, Encodings & Integrity Tools",
+    links: [
+      { href: "/bloom-filter/", label: "Bloom Filter Visualizer" },
+      { href: "/demo/reed-solomon/", label: "Reed-Solomon Error Correction Demo" },
+      { href: "/drbg-visualizer/", label: "HMAC-DRBG & CTR-DRBG Visualizer" },
+      { href: "/ecc-playground/", label: "Elliptic Curve Arithmetic Playground" },
+      { href: "/encoding-toolkit/", label: "Multi-Format Encoding Toolkit" },
+      { href: "/fpe-playground/", label: "Format-Preserving Encryption (FF1) Lab" },
+      { href: "/hash-collision/", label: "Birthday-Bound Hash Collision Finder" },
+      { href: "/morse-code/", label: "Morse Code Encoder & Audio Visualizer" },
+      { href: "/ntt-visualizer/", label: "Number Theoretic Transform (NTT) Visualizer" },
+      { href: "/steganography/", label: "LSB Image Steganography Lab" },
+      { href: "/visual-cryptography/", label: "Visual Cryptography (2,2) Share Lab" },
+    ],
+  },
+  {
+    title: "KDFs, Post-Quantum & Advanced Protocols",
+    links: [
+      { href: "/kdf/hkdf/", label: "HKDF (RFC 5869) Visualizer" },
+      { href: "/kdf/pbkdf2/", label: "PBKDF2 Password KDF Visualizer" },
+      { href: "/kdf/scrypt/", label: "scrypt Memory-Hard KDF Visualizer" },
+      { href: "/homomorphic/", label: "Homomorphic Encryption Lab" },
+      { href: "/ibe-pairings/", label: "Identity-Based Encryption & Pairings Lab" },
+      { href: "/pqc-lattices/", label: "Post-Quantum Lattice Cryptography Lab" },
+      { href: "/quantum-key-distribution/", label: "BB84 Quantum Key Distribution Lab" },
+      { href: "/srp-lab/", label: "SRP-6a Password Handshake Lab" },
+      { href: "/threshold-crypto/", label: "Threshold Cryptography & DKG Lab" },
+    ],
+  },
+  {
+    title: "Technical Guides & Roadmaps",
+    links: [
+      { href: "/docs/secret-recovery/", label: "Shamir Secret Sharing Guide" },
+      { href: "/docs/tls13-handshake/", label: "TLS 1.3 Handshake Technical Guide" },
+      { href: "/resources/roadmap/", label: "Cryptography Learning Roadmap" },
     ],
   },
 ];
@@ -134,6 +186,48 @@ export default function ReferenceHubPage() {
             </div>
           ))}
         </div>
+
+        <section
+          aria-labelledby="reference-interactive-labs-heading"
+          className="mt-14 space-y-6 border-t border-zinc-200 pt-10 dark:border-[#2A2A31]"
+        >
+          <div className="max-w-3xl">
+            <h2
+              id="reference-interactive-labs-heading"
+              className="text-2xl font-bold text-zinc-900 dark:text-white"
+            >
+              Interactive Labs, Math &amp; Technical Guides
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-[#B3B3B8]">
+              Jump directly to specialized CryptoViz sandboxes covering cryptanalysis, finite-field math, key derivation functions, post-quantum cryptography, and protocol specifications.
+            </p>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2">
+            {LAB_AND_GUIDE_GROUPS.map((group) => (
+              <div
+                key={group.title}
+                className="rounded-2xl border border-zinc-200 bg-white p-6 dark:border-[#2A2A31] dark:bg-[#16161A]"
+              >
+                <h3 className="text-base font-bold text-zinc-900 dark:text-white">
+                  {group.title}
+                </h3>
+                <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                  {group.links.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        className="text-sm text-teal-700 underline decoration-teal-500/30 underline-offset-4 transition hover:text-teal-500 dark:text-teal-300"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
       </ReferencePageTemplate>
     </div>
   );

@@ -4,7 +4,7 @@ import ChallengeClient from './ChallengeClient';
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/challenge/',
-  title: 'Cryptography Practice Challenges & Question Bank | CryptoViz',
+  title: 'Cryptography Practice Challenges & Quizzes | CryptoViz',
   description:
     'Build cryptography mastery with daily challenges, curated question banks, timed decryption drills, and shareable custom cipher puzzles.',
 });

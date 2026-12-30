@@ -3,6 +3,7 @@ import PinnedCiphers from '../../components/cipher/PinnedCiphers'
 import RecentlyViewedCiphers from '../../components/cipher/RecentlyViewedCiphers'
 import VisualizerDiscoveryFlow from '../../components/cipher/VisualizerDiscoveryFlow'
 import VisualizerDirectoryContent from '../../components/cipher/VisualizerDirectoryContent'
+import BreadcrumbJsonLd from '../../components/seo/BreadcrumbJsonLd'
 import { CIPHER_REGISTRY } from '../../lib/cipher/registry'
 import type { Metadata } from 'next';
 import { buildPageMetadata } from '@/lib/seo/site';
@@ -17,6 +18,12 @@ export default function VisualizerIndex() {
   return (
     <div className="min-h-screen bg-zinc-50 text-zinc-950 dark:bg-zinc-950 dark:text-zinc-100">
       <Navbar />
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'Home', path: '/' },
+          { name: 'Visualizers', path: '/visualizer/' },
+        ]}
+      />
 
       <div className="mx-auto max-w-7xl space-y-10 px-4 py-10 sm:px-6 lg:px-8">
         <header className="max-w-4xl">

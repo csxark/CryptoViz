@@ -5,6 +5,16 @@
       "has": [{ "type": "host", "value": "cryptovizapp.xyz" }],
       "destination": "https://www.cryptovizapp.xyz/:path*",
       "permanent": true
+    },
+    {
+      "source": "/pipeline",
+      "destination": "/cipher-sandbox/",
+      "permanent": true
+    },
+    {
+      "source": "/pipeline/",
+      "destination": "/cipher-sandbox/",
+      "permanent": true
     }
   ],
   "headers": [

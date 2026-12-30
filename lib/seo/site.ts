@@ -132,24 +132,44 @@ export function formatCipherTitle(cipher: CipherDefinition): string {
   }
 }
 
+function htmlEscapedLength(text: string): number {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#x27;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').length;
+}
+
 function trimDescription(text: string, maxLength = 160): string {
   const clean = text.replace(/\s+/g, ' ').trim();
-  if (clean.length <= maxLength) return clean;
-  const slice = clean.slice(0, maxLength - 1);
-  const sentenceEnd = Math.max(slice.lastIndexOf('. '), slice.lastIndexOf('! '), slice.lastIndexOf('? '));
-  if (sentenceEnd >= 90) {
-    return slice.slice(0, sentenceEnd + 1).trim();
+  if (htmlEscapedLength(clean) <= maxLength) return clean;
+  let limit = maxLength - 1;
+  while (limit > 80) {
+    const slice = clean.slice(0, limit);
+    const sentenceEnd = Math.max(slice.lastIndexOf('. '), slice.lastIndexOf('! '), slice.lastIndexOf('? '));
+    if (sentenceEnd >= 90) {
+      const candidate = slice.slice(0, sentenceEnd + 1).trim();
+      if (htmlEscapedLength(candidate) <= maxLength) return candidate;
+    }
+    const lastSpace = slice.lastIndexOf(' ');
+    const clipped = lastSpace > 90 ? slice.slice(0, lastSpace) : slice;
+    const candidate = `${clipped.replace(/[,:;.\-–—\s]+$/, '')}…`;
+    if (htmlEscapedLength(candidate) <= maxLength) return candidate;
+    limit -= 5;
   }
-  const lastSpace = slice.lastIndexOf(' ');
-  const clipped = lastSpace > 90 ? slice.slice(0, lastSpace) : slice;
-  return `${clipped.replace(/[,:;.\-–—\s]+$/, '')}…`;
+  return `${clean.slice(0, 80).trim()}…`;
 }
 
 /**
  * Generates unique, registry-grounded SEO metadata for `/visualizer/[cipher]/`.
  */
 export function buildCipherMetadata(cipher: CipherDefinition): Metadata {
-  const title = formatCipherTitle(cipher);
+  const rawTitle = formatCipherTitle(cipher);
+  const title =
+    htmlEscapedLength(rawTitle) <= 60
+      ? rawTitle
+      : `${cipher.name} | ${SITE_NAME}`;
   const baseDesc = cipher.description.replace(/\s+/g, ' ').trim();
   const description = trimDescription(
     `Interactive ${cipher.name} visualizer: ${baseDesc}`,

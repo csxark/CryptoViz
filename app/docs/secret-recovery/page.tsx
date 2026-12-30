@@ -3,7 +3,7 @@ import { buildPageMetadata } from '@/lib/seo/site';
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/docs/secret-recovery/",
-  title: "Secret Recovery & Shamir Secret Sharing Guide | CryptoViz",
+  title: "Shamir Secret Sharing Recovery Guide | CryptoViz",
   description: "Documentation covering Shamir Secret Sharing polynomial interpolation, threshold shares (k-of-n), and finite-field reconstruction mechanics.",
 });
 

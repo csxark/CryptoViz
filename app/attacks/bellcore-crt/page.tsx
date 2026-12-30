@@ -5,7 +5,7 @@ import { buildPageMetadata } from '@/lib/seo/site';
 export const metadata: Metadata = buildPageMetadata({
   path: '/attacks/bellcore-crt/',
   title: "RSA-CRT Bellcore Fault Attack Simulator | CryptoViz",
-  description: "Interactive educational simulator demonstrating how transient bit-flips during Chinese Remainder Theorem calculations can instantly factor RSA moduli via GCD computation.",
+  description: "Interactive simulator showing how a transient bit-flip during RSA-CRT signing lets an attacker instantly factor the RSA modulus via GCD.",
 });
 
 export default function BellcoreCRTPage() {

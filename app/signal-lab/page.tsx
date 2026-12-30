@@ -6,8 +6,8 @@ import { buildPageMetadata } from '@/lib/seo/site';
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/signal-lab/',
-  title: 'Signal Secure Messaging Lab | Double Ratchet & X3DH | CryptoViz',
-  description: 'Interactive Signal Protocol simulator. Explore KDF Chain Ratchets, Diffie-Hellman Key Refreshes, X3DH Pre-Key Agreements, Forward Secrecy, and Break-in Recovery Self-Healing.',
+  title: 'Signal Protocol Lab: Double Ratchet & X3DH | CryptoViz',
+  description: 'Interactive Signal Protocol simulator covering KDF chain ratchets, Diffie-Hellman refreshes, X3DH pre-keys, forward secrecy, and post-compromise recovery.',
 });
 
 export default function SignalLabPage() {

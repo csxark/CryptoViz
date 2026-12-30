@@ -24,10 +24,15 @@ export async function generateMetadata({
     }
   }
 
+  const fullTitle = `${match.lesson.title} | CryptoViz`
+  const title = fullTitle.replace(/&/g, '&amp;').length <= 60 ? fullTitle : match.lesson.title
+  const fullDesc = `${match.lesson.description} Part of the ${match.path.title} learning path (${match.lesson.duration}).`
+  const description = fullDesc.length <= 160 ? fullDesc : match.lesson.description
+
   return buildPageMetadata({
     path: `/learning-paths/${match.path.id}/${match.lesson.id}/`,
-    title: `${match.lesson.title} | CryptoViz`,
-    description: `${match.lesson.description} Part of the ${match.path.title} learning path (${match.lesson.duration}).`,
+    title,
+    description,
     type: 'article',
   })
 }

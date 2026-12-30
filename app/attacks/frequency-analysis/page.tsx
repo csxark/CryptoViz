@@ -4,8 +4,8 @@ import { buildPageMetadata } from '@/lib/seo/site';
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/attacks/frequency-analysis/',
-  title: "Frequency Analysis Attack Simulator (Caesar Cipher) — CryptoViz",
-  description: "Break a Caesar-shifted ciphertext with no key guessing: score all 26 shifts against standard English letter frequencies and recover the plaintext by statistics alone.",
+  title: "Frequency Analysis Attack Simulator | CryptoViz",
+  description: "Break Caesar-shifted ciphertext without a key: score all 26 shifts against English letter frequencies and recover plaintext statistically.",
 });
 
 export default function FrequencyAnalysisAttackPage() {

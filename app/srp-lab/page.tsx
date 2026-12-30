@@ -7,7 +7,7 @@ import { buildPageMetadata } from '@/lib/seo/site';
 export const metadata: Metadata = buildPageMetadata({
   path: '/srp-lab/',
   title: 'SRP-6a Password-Authenticated Key Exchange | CryptoViz',
-  description: 'Walk the SRP-6a (RFC 5054) handshake: agree on a shared key from a password without ever sending it, see both sides derive the same secret, and watch a wrong password fail.',
+  description: 'Walk the SRP-6a (RFC 5054) handshake: derive a shared secret from a password without sending it, and watch a mismatched password fail.',
 });
 
 export default function SrpLabPage() {

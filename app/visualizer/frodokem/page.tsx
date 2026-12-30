@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import WorkspaceLayout from '../../../components/layout/WorkspaceLayout';
 import FrodoKemVisualizer from '../../../components/cipher/FrodoKemVisualizer';
 import LearningProgressionFooter from '../../../components/learning/LearningProgressionFooter';
@@ -22,9 +23,9 @@ export default function FrodoKemVisualizerPage() {
                 Curious why we need Post-Quantum Cryptography like FrodoKEM? Explore our Quantum Cryptanalysis lab to see Shor's and Grover's algorithms in action.
               </p>
             </div>
-            <a href="/quantum-cryptanalysis" className="ml-4 shrink-0 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-md shadow transition-colors">
+            <Link href="/quantum-cryptanalysis/" className="ml-4 shrink-0 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-md shadow transition-colors">
               Explore Lab
-            </a>
+            </Link>
           </div>
           <FrodoKemVisualizer headingLevel="h1" />
           <LearningProgressionFooter cipherId="frodokem" context="visualizer" />

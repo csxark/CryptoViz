@@ -5,7 +5,7 @@ import { buildPageMetadata } from '@/lib/seo/site';
 export const metadata: Metadata = buildPageMetadata({
   path: '/attacks/meet-in-the-middle/',
   title: "Meet-in-the-Middle Attack Simulator (Double-DES) — CryptoViz",
-  description: "See why chaining two DES keys only buys ~57 bits of security instead of 112: recover both keys from one known plaintext/ciphertext pair using a meet-in-the-middle search.",
+  description: "See why Double-DES buys ~57 bits of security instead of 112: recover both keys from one known plaintext pair via a meet-in-the-middle search.",
 });
 
 export default function MeetInTheMiddleAttackPage() {

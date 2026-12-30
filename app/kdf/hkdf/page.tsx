@@ -5,7 +5,7 @@ import { buildPageMetadata } from '@/lib/seo/site';
 export const metadata: Metadata = buildPageMetadata({
   path: '/kdf/hkdf/',
   title: "HKDF Key Derivation Visualizer — CryptoViz",
-  description: "Explore HMAC-based Extract-and-Expand Key Derivation Function (HKDF, RFC 5869). Visualize PRK extraction, block expansion, and output key material generation with live steps.",
+  description: "Explore HKDF (RFC 5869), the HMAC-based extract-and-expand key derivation function. Visualize PRK extraction and block expansion step by step.",
 });
 
 export default function HkdfVisualizerPage() {

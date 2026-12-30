@@ -4,7 +4,7 @@ import { buildPageMetadata } from '@/lib/seo/site';
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/visualizer/secret-recovery/",
-  title: "Shamir Secret Sharing & Secret Recovery Visualizer | CryptoViz",
+  title: "Shamir Secret Sharing Recovery Visualizer | CryptoViz",
   description: "Split a secret into threshold shares and reconstruct it step-by-step using Lagrange polynomial interpolation in an interactive Shamir Secret Sharing lab.",
 });
 

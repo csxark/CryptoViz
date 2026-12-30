@@ -7,7 +7,7 @@ import { buildPageMetadata } from '@/lib/seo/site';
 export const metadata: Metadata = buildPageMetadata({
   path: '/visual-cryptography/',
   title: 'Naor-Shamir Visual Cryptography | CryptoViz',
-  description: 'Interactive Naor-Shamir (2,2) Visual Secret Sharing visualizer. Draw a binary secret image, split it into two subpixel transparency slides, and overlay them to decrypt optically.',
+  description: 'Interactive Naor-Shamir (2,2) visual secret sharing lab. Draw a binary image, split it into two transparency shares, and overlay them to decode it.',
 });
 
 export default function VisualCryptographyPage() {

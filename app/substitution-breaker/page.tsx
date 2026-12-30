@@ -6,8 +6,8 @@ import { buildPageMetadata } from '@/lib/seo/site';
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/substitution-breaker/',
-  title: "Substitution Cipher Breaker — Automated Cryptanalysis | CryptoViz",
-  description: "Automatically crack monoalphabetic substitution ciphers using frequency analysis and hill climbing with simulated annealing. Interactive educational cryptanalysis tool.",
+  title: "Substitution Cipher Breaker Lab | CryptoViz",
+  description: "Crack monoalphabetic substitution ciphers interactively using frequency analysis, hill climbing, and simulated annealing in your browser.",
 });
 
 export default function SubstitutionBreakerPage() {

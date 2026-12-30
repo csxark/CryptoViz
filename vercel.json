@@ -7,13 +7,13 @@
       "permanent": true
     },
     {
-      "source": "/pipeline",
-      "destination": "/cipher-sandbox/",
+      "source": "/resources/sbox",
+      "destination": "/sbox/",
       "permanent": true
     },
     {
-      "source": "/pipeline/",
-      "destination": "/cipher-sandbox/",
+      "source": "/resources/sbox/",
+      "destination": "/sbox/",
       "permanent": true
     }
   ],
